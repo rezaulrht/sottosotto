@@ -15,9 +15,10 @@ const out = fileURLToPath(new URL('../out', import.meta.url));
 /**
  * KB gzip. React DOM and the Next.js runtime alone are about 127 KB, so §11.3's 110 KB for
  * Privacy cannot be met; budgets are the M8 measurement plus about 5 KB headroom (D66).
+ * Home: 148 → 150 for the section index (~2 KB on every page, D86).
  */
 export const BUDGETS: Record<string, number> = {
-  '/': 148,
+  '/': 150,
   '/menu/': 147,
   '/venue/': 145,
   '/find-us/': 145,
