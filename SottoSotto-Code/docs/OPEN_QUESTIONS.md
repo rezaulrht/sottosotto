@@ -40,7 +40,8 @@ Last updated 2026-11-14 (Update 1). Answered and removed: Q8, Q50 and Q51 (booki
 | Q3 | Photos for the 4 side dishes. | Sides are text-only until then | No |
 | Q4 | Check the 9 "likely" photo matches by eye (list in `ASSETS.md`). | A wrong photo next to a dish misleads guests | Launch |
 | Q5 | Are the 35 dish images real photographs of Sotto Sotto's dishes? Are larger originals available (they are about 1535 px wide; the spec asks for 3000 px)? | Image quality on large screens; images must show the dishes actually served | Launch |
-| Q7 | Hero video, and the optional second video for the booking band. Both are MOCK placeholders. | Home hero | Launch |
+| Q7 | The optional second video for the booking band (the hero now uses the client's film, D85). | Booking band | No |
+| Q56 | The hero film opens on two guests reading the menu board (from behind). Have they agreed to appear on the website? | Home hero, first 1.5 s of the loop (D85) | Launch |
 | Q9 | Logo in vector format (SVG, AI or EPS). The site now uses the logo from the current website (300 × 115 PNG, D80); a vector original would keep it sharp at any size. | Header and footer use the small PNG | Build |
 | Q31 | Brand colours and fonts, if the client has any. The `DESIGN_SYSTEM.md` palette and type are placeholders. | Visual design | Build |
 | Q16 | Venue copy: may we use the TripAdvisor Certificate of Excellence sentence and the two press quotes (The Times 2012, The Sun 2013)? The TripAdvisor claim is undated, and the Sun quote names dishes no longer on the menu. | Extra venue copy beyond the North Parade text | No |

@@ -12,6 +12,7 @@
     "content:guard": "tsx scripts/content-report.ts --guard",
     "images": "tsx scripts/images.ts",
     "video": "bash scripts/video.sh",
+    "video:hero-cut": "bash scripts/hero-cut.sh",
     "map": "tsx scripts/map.ts",
     "routes": "tsx scripts/routes.ts",
     "contrast": "tsx scripts/check-contrast.ts",

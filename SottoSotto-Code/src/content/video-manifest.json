@@ -2,10 +2,10 @@
   "hero": {
     "poster": {
       "source": "hero-video",
-      "sourceHash": "57db5e6ec9ff260937906c9c5a29f0ebe463a98ae2533e6e5af031062b509e90",
+      "sourceHash": "c9ad079ec05c85913eea17f1290d9bfa22db27d55f1668d4b9f804d849772ecb",
       "width": 1920,
       "height": 1080,
-      "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASoYAA4APu1yrU+pp6QiMAgBMB2JZgCdMoMh1EmioUFK7ViCNde/lAD+9CBEm9nF+tV8kPSc8K9PHZBneT7b28NYi4yXoKOvjG9lNesTVAQlDTpUZO/CAus16A3SkHF55mcfUIwAAAA=",
+      "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JYwAAW30f6J2ucc0p8XPtAAD9/DHMUf3lWh0bwpHN16QMZoRcXH0Fq0uxq5xuXx+x4LcFf2CN8AAA",
       "sources": {
         "avif": [
           {

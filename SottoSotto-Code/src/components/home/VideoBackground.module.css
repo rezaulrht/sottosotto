@@ -5,8 +5,8 @@
   z-index: 0;
   overflow: hidden;
   background: var(--ink-900);
-  /* Fades into the concrete wall below, so the hero has no hard bottom edge. */
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 10rem), transparent);
+  /* A clean bottom edge, not a fade into the stone texture below: that texture is fixed
+     to the screen, so a fade showed it as a muddy band sliding behind the footage. */
 }
 
 .poster {
@@ -34,14 +34,14 @@
 }
 
 /*
- * Dark overlay: ink-900 at 55% across the frame (spec: 50–60%), deepening to solid at the
- * bottom so the headline sits on near-black and the hero blends into the page.
+ * Dark overlay: ink-900 at 55% across the frame (spec: 50–60%), deepening toward the
+ * bottom so the headline stays readable, while the footage still shows to the edge.
  */
 .overlay {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to top, var(--ink-900) 0%, rgb(18 17 16 / 0.75) 30%, transparent 65%),
+    linear-gradient(to top, rgb(18 17 16 / 0.7) 0%, rgb(18 17 16 / 0.45) 35%, transparent 65%),
     linear-gradient(to bottom, rgb(18 17 16 / 0.6), transparent 25%), rgb(18 17 16 / 0.55);
 }
 
