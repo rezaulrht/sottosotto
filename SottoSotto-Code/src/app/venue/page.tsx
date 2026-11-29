@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react';
 import { BookButton } from '@/components/global/BookButton';
 import { Picture } from '@/components/shared/Picture';
+import { SectionIndex } from '@/components/shared/section-nav/SectionIndex';
 import { VenuePhoto } from '@/components/shared/VenuePhoto';
 import { pageMetadata, venue, venuePhoto } from '@/content';
 import { isDemo, siteEnv } from '@/lib/env';
+import type { SectionLink } from '@/lib/sections';
 import { MotionScope } from '@/motion/MotionScope';
 import styles from './venue.module.css';
 
@@ -34,8 +36,17 @@ export default function VenuePage() {
   const stone = venuePhoto(wall.texture);
   // "Leave the street, take the stairs, and step inside." → one line per step.
   const steps = setting.close.split(/(?<=,)\s+/);
+  // The section index (D86): the same parts as the page, Our story only while it is shown.
+  const sections: SectionLink[] = [
+    { id: 'venue-title', label: 'The Venue' },
+    { id: 'venue-street', label: setting.heading },
+    ...(showStory ? [{ id: 'venue-story', label: story.heading }] : []),
+    { id: 'venue-rooms', label: 'The rooms' },
+    { id: 'venue-book', label: 'Book a table' },
+  ];
   return (
     <MotionScope>
+      <SectionIndex sections={sections} />
       {/* 1. Opening */}
       <section className={styles.opening} aria-labelledby="venue-title">
         <div className={styles.openingMedia} data-effect="slow-zoom">

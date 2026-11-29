@@ -1,12 +1,14 @@
 import type { CSSProperties } from 'react';
 import { AllergenToggle } from '@/components/menu/AllergenToggle';
 import { CandleLight } from '@/components/menu/CandleLight';
-import { MenuTabs } from '@/components/menu/MenuTabs';
 import { DishCard, NONE_TEXT } from '@/components/menu/DishCard';
+import { SectionIndex } from '@/components/shared/section-nav/SectionIndex';
+import { SectionTabs } from '@/components/shared/section-nav/SectionTabs';
 import { allergens, desserts, menu, pageMetadata, wine } from '@/content';
 import type { DishSection, DrinkSection } from '@/content/schemas';
 import { allergenSets, type AllergenItem } from '@/lib/allergens';
 import { formatPrice } from '@/lib/prices';
+import { menuSections } from '@/lib/sections';
 import styles from '../pages.module.css';
 
 export const metadata = pageMetadata('menu', '/menu/');
@@ -178,7 +180,8 @@ export default function MenuPage() {
       <div className={`container ${styles.page}`}>
         <h1 className={styles.title}>Menu</h1>
 
-        <MenuTabs
+        <SectionTabs
+          label="Menu sections"
           className={styles.tabs}
           tabs={[
             { id: 'menu', label: 'Menu' },
@@ -271,6 +274,10 @@ export default function MenuPage() {
           </section>
         </CandleLight>
       </div>
+      <SectionIndex
+        label="Menu courses"
+        sections={menuSections(menu.sections, desserts.sections, wine.groups, wine.drinks)}
+      />
     </div>
   );
 }

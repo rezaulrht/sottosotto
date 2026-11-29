@@ -7,6 +7,7 @@ import { seo, site } from '@/content';
 import { siteEnv, siteUrl } from '@/lib/env';
 import { MotionProvider } from '@/motion/MotionProvider';
 import { CookieBanner } from '@/consent/CookieBanner';
+import { legacyRedirectScript } from '@/lib/nav';
 import { colors } from '@/lib/tokens';
 import { fontVariables } from './fonts';
 import '@/styles/globals.css';
@@ -32,6 +33,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB" className={fontVariables}>
+      <head>
+        {/* Old `/?p=menu` style links (D43): inline so they move on before first paint. In
+            the layout, not the Home page: a page re-renders on the client when visited from
+            another page, and React warns about an inline script rendered there. Home only. */}
+        <script dangerouslySetInnerHTML={{ __html: legacyRedirectScript() }} />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

@@ -43,14 +43,14 @@
     transform var(--dur-base) var(--ease-out);
 }
 .glow {
-  top: -132px;
-  left: -120px;
-  width: 240px;
-  height: 240px;
+  top: -152px;
+  left: -140px;
+  width: 280px;
+  height: 280px;
   background: radial-gradient(
     closest-side,
-    rgb(242 201 133 / 0.16),
-    rgb(227 165 75 / 0.05) 60%,
+    rgb(242 201 133 / 0.22),
+    rgb(227 165 75 / 0.07) 60%,
     transparent
   );
 }
@@ -68,7 +68,7 @@
   opacity: 0;
 }
 .cursor[data-over] .glow {
-  transform: scale(1.5);
+  transform: scale(1.6);
 }
 .cursor[data-over] .glowHot {
   opacity: 1;
@@ -91,10 +91,15 @@
   width: 14px;
   height: 22px;
   transform-origin: 50% 100%;
-  transition: transform var(--dur-hover) var(--ease-out);
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 4px rgb(242 201 133 / 0.55));
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    filter var(--dur-base) var(--ease-out);
 }
 .cursor[data-over] .flameWrap {
-  transform: scale(1.5);
+  transform: scale(1.65);
+  filter: drop-shadow(0 0 7px rgb(255 236 200 / 0.75));
 }
 
 .flame {
@@ -140,4 +145,67 @@
     opacity: 0.96;
     transform: scale(1, 1.03) rotate(1deg);
   }
+}
+
+/*
+ * The candle's light on the wall (D86). Fixed and behind the page (z-index -1, above the
+ * stone texture, under the Menu page's dimming), so it lights the stone around the flame
+ * and never the text. Soft-light keeps it a warm lift of the stone's own detail, not a
+ * flat glow. Hidden at rest; it fades up while the pointer is over the menu, and spreads
+ * further and brighter over a dish. Moved with transform (same as the flame); grows with
+ * transform; fades with opacity.
+ */
+.pool {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 1;
+  /* On the pool itself: will-change makes it a group, so a blend inside would see nothing. */
+  mix-blend-mode: soft-light;
+  transition: opacity 700ms var(--ease-out);
+  will-change: transform;
+}
+.pool[data-hidden] {
+  opacity: 0;
+}
+.poolLight {
+  position: absolute;
+  top: -380px;
+  left: -360px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 226 170 / 0.95),
+    rgb(242 190 110 / 0.55) 40%,
+    rgb(227 165 75 / 0.18) 70%,
+    transparent
+  );
+  opacity: 0.7;
+  transform: scale(0.8);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+.pool[data-over] .poolLight {
+  opacity: 1;
+  transform: scale(1.05);
+}
+.root:not([data-candle-ready]) .pool {
+  display: none;
+}
+/* Touch and small screens: a still pool around the middle of the screen, where the dish
+   being read is lit. */
+.root[data-candle-mode='centre'] .pool {
+  opacity: 1;
+  transform: translate3d(50vw, 50svh, 0);
+}
+.root[data-candle-mode='centre'] .poolLight {
+  opacity: 0.6;
+  transform: scale(0.75);
 }

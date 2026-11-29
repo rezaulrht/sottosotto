@@ -133,7 +133,7 @@ SottoSotto-Code/
 | | 5 Wine list | `WineRack` (tabs: labels on a shelf, card for the pulled wine) | Label pulls out on hover, tap or arrow keys (D77) |
 | | 6 Booking band | `BookingBand` | Image unmask / optional video |
 | | 7 Find us teaser | `FindUsTeaser` (StaticMap) | Unmask |
-| Menu | Tabs | `MenuTabs` (sticky; Wine label from `wine.json` `tab.label`) | Scroll-to + hash update |
+| Menu | Tabs | `SectionTabs` (sticky; Wine label from `wine.json` `tab.label`), shared with Find Us (D86) | Scroll-to + hash update |
 | | Menu, Dessert | `MenuSection` → `DishCard` (Picture, tags, `AllergenToggle`), `SideList`, `AllergenKey` | Candle lighting |
 | | Wine | `WineList` (groups), `BarSection` (uniformPrice / price / priceColumns shapes), `AllergenKey` | Candle lighting on rows |
 | Venue | 1 Opening | `VenueOpening` | Slow zoom on scroll |

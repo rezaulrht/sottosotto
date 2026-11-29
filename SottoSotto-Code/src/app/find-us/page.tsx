@@ -12,6 +12,8 @@ import { walksMap } from '@/lib/walks';
 import routes from '@/content/routes.json';
 import { Walks, type WalkRow } from '@/components/find-us/Walks';
 import { VenuePhoto } from '@/components/shared/VenuePhoto';
+import { SectionIndex } from '@/components/shared/section-nav/SectionIndex';
+import type { SectionLink } from '@/lib/sections';
 import styles from '../pages.module.css';
 
 export const metadata = pageMetadata('findUs', '/find-us/');
@@ -43,9 +45,18 @@ export default function FindUsPage() {
     };
   });
   const drone = videoFor(site.media.findUsVideo.src);
+  // The section index (D86), as on Home, Venue and Menu; Getting here only while it is shown.
+  const index: SectionLink[] = [
+    { id: 'find-title', label: 'Find Us' },
+    { id: 'find-contact', label: 'Enquiries' },
+    { id: 'find-parking', label: 'Parking' },
+    ...(gettingHere.length ? [{ id: 'find-getting-here', label: 'Getting here' }] : []),
+    { id: 'find-careers', label: 'Careers' },
+  ];
   return (
     <MotionScope>
       <div className={styles.page}>
+        <SectionIndex sections={index} />
         <LandingStage className={landing.landing} labelledBy="find-title">
           <div className={landing.stage}>
             <div className={landing.clip}>

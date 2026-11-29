@@ -1,8 +1,9 @@
 /* Shared page layout for M1 placeholder sections. Section-specific design comes in M3–M6. */
 
-/* Menu page tone: dimmed, not black (PAGES.md Menu). Full width over the concrete wall. */
+/* Menu page tone: dimmed, not black (PAGES.md Menu). Full width over the concrete wall.
+   A little darker than the other pages' dim (D86), so the candle's light on the wall reads. */
 .dimmed {
-  background: rgb(12 11 10 / 0.72);
+  background: rgb(12 11 10 / 0.78);
   /* The dishes' pools of light reach past the cards; never into a sideways scroll. */
   overflow-x: clip;
 }

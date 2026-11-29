@@ -7,11 +7,12 @@ import {
   WineList,
 } from '@/components/home/HomeSections';
 import { PressSection } from '@/components/home/PressSection';
+import { SectionIndex } from '@/components/shared/section-nav/SectionIndex';
 import { pageMetadata, site } from '@/content';
 import { siteUrl } from '@/lib/env';
 import { weeklySummary } from '@/lib/hours';
 import { restaurantJsonLd, serialiseJsonLd } from '@/lib/jsonld';
-import { legacyRedirectScript } from '@/lib/nav';
+import { homeSections } from '@/lib/sections';
 import { MotionScope } from '@/motion/MotionScope';
 
 export const metadata = pageMetadata('home', '/');
@@ -28,14 +29,14 @@ function openDaysSummary(): string {
 export default function HomePage() {
   return (
     <MotionScope>
-      {/* Old `/?p=menu` style links (D43); inline so they move on before first paint. */}
-      <script dangerouslySetInnerHTML={{ __html: legacyRedirectScript() }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serialiseJsonLd(restaurantJsonLd({ ...site, website: siteUrl(site.website) })),
         }}
       />
+      {/* First, not last: the booking band must stay the page's last child (it meets the footer). */}
+      <SectionIndex sections={homeSections} />
       <HomeHero hoursSummary={openDaysSummary()} />
       <Philosophy />
       <VenueDescent />

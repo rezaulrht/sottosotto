@@ -30,7 +30,7 @@ export const LEGACY_PAGES: Readonly<Record<string, string>> = {
 /** The inline script for `/`: replaces `?p=<view>` with the new route before first paint. */
 export function legacyRedirectScript(): string {
   const map = JSON.stringify(LEGACY_PAGES);
-  return `(function(){var p=new URLSearchParams(location.search).get('p');var m=${map};if(p&&Object.prototype.hasOwnProperty.call(m,p)&&m[p]!=='/'){location.replace(m[p]+location.hash)}else if(p!==null){history.replaceState(null,'','/'+location.hash)}})();`;
+  return `(function(){if(location.pathname!=='/')return;var p=new URLSearchParams(location.search).get('p');var m=${map};if(p&&Object.prototype.hasOwnProperty.call(m,p)&&m[p]!=='/'){location.replace(m[p]+location.hash)}else if(p!==null){history.replaceState(null,'','/'+location.hash)}})();`;
 }
 
 /** True when `pathname` is the link's page (trailing slashes ignored). */

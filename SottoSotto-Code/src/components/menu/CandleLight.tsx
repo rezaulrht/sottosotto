@@ -8,8 +8,11 @@ import styles from './CandleLight.module.css';
  * transform in a rAF loop that stops when they settle; dishes switch `data-lit`, and CSS
  * fades opacity. Three inputs, one state:
  *   pointer  — desktop with a fine pointer: a candle follows the mouse and lights the dish
- *              under it, with a spark once per enter; over a dish the flame burns brighter
- *   centre   — touch / small screens: the dish crossing the middle of the screen is lit
+ *              under it, with a spark once per enter; over a dish the flame burns brighter.
+ *              Its light falls on the stone wall behind the menu (a warm pool that follows
+ *              the flame, under the page's dimming) and spreads further over a dish
+ *   centre   — touch / small screens: the dish crossing the middle of the screen is lit,
+ *              with a still pool of light on the wall around the middle of the screen
  *   held     — keyboard focus or an open allergen toggle (data-focus / data-open), every mode
  * Reduced motion: nothing runs and every dish stays lit. Without JS: every dish is lit.
  */
@@ -25,7 +28,12 @@ const NAV_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 
 
 type Mode = 'pointer' | 'centre';
 
-function pointerMode(root: HTMLElement, flame: HTMLElement, spark: HTMLElement): () => void {
+function pointerMode(
+  root: HTMLElement,
+  flame: HTMLElement,
+  spark: HTMLElement,
+  pool: HTMLElement,
+): () => void {
   let lit: HTMLElement | null = null;
   let tx = 0;
   let ty = 0;
@@ -58,6 +66,7 @@ function pointerMode(root: HTMLElement, flame: HTMLElement, spark: HTMLElement):
     lit?.removeAttribute('data-lit');
     lit = el;
     flame.toggleAttribute('data-over', !!el); // the candle burns brighter over a dish
+    pool.toggleAttribute('data-over', !!el); // and lights more of the wall
     if (el) {
       el.setAttribute('data-lit', '');
       sparkle();
@@ -68,12 +77,14 @@ function pointerMode(root: HTMLElement, flame: HTMLElement, spark: HTMLElement):
     x += (tx - x) * EASE;
     y += (ty - y) * EASE;
     flame.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    pool.style.transform = flame.style.transform;
     raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.2 ? requestAnimationFrame(tick) : 0;
   };
 
   const update = (target: Element | null) => {
     const overInteractive = !!target?.closest(INTERACTIVE);
     flame.toggleAttribute('data-hidden', !inside || overInteractive);
+    pool.toggleAttribute('data-hidden', !inside); // the light stays on over links
     light(inside ? (target?.closest<HTMLElement>(ITEM) ?? null) : null);
   };
 
@@ -138,6 +149,9 @@ function pointerMode(root: HTMLElement, flame: HTMLElement, spark: HTMLElement):
     window.removeEventListener('keydown', onKey);
     endKeyboard();
     flame.setAttribute('data-hidden', '');
+    pool.setAttribute('data-hidden', '');
+    pool.removeAttribute('data-over');
+    pool.style.removeProperty('transform');
     lit?.removeAttribute('data-lit');
   };
 }
@@ -196,12 +210,14 @@ export function CandleLight({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const flameRef = useRef<HTMLDivElement>(null);
   const sparkRef = useRef<HTMLDivElement>(null);
+  const poolRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     const flame = flameRef.current;
     const spark = sparkRef.current;
-    if (!root || !flame || !spark) return;
+    const pool = poolRef.current;
+    if (!root || !flame || !spark || !pool) return;
     const reduce = window.matchMedia(REDUCE);
     const fine = window.matchMedia(FINE);
     let stop: (() => void) | null = null;
@@ -215,7 +231,8 @@ export function CandleLight({ children }: { children: ReactNode }) {
       const mode: Mode = fine.matches ? 'pointer' : 'centre';
       root.setAttribute('data-candle-ready', '');
       root.setAttribute('data-candle-mode', mode);
-      const stopMode = mode === 'pointer' ? pointerMode(root, flame, spark) : centreMode(root);
+      const stopMode =
+        mode === 'pointer' ? pointerMode(root, flame, spark, pool) : centreMode(root);
       const stopHeld = heldLights(root);
       stop = () => {
         stopMode();
@@ -236,6 +253,10 @@ export function CandleLight({ children }: { children: ReactNode }) {
 
   return (
     <div ref={rootRef} className={styles.root}>
+      {/* The candle's light on the wall behind the menu (D86): moves with the flame. */}
+      <div ref={poolRef} className={styles.pool} aria-hidden="true" data-hidden="">
+        <div className={styles.poolLight} />
+      </div>
       {children}
       <div ref={flameRef} className={styles.cursor} aria-hidden="true" data-hidden="">
         <div className={styles.glow} />

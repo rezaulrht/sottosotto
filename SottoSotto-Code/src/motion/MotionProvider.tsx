@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { enterPage, watchRises } from './arrive';
 import { MOTION_QUERIES } from './conditions';
+import { setLenis } from './scroll-to';
 
 /** Jump to the URL hash target, honouring its scroll-margin-top (Lenis ignores it). */
 function scrollToHash(lenis: Lenis | null) {
@@ -54,10 +55,12 @@ export function MotionProvider() {
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
       lenisRef.current = lenis;
+      setLenis(lenis);
       detach = () => {
         gsap.ticker.remove(tick);
         lenis.destroy();
         lenisRef.current = null;
+        setLenis(null);
       };
     };
     const stop = () => {
