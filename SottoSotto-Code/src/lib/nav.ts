@@ -8,7 +8,7 @@ export const NAV_LINKS = [
 
 export type NavLink = (typeof NAV_LINKS)[number];
 
-/** The guest booking page (D59). Book a Table buttons link here; with JS they open the booking dialog. */
+/** The booking page (D84): direct visits and shared links; it sends guests on to Hospres. */
 export const BOOK_PATH = '/book/';
 
 /** Every route, for the sitemap and smoke tests. */

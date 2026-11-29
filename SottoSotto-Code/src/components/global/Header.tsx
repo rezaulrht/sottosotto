@@ -25,7 +25,7 @@ export function Header() {
               <NavLinks className={styles.list} linkClassName={styles.link} />
             </nav>
             <div className={styles.mobileNav}>
-              <MobileNav />
+              <MobileNav book={<BookButton />} />
             </div>
           </div>
           <Link href="/" className={styles.wordmark} aria-label={`${site.name}, home`}>

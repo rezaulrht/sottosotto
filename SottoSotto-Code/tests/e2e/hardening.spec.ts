@@ -111,9 +111,5 @@ test('no CSP violations on any route, including GA4 after consent', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: site.copy.cookieBanner.accept }).click();
   await page.waitForFunction(() => document.getElementById('ga4-gtag') !== null);
-  // Open the booking dialog too (its own client code).
-  await page.getByRole('banner').getByRole('link', { name: 'Book a Table' }).click();
-  await expect(page.getByRole('dialog', { name: 'Book a Table' })).toBeVisible();
-  await expect(page.getByRole('dialog').getByRole('button').first()).toBeVisible();
   expect(violations).toEqual([]);
 });

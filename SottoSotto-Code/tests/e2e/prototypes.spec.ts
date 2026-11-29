@@ -64,7 +64,7 @@ test.describe('home hero', () => {
   test('the badge is a real booking link', async ({ page }) => {
     await page.goto('/');
     const badge = page.locator('[data-hero]').getByRole('link', { name: 'Book a Table' });
-    await expect(badge.last()).toHaveAttribute('href', site.booking.page);
+    await expect(badge.last()).toHaveAttribute('href', site.booking.url);
   });
 });
 

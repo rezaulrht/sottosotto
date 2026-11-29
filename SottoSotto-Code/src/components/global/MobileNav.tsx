@@ -1,16 +1,17 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { BookButton } from './BookButton';
 import { NavLinks } from './NavLinks';
 import styles from './MobileNav.module.css';
 
 /**
  * Full-screen overlay menu for small screens. A native modal <dialog> gives focus
  * trapping, Escape to close and an inert page. Book a Table stays in the header.
+ * `book` is the Book a Table button, rendered by the server Header (it reads site.json).
+ * Following it opens Hospres in a new tab, so the menu closes first.
  */
-export function MobileNav() {
+export function MobileNav({ book }: { book: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -47,7 +48,8 @@ export function MobileNav() {
           <nav aria-label="Main">
             <NavLinks className={styles.list} linkClassName={styles.link} onNavigate={close} />
           </nav>
-          <BookButton />
+          {/* The link inside handles keys; this only closes the menu when it is followed. */}
+          <div onClick={close}>{book}</div>
         </div>
       </dialog>
     </>

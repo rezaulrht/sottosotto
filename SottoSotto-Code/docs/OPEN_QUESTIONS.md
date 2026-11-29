@@ -4,7 +4,7 @@ Nothing here may be guessed. When a question is answered, update the data or doc
 
 **Blocks launch** = cannot go live without it. **Blocks build** = that part cannot be finished without it.
 
-Last updated 2026-11-14 (Update 1). Answered and removed: Q6 (venue photos: the client sent 32 new photos on 2026-11-19, D76), Q19 (signature dishes: Home shows the menu's courses instead, D68), Q25 (Hospres in a sheet: no longer needed, D59), Q2 (parking list: replaced by Q30), Q17 (privacy policy: used as is, D25), Q20 (architecture approved), Q26 (placeholder video, D50), Q43 (static map, D42), Q44 (Next.js, D30), Q46 (tools approved), Q49 (branching, D49).
+Last updated 2026-11-14 (Update 1). Answered and removed: Q8, Q50 and Q51 (booking: Book a Table opens the restaurant's Hospres page, D84), Q6 (venue photos: the client sent 32 new photos on 2026-11-19, D76), Q19 (signature dishes: Home shows the menu's courses instead, D68), Q25 (Hospres in a sheet: no longer needed, D59), Q2 (parking list: replaced by Q30), Q17 (privacy policy: used as is, D25), Q20 (architecture approved), Q26 (placeholder video, D50), Q43 (static map, D42), Q44 (Next.js, D30), Q46 (tools approved), Q49 (branching, D49).
 
 ## Client: facts
 
@@ -52,13 +52,10 @@ Last updated 2026-11-14 (Update 1). Answered and removed: Q6 (venue photos: the 
 
 | # | Question | Why it matters | Blocks |
 |---|---|---|---|
-| Q50 | Booking rules for the new booking screens: time between slots (now 15 min), last seating before each session ends (now 60 min; see Q13), how far ahead guests can book (now 60 days), minimum notice (now 2 hours), deposits or card details, and how guests amend or cancel. All MOCK in `site.json` `booking.rules`. The limit of 5 guests comes from the current Hospres widget. | Booking flow | Launch |
-| Q51 | The restaurant uses Hospres for its bookings today. Does the client agree to stop using it on the website (D59)? Existing bookings and the staff's workflow are in Hospres. | Booking, staff workflow | Launch |
 | Q52 | Cookie banner wording (new, in `site.json` `copy.cookieBanner`, flagged to confirm): heading "Cookies", the sentence explaining Google Analytics, and the labels "Accept analytics", "Reject" and "Cookie settings". Please approve or edit. | The banner is shown to every new visitor | Launch |
 | Q53 | Two of the press pages you sent show awards (FOUR Bath: "Best Italian, Winner", Great Food Awards 2012; InBath: Best Italian Restaurant at the Bath Good Food Awards). Earlier you told us those awards were not genuine. Please confirm in writing that we may show these pages. | Home press section | Launch |
 | Q54 | The press pages look digitally restored, and the FOUR Bath page's small text is garbled. Can you send the original scans or photos of the cuttings? | Home press section | Launch |
 | Q55 | Dates and publication names missing on four press pages: the Bath Life review (pages 38–39), InBath (May/June, which year?), Beautiful Bath, and the restaurant guide listing (which publication?). | Home press section | No |
-| Q8 | Booking backend (D59): Hospres is no longer used, so where are bookings stored and how does staff see, change and cancel them (our own backend, or another booking provider with an API)? Until this is decided the guest screens are a preview and nothing is booked; the production build stays blocked. | Taking real bookings | Launch |
 | Q11 | Access to the GA4 property `G-2TMCMCTHRD` (who owns it, admin access for us) and to Google Business Profile. | Analytics, consistent address and hours on Google | Launch |
 | Q41 | Hosting account: who owns and pays for it (client or agency)? Recommendation is Cloudflare Pages (free tier allows commercial use). | Deploys, staging, ownership at hand-over | Build (staging, M9) |
 | Q42 | Domain: who is the registrar, who controls DNS, and which provider runs the info@ and careers@ mailboxes? We need the full current DNS record list (MX, SPF, DKIM, DMARC) before any change. Also: `www.sottosotto.co.uk` or the bare domain as the main address? | Launch without breaking email | Launch |

@@ -50,7 +50,7 @@ describe('JSON-LD Restaurant (D43)', () => {
       url: 'https://www.sottosotto.co.uk/',
       servesCuisine: 'Italian',
       menu: 'https://www.sottosotto.co.uk/menu/',
-      acceptsReservations: 'https://www.sottosotto.co.uk/book/',
+      acceptsReservations: 'https://app.hospres.com/YO7Z73/reserve',
     });
     expect(ld.openingHoursSpecification).toEqual([
       {

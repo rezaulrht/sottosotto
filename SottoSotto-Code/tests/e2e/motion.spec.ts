@@ -50,22 +50,6 @@ test('groups below the fold rise in the first time they are seen', async ({ page
   await expect(parking.getByRole('heading', { level: 3 })).toHaveCount(3);
 });
 
-test('booking steps slide in from the side you are heading', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-11-17T10:00:00Z'));
-  await page.goto('/book/');
-  const flow = page.locator('[data-dir], main [class*="flow"]').first();
-  // The first step is not animated in.
-  await expect(flow).not.toHaveAttribute('data-dir', /.+/);
-  await page.getByRole('button', { name: 'Wednesday 18 November' }).click();
-  await expect(flow).toHaveAttribute('data-dir', 'forward');
-  await expect(flow.locator('section').first()).toHaveCSS('animation-name', /step-in/);
-  await flow
-    .getByRole('button', { name: /change/i })
-    .first()
-    .click();
-  await expect(flow).toHaveAttribute('data-dir', 'back');
-});
-
 test('privacy: a reading line follows the scroll', async ({ page }) => {
   await page.goto('/privacy/');
   const line = page.locator('main [aria-hidden="true"]').first();

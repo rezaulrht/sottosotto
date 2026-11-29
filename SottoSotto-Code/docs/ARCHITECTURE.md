@@ -75,7 +75,7 @@ SottoSotto-Code/
   docs/                 Planning docs (behaviour, decisions, questions)
   data/                 Content JSON: the only content source (D4)
   src/
-    app/                Routes: layout.tsx (Header, Footer, BookingModal, CookieBanner, MockBadge),
+    app/                Routes: layout.tsx (Header, Footer, CookieBanner, MockBadge),
                         page.tsx, menu/, venue/, find-us/, privacy/, not-found.tsx, sitemap.ts, robots.ts
     components/
       global/           Site-wide components (§4.1)
@@ -87,7 +87,7 @@ SottoSotto-Code/
     content/            Zod schemas, loaders, typed exports, image manifest
     lib/                Hours, prices, SEO/JSON-LD, environment, tokens
     motion/             Scroll setup, effect registry, effects, candle
-    booking/            Booking dialog, guest flow, rules, provider interface, mock provider (D59)
+    booking/            Parked (D84): booking dialog, guest flow, rules, provider interface, mock provider (D59)
     consent/            Consent store, banner logic, GA4 loader
     styles/             tokens.css, reset, base, typography
   public/
@@ -112,8 +112,7 @@ SottoSotto-Code/
 | `app/layout.tsx` | `<head>` (metadata, fonts, JSON-LD), skip link, header, footer, modal, banner, badge | — |
 | `Header` | Nav left, logo centre, Book right; transparent over the hero, solid and smaller after scroll | Tiny (IntersectionObserver on a sentinel) |
 | `MobileNav` | Full-screen overlay menu, focus trapped, Escape closes | Small |
-| `BookButton` | Link to `/book/` with `data-booking`: without JS it opens the booking page; with JS it opens the booking dialog (D59) | None |
-| `BookingModal` | Native `<dialog>` shell + provider slot (§8) | Loaded on first open |
+| `BookButton` | Link to the Hospres booking page in a new tab, `data-booking` (D84) | None |
 | `CookieBanner` | Accept / Reject with equal weight; "Cookie settings" link in the footer reopens it | ~3 KB |
 | `Footer` | Philosophy line, hours, address, phone, info@, privacy, social (D10) | — |
 | `HoursChip` | "Open today · 12–2 & 5–10" / "Closed today, we reopen Tuesday" (§5.2) | ~1 KB |
@@ -281,20 +280,17 @@ How it works:
 - **Proved first** in M2 with a performance trace on a mid-range laptop and a real phone.
 - **M2 findings:** focus and open allergen toggles light a dish through attributes CandleLight sets (`data-focus`, `data-open`), not `:focus-within` / `:has()`, which re-matched the whole menu on every change (long tasks). Text colour switches without a transition; only the photo overlay and the pool of light fade (opacity). Headless traces (software rendering, busy machine) were inconclusive for the full menu; the real-laptop trace decides.
 
-## 8. Booking (D59)
+## 8. Booking (D84)
 
-Hospres is not used. The guest booking screens are ours; the backend is still to come (Q8).
+Bookings are taken by the restaurant's Hospres account. We only link to it.
 
 | Part | Detail |
 |---|---|
-| Entry points | Every Book a Table link points to `/book/` (works without JS: the page gives the phone number). With JS, one delegated listener catches `[data-booking]` clicks and opens the booking `<dialog>` instead. On `/book/` itself the flow is inline |
-| Dialog | Native `<dialog>` with `showModal()`: focus trap, Escape, inert page; focus returns to the opener; page scroll locked; `data-lenis-prevent`. Centred panel on desktop, full-height sheet on phones. Closes the mobile menu first when opened from it |
-| Flow | `src/booking/BookingFlow.tsx`: date → guests → time → details → confirmation, focus moved to each step's heading. "Today" is computed in the browser in Europe/London (the static HTML cannot know the date) |
-| Rules | `src/booking/rules.ts` (pure, unit-tested): calendar dates as `YYYY-MM-DD` London dates; slots from `site.json` hours every `slotMinutes`, last seating `lastSeatingMinutesBeforeClose` before each session ends, `minNoticeMinutes` for today, `bookingWindowDays` ahead; weekly closed days and closures greyed with the reason announced |
-| Provider seam | `BookingProvider { availability(date, partySize), submit(request) }` in `src/booking/types.ts`. Today `mock-provider.ts`: stable made-up availability, `submit` books nothing and returns a `PREVIEW-` reference. A real provider replaces it without touching the screens |
-| Guard | `booking.rules` and `booking.availability` are flagged mock, so a production build stays blocked until the backend and rules exist |
-
-**Backend (later, Q8).** A static site cannot store bookings. Options: a small serverless API with a database and a staff view, or another booking provider's API behind the same seam. If an API needs a secret key, it is called from a serverless function, never from the browser.
+| Entry points | `BookButton` and `RotatingBadge` are plain links to `site.json` `booking.url` with `target="_blank"` and `rel="noopener noreferrer"`, plus a screen-reader "(opens in a new tab)". They work without JS. `data-booking` marks them for press styles and tests |
+| Mobile menu | `MobileNav` (client) takes the button as a `book` prop from the server `Header`, so `site.json` stays out of the client bundle; following it closes the menu |
+| `/book/` | For direct visits and shared links: the booking note, a "Book online" button to Hospres, the phone and the email |
+| Why not an iframe | CSP `frame-src 'none'`; the Hospres `session` cookie has no `SameSite`, so Chrome and Safari may drop it in a cross-site frame; the Hospres page is fixed-width |
+| Parked | `src/booking/` (dialog, flow, rules, provider seam, mock provider) from D59 is not rendered anywhere. It stays for a possible Hospres API later. `booking.rules` and `booking.availability` in `site.json` feed only it, but are still flagged mock |
 
 ## 9. Consent, analytics and map
 
@@ -397,7 +393,7 @@ One source, `config/headers.ts`, emitted after the build by `scripts/emit-header
 | Versions | Pinned exact versions, each released at least two weeks before install (Next.js 16.4.x, React 19.x, Zod 4, GSAP 3.15, Lenis 1.3). TypeScript 6 (TypeScript 7 is the new native compiler; its compatibility with Next.js type-checking is not yet relied on) |
 | Config | `output: "export"`, `trailingSlash: true` (each route becomes `route/index.html`, which every static host serves without rewrites), `images: { unoptimized: true }` (our `Picture` component does the work) |
 | Ruled out by static export | Middleware, ISR, server actions, dynamic route handlers, `next/image` optimisation, `headers()` / `redirects()` / `rewrites()` in `next.config` (all move to host files, as planned) |
-| Server vs client | Pages and sections are Server Components (static HTML). Client Components only for: Header scroll state, MobileNav, HoursChip, MotionProvider and effects, Menu tabs and candle, BookingModal, CookieBanner, VideoBackground, MockBadge |
+| Server vs client | Pages and sections are Server Components (static HTML). Client Components only for: Header scroll state, MobileNav, HoursChip, MotionProvider and effects, Menu tabs and candle, CookieBanner, VideoBackground, MockBadge |
 | Data | JSON imported in Server Components only, so content never ships as a JS bundle. Client Components receive only the props they need (e.g. the HoursChip gets the hours object) |
 | Metadata | `generateMetadata` / `metadata` per route from `seo.json`; `app/sitemap.ts` and `app/robots.ts` (both work with static export) |
 | Hash routes | `/menu#dessert`: tabs use `history.replaceState`; on load the provider scrolls to the hash after layout |

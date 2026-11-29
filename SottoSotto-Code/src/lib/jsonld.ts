@@ -51,6 +51,7 @@ interface SiteForJsonLd {
   address: { line1: string; city: string; postcode: string };
   geo: { lat: number; lng: number };
   social: Array<{ url: string }>;
+  booking: { url: string };
 }
 
 export function restaurantJsonLd(site: SiteForJsonLd): Record<string, unknown> {
@@ -62,7 +63,7 @@ export function restaurantJsonLd(site: SiteForJsonLd): Record<string, unknown> {
     url: url('/'),
     servesCuisine: 'Italian',
     menu: url('/menu/'),
-    acceptsReservations: url('/book/'),
+    acceptsReservations: site.booking.url,
   };
   if (isClean(site.hours.weekly)) ld.openingHoursSpecification = openingHours(site.hours.weekly);
   if (isClean(site.contact)) ld.telephone = site.contact.phoneE164;

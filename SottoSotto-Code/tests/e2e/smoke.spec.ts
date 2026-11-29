@@ -70,11 +70,11 @@ for (const route of ROUTES) {
   });
 }
 
-test('Book a Table is a real link to the booking page (no-JS fallback)', async ({ page }) => {
+test('Book a Table is a real link to Hospres (no-JS fallback)', async ({ page }) => {
   await page.goto('/');
   // By role: the closed mobile menu (also inside the header) is not in the accessibility tree.
   const book = page.getByRole('banner').getByRole('link', { name: /^Book a Table/ });
-  await expect(book).toHaveAttribute('href', site.booking.page);
+  await expect(book).toHaveAttribute('href', site.booking.url);
   await expect(book).toBeVisible();
 });
 

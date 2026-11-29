@@ -3,10 +3,9 @@ import type { ReactNode } from 'react';
 import { Footer } from '@/components/global/Footer';
 import { Header } from '@/components/global/Header';
 import { MockBadge, showMockBadge } from '@/components/global/MockBadge';
-import { bookingFlowProps, seo, site } from '@/content';
+import { seo, site } from '@/content';
 import { siteEnv, siteUrl } from '@/lib/env';
 import { MotionProvider } from '@/motion/MotionProvider';
-import { BookingDialog } from '@/booking/BookingDialog';
 import { CookieBanner } from '@/consent/CookieBanner';
 import { colors } from '@/lib/tokens';
 import { fontVariables } from './fonts';
@@ -44,7 +43,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <MockBadge />
         <MotionProvider />
-        <BookingDialog note={site.copy.bookingNote} {...bookingFlowProps()} />
         <CookieBanner
           copy={site.copy.cookieBanner}
           measurementId={site.analytics.ga4MeasurementId}

@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { BOOK_PATH } from '@/lib/nav';
+import { site } from '@/content';
 import styles from './RotatingBadge.module.css';
 
 interface Props {
@@ -11,13 +10,19 @@ const R = 46;
 const CIRCUMFERENCE = 2 * Math.PI * R;
 
 /**
- * Slowly rotating circular "Book a table" badge (PAGES.md Home §1). A real link to the
- * booking page (`data-booking` opens the booking dialog). Rotation is CSS only, off under
+ * Slowly rotating circular "Book a table" badge (PAGES.md Home §1). Opens the Hospres
+ * booking page in a new tab, like every Book a Table button (D84). Rotation is CSS only, off under
  * reduced motion, and stops with the hero's pause button.
  */
 export function RotatingBadge({ text = 'Book a table' }: Props) {
   return (
-    <Link href={BOOK_PATH} data-booking="" className={styles.badge}>
+    <a
+      href={site.booking.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-booking=""
+      className={styles.badge}
+    >
       <svg viewBox="0 0 120 120" aria-hidden="true" className={styles.ring}>
         <defs>
           <path
@@ -40,7 +45,7 @@ export function RotatingBadge({ text = 'Book a table' }: Props) {
         height={36}
         className={styles.mark}
       />
-      <span className="sr-only">Book a Table</span>
-    </Link>
+      <span className="sr-only">Book a Table (opens in a new tab)</span>
+    </a>
   );
 }

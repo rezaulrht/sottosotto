@@ -252,7 +252,8 @@
     }
   ],
   "booking": {
-    "_note": "Guest booking screens built in-house (D59): Hospres removed at the user's request (2026-11-15). No backend yet: availability is generated and nothing is booked (Q8).",
+    "_note": "Book a Table opens the restaurant's Hospres booking page in a new tab (D84, replaces D59's in-house screens). Account YO7Z73, seen on the current site (investigations/sottosotto/ledger.md). A plain link, not an iframe. The in-house screens (src/booking/) are parked; rules and availability below feed only them.",
+    "url": "https://app.hospres.com/YO7Z73/reserve",
     "page": "/book/",
     "maxPartySize": 5,
     "_maxPartySizeSource": "The current Hospres widget states the restaurant cannot accommodate parties larger than 5.",

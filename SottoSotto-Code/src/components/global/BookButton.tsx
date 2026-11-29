@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { BOOK_PATH } from '@/lib/nav';
+import { site } from '@/content';
 import styles from './BookButton.module.css';
 
 interface Props {
@@ -9,17 +8,20 @@ interface Props {
 }
 
 /**
- * Book a Table (D59). A real link to the booking page, so it works without JS; with JS the
- * booking dialog catches `[data-booking]` clicks and opens the same flow in place.
+ * Book a Table (D84). Opens the restaurant's Hospres booking page in a new tab. Works
+ * without JS. `data-booking` marks every booking link (press feedback styles, tests).
  */
 export function BookButton({ label = 'Book a Table', variant = 'solid', className }: Props) {
   return (
-    <Link
-      href={BOOK_PATH}
+    <a
+      href={site.booking.url}
+      target="_blank"
+      rel="noopener noreferrer"
       data-booking=""
       className={[styles.button, styles[variant], className].filter(Boolean).join(' ')}
     >
       {label}
-    </Link>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }

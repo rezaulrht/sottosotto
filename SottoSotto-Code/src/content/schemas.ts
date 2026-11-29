@@ -150,6 +150,7 @@ export const siteSchema = z.strictObject({
   ),
   social: z.array(z.strictObject({ platform: nonEmpty, url: httpsUrl, ...flagged })),
   booking: z.strictObject({
+    url: httpsUrl,
     page: z.literal('/book/'),
     maxPartySize: z.number().int().min(1).max(20),
     rules: z.strictObject({

@@ -28,13 +28,11 @@ const PROTOTYPES = [
   },
   {
     href: '/book/',
-    title: 'Booking (preview)',
+    title: 'Booking (Hospres)',
     checks: [
-      'Any Book a Table button opens the booking dialog; on a phone it is a full-screen sheet.',
-      'Sundays, Mondays and holiday closures are greyed out; past days too.',
-      'Pick a date, guests (1–5) and a time; some times show as fully booked (made up).',
-      'Your details: try leaving a field empty to see the error messages.',
-      'It always says preview: nothing is sent or booked yet.',
+      'Any Book a Table button opens the Hospres booking page in a new tab; this site stays open.',
+      'On a phone, the button in the menu closes the menu as the new tab opens.',
+      'The booking page itself offers the same button, the phone number and the email.',
     ],
   },
 ];
