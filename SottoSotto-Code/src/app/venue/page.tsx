@@ -99,7 +99,7 @@ function RoomChapter({ room }: { room: Room }) {
  * own photos (D76). Street level on North Parade; scrolling takes the stairs (the street
  * closes overhead, the stone takes over); below, Our story and the rooms, each a chapter of
  * large niches set into the stone wall (D94). Scroll motion is CSS only; without it (reduced motion, older
- * browsers) every part reads as a plain, static page. "Our story" text is MOCK (Q34).
+ * browsers) every part reads as a plain, static page. "Our story" is from the press pages (D97).
  */
 export default function VenuePage() {
   const { opening, setting, stairs, story, wall, bookingPrompt } = venue;
@@ -138,22 +138,8 @@ export default function VenuePage() {
       {/* 2. Street level */}
       <section className={styles.street} aria-labelledby="venue-street">
         <div className={`container ${styles.streetGrid}`}>
-          {/* The river and the way in from the street, side by side (D94). */}
-          <div className={styles.streetPhotos}>
-            <div className={styles.streetPhoto} data-effect="image-unmask">
-              <VenuePhoto
-                image={setting.image}
-                sizes="(min-width: 64em) 58vw, (min-width: 30em) 62vw, 100vw"
-                ratio="3 / 2"
-              />
-            </div>
-            <VenuePhoto
-              image={setting.entrance}
-              sizes="(min-width: 64em) 30vw, (min-width: 30em) 33vw, 100vw"
-              ratio="4 / 5"
-              className={styles.entrance}
-              rise
-            />
+          <div className={styles.streetPhoto} data-effect="image-unmask">
+            <VenuePhoto image={setting.image} sizes="(min-width: 64em) 58vw, 100vw" ratio="3 / 2" />
           </div>
           <div className={styles.streetText} data-rise="">
             <h2 id="venue-street" className={styles.heading}>
@@ -169,7 +155,7 @@ export default function VenuePage() {
         </div>
       </section>
 
-      {/* 3. The stairs: the street closes overhead as you go down (CSS scroll timeline). */}
+      {/* 3. The stairs: the street closes overhead as you go down, and the door rises (CSS scroll timeline). */}
       <div className={styles.stairs} data-venue-stairs="">
         <div className={styles.stairsStage}>
           {stone ? (
@@ -196,13 +182,25 @@ export default function VenuePage() {
               , via Wikimedia Commons
             </p>
           ) : null}
-          <p className={`container ${styles.stairsLine}`}>
-            {steps.map((step, i) => (
-              <span key={step} style={{ '--i': i } as CSSProperties}>
-                {step}{' '}
-              </span>
-            ))}
-          </p>
+          <div className={`container ${styles.stairsRow}`}>
+            <p className={styles.stairsLine}>
+              {steps.map((step, i) => (
+                <span key={step} style={{ '--i': i } as CSSProperties}>
+                  {step}{' '}
+                </span>
+              ))}
+            </p>
+            {/* The door at the foot of the stairs (D96): it rises into view as you go down. */}
+            <div className={styles.stairsDoor} data-venue-door="">
+              <VenuePhoto
+                image={stairs.entrance}
+                sizes="(min-width: 48em) 24rem, 60vw"
+                ratio="4 / 5"
+                className={`${styles.niche} ${styles['niche-arch']}`}
+                frameClassName={styles.arch}
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -214,7 +212,7 @@ export default function VenuePage() {
           </div>
         ) : null}
 
-        {/* 4a. Our story (MOCK, Q34): left out of the client demo until the text exists (D83). */}
+        {/* 4a. Our story, from the press pages the client sent (D97); left out of the demo only if mock (D83). */}
         {showStory ? (
           <section className={styles.story} aria-labelledby="venue-story">
             <div className={`container ${styles.storyGrid}`}>
@@ -230,7 +228,21 @@ export default function VenuePage() {
                 <h2 id="venue-story" className={styles.heading}>
                   {story.heading}
                 </h2>
-                <p className={styles.lead}>{story.text}</p>
+                {story.paragraphs.map((text, i) => (
+                  <p key={i} className={i === 0 ? styles.lead : styles.body}>
+                    {text}
+                  </p>
+                ))}
+                {story.quote ? (
+                  <figure className={styles.storyQuote}>
+                    <blockquote>
+                      <p>{story.quote.text}</p>
+                    </blockquote>
+                    <figcaption>
+                      {story.quote.by}, to {story.quote.source}
+                    </figcaption>
+                  </figure>
+                ) : null}
               </div>
             </div>
           </section>

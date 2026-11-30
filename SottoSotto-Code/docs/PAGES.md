@@ -59,8 +59,8 @@ The page reads like a slow walk through the space.
 |---|---|---|
 | 1 | Opening | Full-screen photo (the vault through the lattice screens), slow zoom on scroll. |
 | 2 | Street level | "On North Parade": the river photo wide, the street fact as a pull quote (needs verification before launch, Q33). |
-| 3 | The stairs | "Leave the street, take the stairs, and step inside." The stage is held while scrolling: the street closes to a strip of daylight overhead, step edges rise past, the stone takes over and the line arrives a step at a time. CSS only; static line on the stone where unsupported or with reduced motion (D77). |
-| 4a | Our story | In the vault: the relief in an arched niche beside the text. **(MOCK)** text until the client sends it (Q34). |
+| 3 | The stairs | "Leave the street, take the stairs, and step inside." The stage is held while scrolling: the street closes to a strip of daylight overhead, step edges rise past, the stone takes over and the line arrives a step at a time, while the entrance (the client's photo of the sign) rises from below into an arched doorway beside it, fully in view as "and step inside." lands (D96). Phones: the door sits below the line. CSS only; static line and door on the stone where unsupported or with reduced motion (D77). |
+| 4a | Our story | In the vault: the relief in an arched niche beside the text: two short paragraphs and a quote from Antonio, all from the 2011–12 press the client sent (D97). Flagged for the client to confirm (Q34). |
 | 4b | The rooms | Four chapters, one per room: the vault, the bar, the cellar, the stonework (D94). A room opens with one wide window shaped like the vault, which widens from a narrow arch as it scrolls in, then a row of large niches (a swipe row on phones). The stonework shows the carvings at size in plaque, round and arch frames. Static under reduced motion. |
 | 5 | Booking prompt | "See it for yourself" + Book a Table, still on the stone. |
 

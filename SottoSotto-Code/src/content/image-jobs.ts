@@ -24,8 +24,8 @@ export interface VenueImageRef {
 export interface VenueImages {
   opening: { image: VenueImageRef };
   descent: { images: VenueImageRef[] };
-  setting: { image: VenueImageRef; entrance?: VenueImageRef };
-  stairs?: { image: VenueImageRef };
+  setting: { image: VenueImageRef };
+  stairs?: { image: VenueImageRef; entrance?: VenueImageRef };
   story: { image: VenueImageRef };
   wall: { texture: VenueImageRef; rooms: Array<{ images: VenueImageRef[] }> };
   /** Venue photos used on Home (D76). */
@@ -48,8 +48,8 @@ export function venueImageRefs(venue: VenueImages): VenueImageRef[] {
     venue.opening.image,
     ...venue.descent.images,
     venue.setting.image,
-    ...(venue.setting.entrance ? [venue.setting.entrance] : []),
     ...(venue.stairs ? [venue.stairs.image] : []),
+    ...(venue.stairs?.entrance ? [venue.stairs.entrance] : []),
     venue.story.image,
     venue.wall.texture,
     ...venue.wall.rooms.flatMap((r) => r.images),

@@ -481,15 +481,16 @@ export const venueSchema = z.strictObject({
     fact: z.strictObject({ text: nonEmpty, needsVerification: z.boolean(), source: nonEmpty }),
     close: nonEmpty,
     image: venueImage,
-    /** The way in from the street, beside the river photo (D94). */
-    entrance: venueImage,
   }),
-  /** The street seen as you go down the stairs (D80). */
-  stairs: z.strictObject({ image: venueImage }),
+  /** The street seen as you go down the stairs (D80), and the entrance at their foot (D96). */
+  stairs: z.strictObject({ image: venueImage, entrance: venueImage }),
+  /** Our story, from the press pages the client sent (D97); the client confirms it (Q34). */
   story: z.strictObject({
     mock: z.boolean().optional(),
+    toConfirm: z.boolean().optional(),
     heading: nonEmpty,
-    text: nonEmpty,
+    paragraphs: z.array(nonEmpty).min(1),
+    quote: z.strictObject({ text: nonEmpty, by: nonEmpty, source: nonEmpty }).optional(),
     image: venueImage,
   }),
   /** The vault's stone wall and the rooms set into it, in chapters of large niches (D77, D94). */

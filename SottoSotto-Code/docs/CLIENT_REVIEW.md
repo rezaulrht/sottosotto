@@ -22,7 +22,7 @@ The site cannot go live until both lists are empty: the production build refuses
 | Q29 | Please confirm or correct our estimated allergens for the three sparkling cocktails, which are not on the bar form: Bellini none · Hugo Spritz Citrus (can be made without) · Aperol Spritz Citrus. Team proposal: do not show these until confirmed. |
 | Q30 | The address of the Bath Cricket Club Public Car Park. (Walking times are now measured and the "Getting here" lines written by us from OpenStreetMap routing, D80.) |
 | Q33 | Verify the North Parade text against a reliable source (e.g. Historic England) before launch: "designed by John Wood the Elder in 1741", "honey-coloured Bath stone", "views over the River Avon and Parade Gardens". It came from a Google summary. |
-| Q34 | The restaurant's own story: who founded it and when it opened. A MOCK placeholder is in `data/venue.json`. The Bath Chronicle page the client sent (26 January 2012) says Sotto Sotto opened then, founded by Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia: is that right, and can we use it? |
+| Q34 | Our story is now written from the press pages the client sent (D97): opened at the end of 2011 by Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia, after almost two years of planning; the name means 'underground'; Antonio's quote to The Bath Chronicle. Is all of it still right today, and can the three be named? |
 | Q38 | The allergen list differs from the UK's 14 regulated allergens: it has no Sulphites (present in wine and Prosecco), Lupin or Peanuts, uses "Nuts" for all nuts, and "Lactose" rather than "Milk". D20 stands; we ask the client to confirm they are happy with that wording on the public site, ideally with their food-safety adviser. |
 | Q39 | A few allergy-form entries to double-check: Linguine con gamberi lists Crustaceans as "can be made without" in a prawn dish; Risotto con zucchine e salmone lists Crustaceans and Molluscs (not in the description). Is there a "may contain" / cross-contamination note to add? |
 | Q42 | Domain: who is the registrar, who controls DNS, and which provider runs the info@ and careers@ mailboxes? We need the full current DNS record list (MX, SPF, DKIM, DMARC) before any change. Also: `www.sottosotto.co.uk` or the bare domain as the main address? |
@@ -65,7 +65,7 @@ The site cannot go live until both lists are empty: the production build refuses
 | Where | What | Why |
 |---|---|---|
 | `setting.fact` |  | to verify |
-| `story` |  | placeholder |
+| `story` |  | to confirm |
 
 ### `data/seo.json` (7)
 

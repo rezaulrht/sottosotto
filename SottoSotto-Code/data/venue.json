@@ -63,17 +63,10 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath,_Somerset_-_01.jpg"
       },
       "_note": "Openly licensed street photo from Wikimedia Commons (D63), downloaded with the user's OK on 2026-11-15. Original in sotto sotto assets/commons/. The credit line must stay with the photo. Can be replaced by the client's own photo."
-    },
-    "entrance": {
-      "mock": false,
-      "src": "client-2026-11-30/19-entrance-sign.png",
-      "alt": "The Sotto Sotto sign hanging from an iron bracket at night, a blue Entrance sign lit below it",
-      "caption": null,
-      "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
     }
   },
   "stairs": {
-    "_note": "The street as you go down the stairs (D80): a different photo from the street section above it.",
+    "_note": "The street as you go down the stairs (D80): a different photo from the street section above it. At the foot of the stairs, the entrance: the door you reach as the line ends (D96).",
     "image": {
       "mock": false,
       "src": "commons/Bath, North Parade Road - night.jpg",
@@ -86,19 +79,35 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath_,_North_Parade_Road_-_geograph.org.uk_-_7905071.jpg"
       },
       "_note": "Openly licensed photo from Wikimedia Commons, downloaded with the user's OK on 2026-11-19 (D80). Original (2400 px copy) in sotto sotto assets/commons/. The credit line must stay with the photo."
+    },
+    "entrance": {
+      "mock": false,
+      "src": "client-2026-11-30/19-entrance-sign.png",
+      "alt": "The Sotto Sotto sign hanging from an iron bracket at night, a blue Entrance sign lit below it",
+      "caption": null,
+      "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
     }
   },
   "story": {
-    "mock": true,
+    "toConfirm": true,
     "heading": "Our story",
-    "text": "(MOCK) Placeholder: who founded Sotto Sotto and when it opened. To come from the client.",
+    "paragraphs": [
+      "The name means underground, and so is the restaurant: old cellars in the basement of a Georgian building on North Parade, below the street.",
+      "Three Italians opened it at the end of 2011, after almost two years of planning: Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia. They put their savings into it, refurbished the basement and spent months refining the menu."
+    ],
+    "quote": {
+      "text": "We keep up with Italy, not with what people are doing here. We look to Italy.",
+      "by": "Antonio Abategiovanni",
+      "source": "The Bath Chronicle"
+    },
     "image": {
       "mock": false,
       "src": "client-2026-11-30/05-relief-two-figures.png",
       "alt": "A carved stone relief of two classical figures set into the stone wall",
       "caption": null,
       "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-    }
+    },
+    "_note": "From the press pages the client sent (D97): The Bath Chronicle, 26 January 2012 (three founders, almost two years of planning, savings, refurbished basement, months on the menu, the quote); The Bath Magazine, February 2012 (opened in December by its joint owners; the name means 'underground'; a vault below the city streets); Western Daily Press, 10 March 2012 (opened at the end of 2011; old cellars in the basement of a Georgian building). Press dates are not shown (D92). toConfirm: the client confirms the founders can be named today (Q34)."
   },
   "wall": {
     "_note": "The Venue page wall (D77, reworked D94): the stone texture behind the vault, and the rooms in chapters of large niches. layout: hall (one wide arched window that opens as you scroll), pair, row or stonework. shape: arch, round or plaque.",

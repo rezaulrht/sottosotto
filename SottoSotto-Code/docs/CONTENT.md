@@ -83,7 +83,9 @@ This text describes the street, not the restaurant. It must not be reworded to i
 | Item | Text | Status |
 |---|---|---|
 | Heading | Our story | New |
-| Body | **(MOCK)** Placeholder: who founded Sotto Sotto and when it opened. To come from the client. | Hold (Q34) |
+| Body 1 | The name means underground, and so is the restaurant: old cellars in the basement of a Georgian building on North Parade, below the street. | From the press pages (D97); client to confirm (Q34) |
+| Body 2 | Three Italians opened it at the end of 2011, after almost two years of planning: Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia. They put their savings into it, refurbished the basement and spent months refining the menu. | From the press pages (D97); client to confirm (Q34) |
+| Quote | "We keep up with Italy, not with what people are doing here. We look to Italy." Antonio Abategiovanni, to The Bath Chronicle | Quoted from The Bath Chronicle (D97); no press date shown (D92) |
 
 ## 5. Menu page
 

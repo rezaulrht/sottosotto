@@ -18,7 +18,7 @@ Last updated 2026-11-14 (Update 1). Answered and removed: Q8, Q50 and Q51 (booki
 | Q15 | What is the 125 ml price for still wines by the glass? The list says 125 ml is available but gives no price. | Wine list | No (can show the note only) |
 | Q27 | Are the dessert and cheese prices still right? They come from the old website PDF; they are not on the November 2026 menu. | Prices shown on the Dessert section | Launch |
 | Q30 | The address of the Bath Cricket Club Public Car Park. (Walking times are now measured and the "Getting here" lines written by us from OpenStreetMap routing, D80.) | Find Us parking | Launch |
-| Q34 | The restaurant's own story: who founded it and when it opened. A MOCK placeholder is in `data/venue.json`. The Bath Chronicle page the client sent (26 January 2012) says Sotto Sotto opened then, founded by Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia: is that right, and can we use it? | Venue page "Our story" | Launch |
+| Q34 | Our story is now written from the press pages the client sent (D97): opened at the end of 2011 by Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia, after almost two years of planning; the name means 'underground'; Antonio's quote to The Bath Chronicle. Is all of it still right today, and can the three be named? | Venue page "Our story" | Launch |
 
 ## Client: menu and allergens
 
