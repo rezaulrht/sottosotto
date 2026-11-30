@@ -11,7 +11,7 @@ const ids = press.items.map((p) => p.id);
 const byId = (id: string) => press.items.find((p) => p.id === id)!;
 
 describe('press.json', () => {
-  it("has the 9 pages in the spec's order", () => {
+  it("has the 16 pages in the spec's order (9 from D70, 8 added in D87 less a replaced image)", () => {
     expect(ids).toEqual([
       'bath-chronicle-2012',
       'western-daily-press-2012',
@@ -22,6 +22,13 @@ describe('press.json', () => {
       'bath-life-food-of-love',
       'beautiful-bath',
       'bath-dining-guide',
+      'bath-magazine-2012',
+      'crumbs-review',
+      'four-bath-food-glorious-food',
+      'inbath-food-and-drink',
+      'fabulous-2013',
+      'the-week-2015',
+      'dk-eyewitness-great-britain',
     ]);
   });
 
@@ -30,6 +37,8 @@ describe('press.json', () => {
     expect(press.items.filter((p) => p.award).map((p) => p.id)).toEqual([
       'four-bath-2012',
       'inbath-awards',
+      'four-bath-food-glorious-food',
+      'inbath-food-and-drink',
     ]);
   });
 
@@ -54,14 +63,25 @@ describe('press.json', () => {
     expect(byId('four-bath-2012').date).toBe('November/December 2012');
     expect(byId('bath-life-food-of-love').date).toBe('25 January – 8 February 2013');
     expect(byId('inbath-awards').date).toBe('May/June');
-    for (const id of ['bath-life-review', 'beautiful-bath', 'bath-dining-guide']) {
+    expect(byId('bath-magazine-2012').date).toBe('February 2012');
+    expect(byId('fabulous-2013').date).toBe('14 July 2013');
+    expect(byId('the-week-2015').date).toBe('18 April 2015');
+    expect(byId('inbath-food-and-drink').date).toBe('May/June');
+    for (const id of [
+      'bath-life-review',
+      'beautiful-bath',
+      'bath-dining-guide',
+      'crumbs-review',
+      'four-bath-food-glorious-food',
+      'dk-eyewitness-great-britain',
+    ]) {
       expect(byId(id).date).toBeNull();
     }
   });
 
-  it('the content report flags all 9', () => {
+  it('the content report flags every page', () => {
     const flags = flagsInFile('press.json', raw);
-    expect(flags).toHaveLength(9);
+    expect(flags).toHaveLength(press.items.length);
     expect(flags.every((f) => f.reasons.includes('toConfirm'))).toBe(true);
   });
 

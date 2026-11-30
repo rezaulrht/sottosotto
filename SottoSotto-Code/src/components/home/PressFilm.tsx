@@ -36,13 +36,13 @@ export interface FilmCopy {
 /**
  * The client's newspaper film, shot for shot (D70): an opening title card, then for each
  * page a shot (it flies in, lands with an overshoot and a warm flash, zooms to the Sotto
- * Sotto part of the page, which an amber square picks out while the rest dims, under a big
+ * Sotto part of the page, which a white square picks out while the rest dims, under a big
  * headline, then leaves), then a closing card, and round again. Three shots open on the paper
  * reel (ours, in place of the film's printing press). Timings, curves and shots are the film's.
  *
  * Ours on top of the film: the square draws itself round the Sotto Sotto part like a pen
  * circling a name; the headline is set in the site's own Spectral, with the paper as a
- * byline under it; a warm candle bloom instead of a camera flash; nine marks that show
+ * byline under it; a warm candle bloom instead of a camera flash; a mark per page that shows
  * the paper, its progress, and jump to any other.
  *
  * It plays only while on screen, and pauses with its button (WCAG 2.2.2). Under reduced
@@ -148,12 +148,14 @@ const FLIGHTS = [
 // The film's clock, in ms.
 const INTRO = 2600;
 const OUTRO = 4100;
-const SHOT = 8200;
+const SHOT = 8600;
 const REEL = 1450;
 const ZOOM = 2800;
 const ZOOM_AFTER_REEL = 3550;
-const RING_DELAY = 850;
-const LEAVE = 6800;
+// The square waits for the zoom (2.6 s) to be nearly settled, so the two never fight (D87).
+const RING_DELAY = 1500;
+// 0.4 s later than the film's, so the slower zoom and the square still get a beat (D87).
+const LEAVE = 7200;
 const FLASH_AT = 1300;
 const FLASH = 500;
 const FLUTTER = 2600;

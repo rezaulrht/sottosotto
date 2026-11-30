@@ -46,7 +46,7 @@ async function ringOnPage(page: Page) {
 
 test('the film holds all 9 pages; FOUR Bath never opens', async ({ page }) => {
   await page.goto('/');
-  await expect(film(page).locator('[data-sheet]')).toHaveCount(9);
+  await expect(film(page).locator('[data-sheet]')).toHaveCount(press.items.length);
   for (const item of press.items) {
     const sheet = film(page).locator(`[data-sheet="${item.id}"]`);
     expect(await sheet.evaluate((el) => el.tagName)).toBe(item.readable ? 'A' : 'DIV');

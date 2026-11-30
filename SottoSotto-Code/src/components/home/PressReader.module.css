@@ -60,10 +60,10 @@
   width: 100%;
   height: 100%;
 }
-/* The client's film's amber square on the Sotto Sotto part of the page. */
+/* The film's square on the Sotto Sotto part of the page, white like the film's line (D87). */
 .ring {
   position: absolute;
-  border: 3px solid #e7b86b;
+  border: 3px solid #fff;
   box-shadow: 0 8px 22px rgb(0 0 0 / 0.45);
   pointer-events: none;
 }

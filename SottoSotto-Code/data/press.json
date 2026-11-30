@@ -1,5 +1,5 @@
 {
-  "_about": "Press pages the client sent on 2026-11-18 (magazine pic.zip), shown on Home (design 2026-11-18, D70). Headlines come from the client's newspaper film. box is the Sotto Sotto part of each page ([x, y, width, height] as fractions of the page), measured on the page: the film's square highlight lands there; dates and publication names only as printed on the page (null when not printed). Every item is toConfirm until the client confirms it in writing (Q53); award items are the client's pages, shown as printed. The pages look AI-restored; FOUR Bath's small text is garbled, so it is not readable (not opened large) until the original scan arrives (Q54).",
+  "_about": "Press pages the client sent on 2026-11-18 (magazine pic.zip), shown on Home (design 2026-11-18, D70). Headlines come from the client's newspaper film. box is the Sotto Sotto part of each page ([x, y, width, height] as fractions of the page), measured on the page: the film's square highlight lands there; dates and publication names only as printed on the page (null when not printed). Every item is toConfirm until the client confirms it in writing (Q53); award items are the client's pages, shown as printed. The pages look AI-restored; FOUR Bath's small text is garbled, so it is not readable (not opened large) until the original scan arrives (Q54). Eight more pages arrived on 2026-11-30 (magazine.zip, D87); five files in it repeated pages already here and were left out. For those eight the headline is a line printed on the page (there is no film shot for them). Bath Life's food-of-love item now uses the zip's proper Bath Life page (Romantic restaurants); the old image paired the Bath Life cover with the Fabulous page, which is now its own item.",
   "items": [
     {
       "id": "bath-chronicle-2012",
@@ -7,7 +7,12 @@
       "date": "Thursday 26 January 2012",
       "headline": "New restaurant eyes Italy",
       "file": "press/Bath Chronicle Italian Restaurant Feature.png",
-      "box": [0.17, 0.19, 0.36, 0.17],
+      "box": [
+        0.17,
+        0.19,
+        0.36,
+        0.17
+      ],
       "award": false,
       "readable": true,
       "toConfirm": true
@@ -18,7 +23,12 @@
       "date": "Saturday 10 March 2012",
       "headline": "A true Italian",
       "file": "press/Western Daily Press Restaurant Review.png",
-      "box": [0.21, 0.575, 0.37, 0.125],
+      "box": [
+        0.21,
+        0.575,
+        0.37,
+        0.125
+      ],
       "award": false,
       "readable": true,
       "toConfirm": true
@@ -29,7 +39,12 @@
       "date": null,
       "headline": "Sotto Sotto",
       "file": "press/Sotto Sotto Restaurant Feature Spread.png",
-      "box": [0.12, 0.065, 0.29, 0.095],
+      "box": [
+        0.12,
+        0.065,
+        0.29,
+        0.095
+      ],
       "award": false,
       "readable": true,
       "toConfirm": true
@@ -40,7 +55,12 @@
       "date": "Saturday 28 March 2015",
       "headline": "I come from a land down under",
       "file": "press/Weekend Food Feature_ Sotto Sotto, Bath.png",
-      "box": [0.155, 0.552, 0.81, 0.052],
+      "box": [
+        0.155,
+        0.552,
+        0.81,
+        0.052
+      ],
       "award": false,
       "readable": true,
       "toConfirm": true
@@ -51,7 +71,12 @@
       "date": "November/December 2012",
       "headline": "Best Italian · Winner",
       "file": "press/Magazine Spread Highlighting Best Italian.png",
-      "box": [0.51, 0.875, 0.16, 0.08],
+      "box": [
+        0.51,
+        0.875,
+        0.16,
+        0.08
+      ],
       "award": true,
       "readable": false,
       "toConfirm": true
@@ -62,7 +87,12 @@
       "date": "May/June",
       "headline": "Award-winning restaurants",
       "file": "press/InBath Festival and Dining Guide.png",
-      "box": [0.655, 0.455, 0.155, 0.17],
+      "box": [
+        0.655,
+        0.455,
+        0.155,
+        0.17
+      ],
       "award": true,
       "readable": true,
       "toConfirm": true
@@ -72,8 +102,13 @@
       "publication": "Bath Life",
       "date": "25 January – 8 February 2013",
       "headline": "The food of love",
-      "file": "press/Bath Life_ Romance and Spa Escapes.png",
-      "box": [0.8, 0.475, 0.19, 0.19],
+      "file": "press/Bath Life Romantic Restaurants.png",
+      "box": [
+        0.84,
+        0.615,
+        0.145,
+        0.225
+      ],
       "award": false,
       "readable": true,
       "toConfirm": true
@@ -84,7 +119,12 @@
       "date": null,
       "headline": "Beautiful Bath",
       "file": "press/Beautiful Bath Travel Guide.png",
-      "box": [0.49, 0.13, 0.49, 0.17],
+      "box": [
+        0.49,
+        0.13,
+        0.49,
+        0.17
+      ],
       "award": false,
       "readable": true,
       "toConfirm": true
@@ -95,7 +135,124 @@
       "date": null,
       "headline": "Authentic Italian flavours",
       "file": "press/Elegant Restaurant Guide_ Bath Dining Gems.png",
-      "box": [0.46, 0.39, 0.48, 0.26],
+      "box": [
+        0.46,
+        0.39,
+        0.48,
+        0.26
+      ],
+      "award": false,
+      "readable": true,
+      "toConfirm": true
+    },
+    {
+      "id": "bath-magazine-2012",
+      "publication": "The Bath Magazine",
+      "date": "February 2012",
+      "headline": "The underground Italian star",
+      "file": "press/The Bath Magazine Underground Italian Star.png",
+      "box": [
+        0.525,
+        0.375,
+        0.31,
+        0.09
+      ],
+      "award": false,
+      "readable": true,
+      "toConfirm": true
+    },
+    {
+      "id": "crumbs-review",
+      "publication": "Crumbs",
+      "date": null,
+      "headline": "Ticks all the boxes",
+      "file": "press/Crumbs Sotto Sotto Review.png",
+      "box": [
+        0.035,
+        0.095,
+        0.42,
+        0.16
+      ],
+      "award": false,
+      "readable": true,
+      "toConfirm": true
+    },
+    {
+      "id": "four-bath-food-glorious-food",
+      "publication": "FOUR Bath",
+      "date": null,
+      "headline": "Food glorious food",
+      "file": "press/FOUR Bath Food Glorious Food.png",
+      "box": [
+        0.505,
+        0.9,
+        0.12,
+        0.04
+      ],
+      "award": true,
+      "readable": true,
+      "toConfirm": true
+    },
+    {
+      "id": "inbath-food-and-drink",
+      "publication": "InBath",
+      "date": "May/June",
+      "headline": "Food and Drink",
+      "file": "press/InBath Food and Drink.png",
+      "box": [
+        0.675,
+        0.205,
+        0.155,
+        0.29
+      ],
+      "award": true,
+      "readable": true,
+      "toConfirm": true
+    },
+    {
+      "id": "fabulous-2013",
+      "publication": "Fabulous, The Sun on Sunday",
+      "date": "14 July 2013",
+      "headline": "Fabulous goes to… Bath",
+      "file": "press/Fabulous Goes to Bath.png",
+      "box": [
+        0.845,
+        0.615,
+        0.125,
+        0.135
+      ],
+      "award": false,
+      "readable": true,
+      "toConfirm": true
+    },
+    {
+      "id": "the-week-2015",
+      "publication": "The Week",
+      "date": "18 April 2015",
+      "headline": "Gastronomic treats",
+      "file": "press/The Week Food and Drink.png",
+      "box": [
+        0.475,
+        0.705,
+        0.165,
+        0.215
+      ],
+      "award": false,
+      "readable": true,
+      "toConfirm": true
+    },
+    {
+      "id": "dk-eyewitness-great-britain",
+      "publication": "DK Eyewitness Great Britain",
+      "date": null,
+      "headline": "Consummate Italian",
+      "file": "press/DK Eyewitness Great Britain Bath.png",
+      "box": [
+        0.8,
+        0.36,
+        0.105,
+        0.13
+      ],
       "award": false,
       "readable": true,
       "toConfirm": true

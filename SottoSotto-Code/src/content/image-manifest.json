@@ -1072,11 +1072,11 @@
     }
   },
   "press-bath-life-food-of-love": {
-    "source": "press/Bath Life_ Romance and Spa Escapes.png",
-    "sourceHash": "abe94a2cd5e7f0d421973fe57b8cc385d71266ae0a097c3711758e342bf1e661",
+    "source": "press/Bath Life Romantic Restaurants.png",
+    "sourceHash": "d6b7f0dbd1fa6b2a46abab394941d5f9971a42545a7e508c4e9d4aa997aeca24",
     "width": 1536,
     "height": 1024,
-    "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCxDDfJ/jeAG4aXlRW6os8jPtvIAAD7aPjCnDxX925ApXpufrvUVvw/mZy2hcJMlFU88y6A5HwHheXpG56IJAT44Aw0kxNowAYySH4JHW+jq2eEf24/XayH6kElhwWJbS2UaF75BmENTru9vt6xhhad+FF1RGNMtwauuU4IdKyFn0/62pEyIVprHTEOdLI3xpJv56UAAAAA",
+    "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdLwAagJnEM5CNFvBvo0CEiGgA+2jiIqiAxPLwr1si2RbuxQ01Epk03n7rTWDvH4YvYgMqIdeSpcJPQaCGgSi+TwDC8txMbJbErrUr2JQ/FR9A9B/6H8N6djdmVoDGuHubHFt7X/bvZtDx7hprjdwfEjpmXmVJuRgALdFU0UpA1PenmY+P2TMeZA2sPm3XlaGHXQPnmZWTfuB37W051gzQwLClYNoECIAA",
     "sources": {
       "avif": [
         {
@@ -1161,6 +1161,51 @@
       ]
     }
   },
+  "press-bath-magazine-2012": {
+    "source": "press/The Bath Magazine Underground Italian Star.png",
+    "sourceHash": "b1c55eeabfa33288bf024e411546eb7ef206701d4e9270ea65784dcaf24723a8",
+    "width": 1536,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQApggf8bwAp0tsrvB62OLlQQAP62b5NG/CyZXvJSJe4L+OqrcjmFpQpydJu757VGYWdhR+qwU64Ops2w8RuqD7lw/bZCTFpcI6+y335sP90L1Dr2ONNppKzL7sYbpK0/Y6Jz02Pbt3Uq863badleQJ3U9PSiDyxHS3TeusYsL7P+Wdv/lJUa09XijF/+NBAAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/press/press-bath-magazine-2012-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-bath-magazine-2012-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-bath-magazine-2012-1200.avif"
+        },
+        {
+          "width": 1536,
+          "src": "/img/press/press-bath-magazine-2012-1536.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/press/press-bath-magazine-2012-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-bath-magazine-2012-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-bath-magazine-2012-1200.webp"
+        },
+        {
+          "width": 1536,
+          "src": "/img/press/press-bath-magazine-2012-1536.webp"
+        }
+      ]
+    }
+  },
   "press-beautiful-bath": {
     "source": "press/Beautiful Bath Travel Guide.png",
     "sourceHash": "b686f34ff4e07e37a941cc36a00831abd64f534f78e93c559c30da928090a826",
@@ -1202,6 +1247,141 @@
         {
           "width": 1479,
           "src": "/img/press/press-beautiful-bath-1479.webp"
+        }
+      ]
+    }
+  },
+  "press-crumbs-review": {
+    "source": "press/Crumbs Sotto Sotto Review.png",
+    "sourceHash": "a2640c2f38838cad0e4e68bc175e1f91b377692380a29e0bc7a3ec1b62e379fc",
+    "width": 1500,
+    "height": 1049,
+    "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBQCdASoYABEAPu1qrlCppaQiqAqpMB2JQAqczP9to7pyNmAQzK8ovREmwKK2qksqppTpV/oAAP7rMbRocN7y4Jhcl5Sh3k5HhW4VwBo/9MeROAswROk3Lm1MvthOB+8J/ZdmfTQwUBCHFYiPyO+L2zdvamBqztD1opOe7nw+xvk+CGYBDJUMi6HyVun0PC8pLMo3jn+QwqQE0eqG6tSnPkTo1tYYlfqgVoLBRi0pPtzXUAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/press/press-crumbs-review-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-crumbs-review-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-crumbs-review-1200.avif"
+        },
+        {
+          "width": 1500,
+          "src": "/img/press/press-crumbs-review-1500.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/press/press-crumbs-review-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-crumbs-review-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-crumbs-review-1200.webp"
+        },
+        {
+          "width": 1500,
+          "src": "/img/press/press-crumbs-review-1500.webp"
+        }
+      ]
+    }
+  },
+  "press-dk-eyewitness-great-britain": {
+    "source": "press/DK Eyewitness Great Britain Bath.png",
+    "sourceHash": "9630084dca540c3be15306299c4b544cae3b4273b82d24a2201e4fcef2f3b142",
+    "width": 1536,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdAywBof84M0/b/8zsIgAA/u/fuewhERAci5v4Y25jsNtIk2dlokrDA8MLfN2jXSj96Zi1whyOzaJbAUJZ4NUL+AQA76iZDeIYO8quKmGLkuuLvh86MgoPOPZUolMzoYr8vH7yDwoB8/F7uvhwlRj+HnWdoMAAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/press/press-dk-eyewitness-great-britain-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-dk-eyewitness-great-britain-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-dk-eyewitness-great-britain-1200.avif"
+        },
+        {
+          "width": 1536,
+          "src": "/img/press/press-dk-eyewitness-great-britain-1536.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/press/press-dk-eyewitness-great-britain-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-dk-eyewitness-great-britain-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-dk-eyewitness-great-britain-1200.webp"
+        },
+        {
+          "width": 1536,
+          "src": "/img/press/press-dk-eyewitness-great-britain-1536.webp"
+        }
+      ]
+    }
+  },
+  "press-fabulous-2013": {
+    "source": "press/Fabulous Goes to Bath.png",
+    "sourceHash": "67637a24609e079c7d8428a2975db970ebda6b728d184a26b2cc70a9aedd2978",
+    "width": 2230,
+    "height": 1521,
+    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdEfwWSIBX+umKXKMC9+9nn5gA/tuFwszqX2lpKAe0JZL7voNOoE+vggwAMF1gPn/jQrdoqWrHze99+OhjFV/W3OOy+OLozQ9x5NBQYdpqc6bFvQ5OXoB07WgzWi1Iivz7sJ/4ysH7oautWdBaxaC1rucKEqPgy4OdPLoOEL4fhwjofC/5ptAFdueCxS8AAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/press/press-fabulous-2013-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-fabulous-2013-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-fabulous-2013-1200.avif"
+        },
+        {
+          "width": 2230,
+          "src": "/img/press/press-fabulous-2013-2230.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/press/press-fabulous-2013-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-fabulous-2013-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-fabulous-2013-1200.webp"
+        },
+        {
+          "width": 2230,
+          "src": "/img/press/press-fabulous-2013-2230.webp"
         }
       ]
     }
@@ -1251,6 +1431,51 @@
       ]
     }
   },
+  "press-four-bath-food-glorious-food": {
+    "source": "press/FOUR Bath Food Glorious Food.png",
+    "sourceHash": "af7c714ae00e2476fe4c369740112094a2ffaafe270c7c55df3d4db6fff4b545",
+    "width": 1453,
+    "height": 1083,
+    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBACdASoYABIAPu1irFAppSQisBgIATAdiWUAAC1ooZ+S1HMgUNKdJzQerAgAAP7V59XaZygR8z+sCv4TmVxGs2uPdBNWDeTvgEpp1JvrILnfV1RftF5N7Gou1XJtAud99aOIbk5QSY/yltShRCbECAahD6vuS9Oa/6ohkqHWB0A1lMGO+mIzm9aykXFBvxokMQbCmgqm9NoPIhubCjNa0jVhAd6AAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/press/press-four-bath-food-glorious-food-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-four-bath-food-glorious-food-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-four-bath-food-glorious-food-1200.avif"
+        },
+        {
+          "width": 1453,
+          "src": "/img/press/press-four-bath-food-glorious-food-1453.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/press/press-four-bath-food-glorious-food-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-four-bath-food-glorious-food-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-four-bath-food-glorious-food-1200.webp"
+        },
+        {
+          "width": 1453,
+          "src": "/img/press/press-four-bath-food-glorious-food-1453.webp"
+        }
+      ]
+    }
+  },
   "press-inbath-awards": {
     "source": "press/InBath Festival and Dining Guide.png",
     "sourceHash": "e4b9b1f77bfa50cfe7ff06145324ea248236e115acb5bc1bc6642b3e61c7815b",
@@ -1296,6 +1521,51 @@
       ]
     }
   },
+  "press-inbath-food-and-drink": {
+    "source": "press/InBath Food and Drink.png",
+    "sourceHash": "92918d525449a2bc2c087bb1dfbce87aef3453637e44f868df89d7cfa8bd1dcb",
+    "width": 1536,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYLIsKf0QmOox8UUyQ1agA+oMLVeGO4AE1hGwlQM1YuqdJKL4B0CTBSNtb35xHtuaHW1FY4vtplOSYdxXrlQ0b+xD6FgRCtixD60qNDxPkRGxTIZZ6iDa5LH45d8UDGbpORBqIpbcol0YFL0RsJvlw3r2HGUVqL0YJO2GP9ujktKBC5M9cfAWqozouQJQ8lIAAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/press/press-inbath-food-and-drink-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-inbath-food-and-drink-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-inbath-food-and-drink-1200.avif"
+        },
+        {
+          "width": 1536,
+          "src": "/img/press/press-inbath-food-and-drink-1536.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/press/press-inbath-food-and-drink-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-inbath-food-and-drink-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-inbath-food-and-drink-1200.webp"
+        },
+        {
+          "width": 1536,
+          "src": "/img/press/press-inbath-food-and-drink-1536.webp"
+        }
+      ]
+    }
+  },
   "press-telegraph-2015": {
     "source": "press/Weekend Food Feature_ Sotto Sotto, Bath.png",
     "sourceHash": "6837d62f115315c1cb0f3a68b31343c01476762d2223106b6d127cda34ed96eb",
@@ -1329,6 +1599,51 @@
         {
           "width": 1150,
           "src": "/img/press/press-telegraph-2015-1150.webp"
+        }
+      ]
+    }
+  },
+  "press-the-week-2015": {
+    "source": "press/The Week Food and Drink.png",
+    "sourceHash": "9ddc79b10ad29068631be2355472a2ff2b923b8044ed84f9564966ee048735da",
+    "width": 1774,
+    "height": 887,
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBACdASoYAAwAPu1iqU2ppaOiMAgBMB2JZACsACFr/kKqUk5A9xOqOAD+m63YeklR2V3sViOdlSRx5i2ofTR5K3Q3vX6e9okh1/Ugh++LdYSiOiT83cxE4dX9xqmfPABLwCcxiWTK/gxoam5M39rxVuG7ExRDd0EN19/Y8JCNfBNUQLCiKu4RP7KG+3qYp6SoOXXVAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/press/press-the-week-2015-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-the-week-2015-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-the-week-2015-1200.avif"
+        },
+        {
+          "width": 1774,
+          "src": "/img/press/press-the-week-2015-1774.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/press/press-the-week-2015-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/press/press-the-week-2015-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/press/press-the-week-2015-1200.webp"
+        },
+        {
+          "width": 1774,
+          "src": "/img/press/press-the-week-2015-1774.webp"
         }
       ]
     }

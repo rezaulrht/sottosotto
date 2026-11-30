@@ -4,7 +4,11 @@
    units). */
 .film {
   --amber: var(--color-accent);
+  /* The focus line on the Sotto Sotto part, and the progress line under the marks (D87). */
+  --line: #fff;
   --pen: cubic-bezier(0.65, 0, 0.35, 1);
+  /* The zoom: a long, soft start and a slow settle, so the page glides in (D87). */
+  --glide: cubic-bezier(0.45, 0.05, 0.15, 1);
   position: relative;
   height: 100svh;
   min-height: 34rem;
@@ -117,7 +121,7 @@ a.sheet[data-current] {
   animation: land var(--dur, 2.1s) cubic-bezier(0.18, 0.8, 0.2, 1) forwards;
 }
 .zoom {
-  animation: zoom 2.1s ease-in-out forwards;
+  animation: zoom 2.6s var(--glide) forwards;
 }
 .leave {
   animation: leave 1.1s cubic-bezier(0.7, 0, 0.9, 0.5) forwards;
@@ -167,21 +171,31 @@ a.sheet[data-current] {
   }
 }
 
-/* The square. The page around it dims, then an amber line draws itself round the Sotto
-   Sotto part, clockwise from the top left, like a pen circling a name in the paper. The
-   line keeps its width however far the page is zoomed (non-scaling stroke). */
+/* The square. As the zoom settles, the page around it dims, then a white line draws itself
+   round the Sotto Sotto part, clockwise from the top left, like a pen circling a name in the
+   paper. The line keeps its width however far the page is zoomed (non-scaling stroke).
+   The dim is a fixed shadow on its own layer that only fades (opacity), so the browser never
+   repaints the whole frame while it comes and goes (D87). */
 .ring {
   position: absolute;
   z-index: 2;
   pointer-events: none;
   opacity: 0;
-  transition:
-    opacity 0.45s var(--ease-out),
-    box-shadow 0.45s var(--ease-out);
+  transition: opacity 0.5s var(--ease-out);
+}
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 0 100vmax rgb(12 11 10 / 0.42);
+  opacity: 0;
+  transition: opacity 1.1s var(--ease-out);
 }
 .ring.show {
   opacity: 1;
-  box-shadow: 0 0 0 100vmax rgb(12 11 10 / 0.42);
+}
+.ring.show::before {
+  opacity: 1;
 }
 .ring svg {
   position: absolute;
@@ -192,7 +206,7 @@ a.sheet[data-current] {
 }
 .ring rect {
   fill: none;
-  stroke: var(--amber);
+  stroke: var(--line);
   stroke-width: 2.5px;
   vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
@@ -200,7 +214,7 @@ a.sheet[data-current] {
   stroke-dashoffset: 1;
 }
 .ring.show rect {
-  animation: circle 0.95s var(--pen) 0.15s forwards;
+  animation: circle 1.25s var(--pen) 0.3s forwards;
 }
 @keyframes circle {
   to {
@@ -568,7 +582,7 @@ a.sheet[data-current] {
   }
 }
 .fill {
-  background: var(--amber);
+  background: var(--line);
   transform-origin: left center;
 }
 
@@ -602,6 +616,7 @@ a.sheet[data-current] {
 @media (prefers-reduced-motion: reduce) {
   .scene,
   .ring,
+  .ring::before,
   .intertitle,
   .headline,
   .byline {
