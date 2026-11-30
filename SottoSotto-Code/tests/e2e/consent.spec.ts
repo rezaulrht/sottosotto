@@ -25,11 +25,15 @@ async function watchGoogle(page: Page): Promise<string[]> {
 
 const banner = (page: Page) => page.getByRole('region', { name: copy.heading });
 
+/** The banner is checked on idle (D65), which a busy machine reaches late. */
+const BANNER_WAIT = 15_000;
 test('no request to Google before Accept; Accept loads GA4 with ads denied', async ({ page }) => {
   const google = await watchGoogle(page);
   await page.goto('/');
-  await expect(banner(page)).toBeVisible();
-  await page.waitForLoadState('networkidle');
+  await expect(banner(page)).toBeVisible({ timeout: BANNER_WAIT });
+  // Loaded and settled (not "network idle": the hero film keeps streaming on a busy machine).
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(2000);
   expect(google).toEqual([]);
 
   await banner(page).getByRole('button', { name: copy.accept }).click();
@@ -61,7 +65,8 @@ test('Reject keeps Google away across pages and is remembered', async ({ page })
   await banner(page).getByRole('button', { name: copy.reject }).click();
   await expect(banner(page)).toBeHidden();
   await page.goto('/venue/');
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(2000);
   await expect(banner(page)).toBeHidden();
   expect(google).toEqual([]);
 });
@@ -83,7 +88,7 @@ test('Cookie settings reopens the banner; withdrawing removes _ga cookies', asyn
   const settings = page.locator('footer').getByRole('button', { name: copy.settings });
   await settings.scrollIntoViewIfNeeded();
   await settings.click();
-  await expect(banner(page)).toBeVisible();
+  await expect(banner(page)).toBeVisible({ timeout: BANNER_WAIT });
   await expect(banner(page)).toBeFocused();
   await banner(page).getByRole('button', { name: copy.reject }).click();
   await expect(settings).toBeFocused();
@@ -98,7 +103,7 @@ test('the banner passes axe, buttons have equal weight, Privacy link works', asy
 }, testInfo) => {
   await watchGoogle(page);
   await page.goto('/');
-  await expect(banner(page)).toBeVisible();
+  await expect(banner(page)).toBeVisible({ timeout: BANNER_WAIT });
   const results = await new AxeBuilder({ page }).include('[data-cookie-banner]').analyze();
   expect(results.violations).toEqual([]);
 

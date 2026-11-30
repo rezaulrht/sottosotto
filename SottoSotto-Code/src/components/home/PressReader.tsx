@@ -6,7 +6,6 @@ import styles from './PressReader.module.css';
 export interface ReaderItem {
   id: string;
   publication: string;
-  date: string | null;
   headline: string;
   /** The Sotto Sotto part of the page: [x, y, width, height] as fractions of the page. */
   box: [number, number, number, number];
@@ -54,7 +53,7 @@ export function PressReader({ items }: { items: ReaderItem[] }) {
 
   const move = (step: number) => setIndex((i) => (i + step + items.length) % items.length);
   const item = items[index]!;
-  const title = [item.publication, item.date].filter(Boolean).join(' · ');
+  const title = item.publication; // no date (D92)
 
   return (
     <dialog

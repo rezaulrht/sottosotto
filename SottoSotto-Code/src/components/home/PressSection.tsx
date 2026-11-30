@@ -2,6 +2,7 @@ import { press, pressImage, site } from '@/content';
 import type { ManifestEntry, PressItem } from '@/content/schemas';
 import { PressFilm, type FilmItem } from './PressFilm';
 import { PressReader, type ReaderItem } from './PressReader';
+import styles from './PressSection.module.css';
 
 /**
  * Home: the press, as the client's newspaper film (Sotto_Sotto_Newspaper_Film_Reimagined.html,
@@ -26,7 +27,6 @@ export function PressSection() {
     return {
       id: i.id,
       publication: i.publication,
-      date: i.date,
       headline: i.headline,
       box: i.box,
       readable: i.readable,
@@ -45,7 +45,6 @@ export function PressSection() {
       return {
         id: i.id,
         publication: i.publication,
-        date: i.date,
         headline: i.headline,
         box: i.box,
         avif: largest(img.sources.avif),
@@ -55,8 +54,18 @@ export function PressSection() {
       };
     });
 
+  // The national papers, named above the film so they are seen without watching it (D93).
+  const nationals = press.items.flatMap((i) => (i.national ? [i.national] : []));
+
   return (
     <section aria-labelledby="home-press">
+      {nationals.length ? (
+        <ul className={styles.nationals} aria-label="National press" data-press-nationals="">
+          {nationals.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      ) : null}
       <PressFilm
         items={items}
         copy={{

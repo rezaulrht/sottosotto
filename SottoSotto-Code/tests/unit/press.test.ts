@@ -13,10 +13,12 @@ const byId = (id: string) => press.items.find((p) => p.id === id)!;
 describe('press.json', () => {
   it("has the 16 pages in the spec's order (9 from D70, 8 added in D87 less a replaced image)", () => {
     expect(ids).toEqual([
+      'telegraph-2015',
+      'the-week-2015',
+      'fabulous-2013',
       'bath-chronicle-2012',
       'western-daily-press-2012',
       'bath-life-review',
-      'telegraph-2015',
       'four-bath-2012',
       'inbath-awards',
       'bath-life-food-of-love',
@@ -26,8 +28,6 @@ describe('press.json', () => {
       'crumbs-review',
       'four-bath-food-glorious-food',
       'inbath-food-and-drink',
-      'fabulous-2013',
-      'the-week-2015',
       'dk-eyewitness-great-britain',
     ]);
   });
@@ -77,6 +77,15 @@ describe('press.json', () => {
     ]) {
       expect(byId(id).date).toBeNull();
     }
+  });
+
+  it('the national papers lead, each named for the strip (D93)', () => {
+    expect(press.items.filter((p) => p.national).map((p) => p.national)).toEqual([
+      'The Daily Telegraph',
+      'The Week',
+      'The Sun on Sunday',
+    ]);
+    expect(press.items.slice(0, 3).every((p) => p.national)).toBe(true);
   });
 
   it('the content report flags every page', () => {

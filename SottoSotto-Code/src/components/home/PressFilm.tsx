@@ -6,7 +6,7 @@ import styles from './PressFilm.module.css';
 export interface FilmItem {
   id: string;
   publication: string;
-  date: string | null;
+  /* No date (client, 2026-11-30, D92): the papers are named, never dated, on the site. */
   headline: string;
   /** The Sotto Sotto part of the page: [x, y, width, height] as fractions of the page. */
   box: [number, number, number, number];
@@ -346,7 +346,7 @@ export function PressFilm({ items, copy }: { items: FilmItem[]; copy: FilmCopy }
   };
 
   const item = items[frame.index]!;
-  const source = [item.publication, item.date].filter(Boolean).join(' · ');
+  const source = item.publication;
   const onPage = frame.phase === 'page';
   const card =
     frame.phase === 'intro'
@@ -513,7 +513,6 @@ export function PressFilm({ items, copy }: { items: FilmItem[]; copy: FilmCopy }
               ))}
             </ol>
           </div>
-          <p className={`label ${styles.reelDate}`}>{item.date ?? '\u00a0'}</p>
         </div>
 
         <p className={`label ${styles.type}`} aria-hidden="true">

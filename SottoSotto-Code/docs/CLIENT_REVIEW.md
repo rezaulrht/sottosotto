@@ -4,7 +4,7 @@
 
 The site cannot go live until both lists are empty: the production build refuses to run while any value below is flagged. Staging shows the same count in the corner badge (**40** values today).
 
-## 1. Questions that block launch (23)
+## 1. Questions that block launch (24)
 
 | # | Question |
 |---|---|
@@ -31,6 +31,7 @@ The site cannot go live until both lists are empty: the production build refuses
 | Q53 | Four of the press pages you sent show awards (FOUR Bath, twice: "Best Italian, Winner", Great Food Awards 2012; InBath, twice: Best Italian Restaurant at the Bath Good Food Awards; Bath Life calls you "award-winning"). Earlier you told us those awards were not genuine. Please confirm in writing that we may show these pages. |
 | Q54 | The press pages look digitally restored, and the FOUR Bath page's small text is garbled. Can you send the original scans or photos of the cuttings? |
 | Q56 | The hero film opens on two guests reading the menu board (from behind). Have they agreed to appear on the website? |
+| Q57 | Above the press film we now name the national papers that featured you: "The Daily Telegraph · The Week · The Sun on Sunday" (D93). Are you happy for these names to be shown together like this? |
 
 ## 2. Content to replace or confirm (40)
 
@@ -82,21 +83,21 @@ The site cannot go live until both lists are empty: the production build refuses
 
 | Where | What | Why |
 |---|---|---|
-| `items[0]` | bath-chronicle-2012 | to confirm |
-| `items[1]` | western-daily-press-2012 | to confirm |
-| `items[2]` | bath-life-review | to confirm |
-| `items[3]` | telegraph-2015 | to confirm |
-| `items[4]` | four-bath-2012 | to confirm |
-| `items[5]` | inbath-awards | to confirm |
-| `items[6]` | bath-life-food-of-love | to confirm |
-| `items[7]` | beautiful-bath | to confirm |
-| `items[8]` | bath-dining-guide | to confirm |
-| `items[9]` | bath-magazine-2012 | to confirm |
-| `items[10]` | crumbs-review | to confirm |
-| `items[11]` | four-bath-food-glorious-food | to confirm |
-| `items[12]` | inbath-food-and-drink | to confirm |
-| `items[13]` | fabulous-2013 | to confirm |
-| `items[14]` | the-week-2015 | to confirm |
+| `items[0]` | telegraph-2015 | to confirm |
+| `items[1]` | the-week-2015 | to confirm |
+| `items[2]` | fabulous-2013 | to confirm |
+| `items[3]` | bath-chronicle-2012 | to confirm |
+| `items[4]` | western-daily-press-2012 | to confirm |
+| `items[5]` | bath-life-review | to confirm |
+| `items[6]` | four-bath-2012 | to confirm |
+| `items[7]` | inbath-awards | to confirm |
+| `items[8]` | bath-life-food-of-love | to confirm |
+| `items[9]` | beautiful-bath | to confirm |
+| `items[10]` | bath-dining-guide | to confirm |
+| `items[11]` | bath-magazine-2012 | to confirm |
+| `items[12]` | crumbs-review | to confirm |
+| `items[13]` | four-bath-food-glorious-food | to confirm |
+| `items[14]` | inbath-food-and-drink | to confirm |
 | `items[15]` | dk-eyewitness-great-britain | to confirm |
 
 ## 3. Checks to run on staging

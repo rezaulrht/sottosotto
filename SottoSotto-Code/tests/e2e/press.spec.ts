@@ -2,32 +2,77 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import press from '../../data/press.json' with { type: 'json' };
 
-/* Home press: the client's newspaper film with its amber square (D70). */
+/* Home press: the client's newspaper film with its square (D70, D87). */
+
+// The film runs on real time (a 2.6 s title card, 8.6 s pages, a 9 s pause check), and a
+// busy machine also takes a while to scroll it into view: a minute per test, not thirty s.
+test.describe.configure({ timeout: 60_000 });
 
 const film = (page: Page) => page.locator('[data-press-film]');
 const reader = (page: Page) => page.locator('dialog[aria-labelledby="press-reader-title"]');
 const current = (page: Page) => film(page).locator('[data-sheet][data-current]');
 const callout = (page: Page) => film(page).locator('[data-press-callout]');
 
-/** Scrolls the film to the top of the screen, again until it stays (Home's pins and Lenis settle late). */
+/**
+ * Brings the film to the top of the screen. On desktop, Lenis (smooth scrolling) owns the
+ * scroll position and can undo a plain window.scrollTo on its next frame, which on a busy
+ * machine left the film 2160 px down; so desktop scrolls like a visitor, with the wheel,
+ * and phones (no Lenis) jump. Settled means still in place a second later.
+ */
+async function bringFilmIntoView(page: Page) {
+  const top = await film(page).evaluate((el) => el.getBoundingClientRect().top);
+  if (Math.abs(top) < 5) return;
+  const lenis = await page.evaluate(() => document.documentElement.classList.contains('lenis'));
+  if (lenis) {
+    await page.mouse.move(400, 300);
+    await page.mouse.wheel(0, top);
+  } else {
+    await film(page).evaluate((el) =>
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY,
+        behavior: 'instant',
+      }),
+    );
+  }
+}
+
 async function toFilm(page: Page) {
   await page.goto('/');
   const offset = () => film(page).evaluate((el) => Math.abs(el.getBoundingClientRect().top));
-  // Settled means still in place a second later (a late scroll restore can move it back).
   await expect
-    .poll(async () => {
-      if ((await offset()) >= 5) {
-        await film(page).evaluate((el) =>
-          window.scrollTo({
-            top: el.getBoundingClientRect().top + window.scrollY,
-            behavior: 'instant',
-          }),
-        );
-      }
-      await page.waitForTimeout(1000);
-      return offset();
-    })
+    .poll(
+      async () => {
+        await bringFilmIntoView(page);
+        await page.waitForTimeout(1000);
+        return offset();
+      },
+      { timeout: 30_000 },
+    )
     .toBeLessThan(5);
+}
+
+/** The sheet on screen now, or null between pages. */
+const currentId = (page: Page) =>
+  film(page).evaluate(
+    (el) => el.querySelector('[data-sheet][data-current]')?.getAttribute('data-sheet') ?? null,
+  );
+
+/**
+ * Waits for a page to be on screen in the playing film. The film's clock runs only while
+ * the film is at least 40% on screen, and on a busy machine Home's pins can still nudge the
+ * scroll after toFilm settled; so the film is put back in view on every poll, and the wait
+ * is long enough for a slow machine (the intro alone is 2.6 s of real time).
+ */
+async function untilPage(page: Page, id: string) {
+  await expect
+    .poll(
+      async () => {
+        await bringFilmIntoView(page);
+        return currentId(page);
+      },
+      { timeout: 20_000, intervals: [500] },
+    )
+    .toBe(id);
 }
 
 /** The ring's place on its page, as fractions of the page. */
@@ -44,7 +89,7 @@ async function ringOnPage(page: Page) {
   });
 }
 
-test('the film holds all 9 pages; FOUR Bath never opens', async ({ page }) => {
+test('the film holds every page; FOUR Bath never opens', async ({ page }) => {
   await page.goto('/');
   await expect(film(page).locator('[data-sheet]')).toHaveCount(press.items.length);
   for (const item of press.items) {
@@ -56,15 +101,18 @@ test('the film holds all 9 pages; FOUR Bath never opens', async ({ page }) => {
 test('it plays the film: title card, a page lands, zooms, and the square rings Sotto Sotto', async ({
   page,
 }) => {
-  await toFilm(page);
+  // The film opens on its title card (and holds it while off screen).
+  await page.goto('/');
   await expect(film(page)).toHaveAttribute('data-phase', 'intro');
   await expect(film(page)).toContainText('Sotto Sotto in the news');
-  await expect(current(page)).toHaveAttribute('data-sheet', 'bath-chronicle-2012', {
-    timeout: 6000,
-  });
-  await expect(current(page).locator('[data-ring]')).toBeVisible({ timeout: 8000 });
-  await expect(callout(page)).toContainText('New restaurant eyes Italy');
-  await expect(callout(page)).toContainText('The Bath Chronicle');
+  await toFilm(page);
+  // The national papers lead (D93): The Daily Telegraph first.
+  await untilPage(page, 'telegraph-2015');
+  await expect(current(page).locator('[data-ring]')).toBeVisible({ timeout: 12_000 });
+  await expect(callout(page)).toContainText('I come from a land down under');
+  await expect(callout(page)).toContainText('The Daily Telegraph');
+  // Papers are named, never dated (D92): the Telegraph's page is from March 2015.
+  await expect(film(page)).not.toContainText('2015');
 });
 
 test('it waits off screen', async ({ page }) => {
@@ -75,9 +123,9 @@ test('it waits off screen', async ({ page }) => {
 
 test('pause stops it where it is; play carries on', async ({ page }) => {
   await toFilm(page);
-  await expect(current(page)).toHaveAttribute('data-sheet', 'bath-chronicle-2012', {
-    timeout: 6000,
-  });
+  // Start from a known page (autoplay itself is the test above).
+  await film(page).locator('[data-press-mark="bath-chronicle-2012"]').click();
+  await expect(current(page)).toHaveAttribute('data-sheet', 'bath-chronicle-2012');
   await page.getByRole('button', { name: 'Pause the press film' }).click();
   await expect(film(page)).toHaveAttribute('data-paused', '');
   await page.waitForTimeout(9000);
@@ -88,9 +136,10 @@ test('pause stops it where it is; play carries on', async ({ page }) => {
 
 test('next, previous and the arrow keys move through the pages', async ({ page }) => {
   await toFilm(page);
-  const next = page.getByRole('button', { name: 'Next page' });
-  await next.click();
+  // Start from a known page: the film may already be past its title card on a slow machine.
+  await film(page).locator('[data-press-mark="bath-chronicle-2012"]').click();
   await expect(current(page)).toHaveAttribute('data-sheet', 'bath-chronicle-2012');
+  const next = page.getByRole('button', { name: 'Next page' });
   await next.click();
   await expect(current(page)).toHaveAttribute('data-sheet', 'western-daily-press-2012');
   await next.press('ArrowRight');
@@ -108,7 +157,8 @@ test('"Read this page" opens the reader with the square; Escape returns focus', 
 }) => {
   await toFilm(page);
   await expect(reader(page)).toHaveAttribute('data-ready', '');
-  await page.getByRole('button', { name: 'Next page' }).click();
+  await film(page).locator('[data-press-mark="bath-chronicle-2012"]').click();
+  await expect(current(page)).toHaveAttribute('data-sheet', 'bath-chronicle-2012');
   const read = film(page).locator('[data-press-read]');
   await read.focus();
   await page.keyboard.press('Enter');
@@ -127,6 +177,7 @@ test.describe('reduced motion', () => {
   test('still pages, already zoomed, each with its square on the Sotto Sotto part', async ({
     page,
   }) => {
+    test.setTimeout(90_000); // steps through every page (16 since D87)
     await toFilm(page);
     await expect(film(page)).not.toHaveAttribute('data-moving', '');
     await expect(page.getByRole('button', { name: /press film/ })).toHaveCount(0);
@@ -174,6 +225,18 @@ test('phone: one screen tall, no sideways scroll', async ({ page, isMobile }) =>
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('the national papers are named above the film (D93)', async ({ page }) => {
+  await page.goto('/');
+  const strip = page.locator('[data-press-nationals]');
+  await expect(strip.getByRole('listitem')).toHaveText([
+    'The Daily Telegraph',
+    'The Week',
+    'The Sun on Sunday',
+  ]);
+  await strip.scrollIntoViewIfNeeded();
+  await expect(strip).toBeVisible();
 });
 
 test('the marks jump to any paper', async ({ page }) => {

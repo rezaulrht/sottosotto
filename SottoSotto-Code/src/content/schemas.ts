@@ -460,6 +460,8 @@ export const pressItemSchema = z.strictObject({
   award: z.boolean(),
   /** false: shown on the table but never opened large (e.g. garbled restored text). */
   readable: z.boolean(),
+  /** A national paper (D93): its name as the strip above the film shows it. */
+  national: nonEmpty.optional(),
   toConfirm: z.literal(true),
 });
 

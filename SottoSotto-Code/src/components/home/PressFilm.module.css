@@ -382,10 +382,6 @@ a.sheet[data-current] {
   margin: 0 0 var(--space-5);
   color: var(--amber);
 }
-.reelDate {
-  margin: var(--space-5) 0 0;
-  color: var(--color-text-muted);
-}
 .window {
   width: 100%;
   height: calc(1.2em * 5);

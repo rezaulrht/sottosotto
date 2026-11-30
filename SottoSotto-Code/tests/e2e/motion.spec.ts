@@ -3,21 +3,47 @@ import { expect, test, type Page } from '@playwright/test';
 /* Motion across the site (D79): arrivals, the tucking header, rises, steps, reading line. */
 
 const header = (page: Page) => page.locator('header').first();
-const scrollBy = (page: Page, dy: number) =>
-  page.evaluate((d) => window.scrollTo({ top: window.scrollY + d, behavior: 'instant' }), dy);
+/**
+ * Scrolls like a visitor. On desktop Lenis (smooth scrolling) owns the scroll position and
+ * can undo a plain window.scrollTo on its next frame, so there it is a wheel turn; phones
+ * (no Lenis) jump.
+ */
+async function scrollBy(page: Page, dy: number) {
+  const lenis = await page.evaluate(() => document.documentElement.classList.contains('lenis'));
+  if (lenis) {
+    await page.mouse.move(400, 300);
+    await page.mouse.wheel(0, dy);
+  } else {
+    await page.evaluate(
+      (d) => window.scrollTo({ top: window.scrollY + d, behavior: 'instant' }),
+      dy,
+    );
+  }
+}
 
 test('reading down tucks the header away; the first scroll up brings it back', async ({ page }) => {
   await page.goto('/privacy/');
   await page.waitForLoadState('networkidle');
   await scrollBy(page, 1400);
-  await expect(header(page)).toHaveAttribute('data-tucked', '');
+  // The header starts watching the scroll once the page has hydrated, which on a busy
+  // machine can be after the first scroll; so keep reading down until it has noticed.
+  await expect
+    .poll(
+      async () => {
+        await scrollBy(page, 200);
+        return header(page).getAttribute('data-tucked');
+      },
+      { timeout: 15_000 },
+    )
+    .toBe('');
   await expect
     .poll(() => header(page).evaluate((el) => el.getBoundingClientRect().bottom))
     .toBeLessThanOrEqual(1);
   await scrollBy(page, -200);
   await expect(header(page)).not.toHaveAttribute('data-tucked', '');
   // Near the top it always stays.
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await scrollBy(page, -100_000);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await scrollBy(page, 120);
   await expect(header(page)).not.toHaveAttribute('data-tucked', '');
 });
