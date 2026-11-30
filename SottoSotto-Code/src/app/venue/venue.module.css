@@ -46,7 +46,7 @@
   position: relative;
 }
 
-/* ---- 2. Street level: the river photo wide, the street fact as a pull quote */
+/* ---- 2. Street level: the river and the way in, side by side; the words underneath. */
 .street {
   padding-block: var(--section-pad) var(--space-9);
 }
@@ -54,11 +54,28 @@
   display: grid;
   gap: var(--space-7);
 }
+/* A matched pair: column widths follow the photos' shapes (3:2 and 4:5), so both stand at
+   the same height with no gap or overlap. */
+.streetPhotos {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (min-width: 30em) {
+  .streetPhotos {
+    grid-template-columns: 1.5fr 0.8fr;
+  }
+}
+@media (min-width: 64em) {
+  .streetPhotos {
+    gap: var(--space-5);
+  }
+}
 .streetText {
   display: grid;
   gap: var(--space-4);
   justify-items: start;
-  align-content: end;
+  align-content: start;
 }
 .streetText .heading {
   margin-bottom: 0;
@@ -77,19 +94,16 @@
 }
 @media (min-width: 64em) {
   .streetGrid {
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: 5fr 7fr;
     column-gap: var(--space-9);
     row-gap: var(--space-8);
   }
+  .streetPhotos {
+    grid-column: 1 / -1;
+  }
   .pull {
-    align-self: start;
+    padding-top: var(--space-3);
   }
-  .streetPhoto {
-    grid-row: span 3;
-  }
-}
-.entrance {
-  width: min(100%, 24rem);
 }
 
 /* ---- 3. The stairs. Static (no scroll timeline, reduced motion): the line on the stone. */

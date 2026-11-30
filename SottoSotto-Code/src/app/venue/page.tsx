@@ -138,8 +138,22 @@ export default function VenuePage() {
       {/* 2. Street level */}
       <section className={styles.street} aria-labelledby="venue-street">
         <div className={`container ${styles.streetGrid}`}>
-          <div className={styles.streetPhoto} data-effect="image-unmask">
-            <VenuePhoto image={setting.image} sizes="(min-width: 64em) 58vw, 100vw" ratio="3 / 2" />
+          {/* The river and the way in from the street, side by side (D94). */}
+          <div className={styles.streetPhotos}>
+            <div className={styles.streetPhoto} data-effect="image-unmask">
+              <VenuePhoto
+                image={setting.image}
+                sizes="(min-width: 64em) 58vw, (min-width: 30em) 62vw, 100vw"
+                ratio="3 / 2"
+              />
+            </div>
+            <VenuePhoto
+              image={setting.entrance}
+              sizes="(min-width: 64em) 30vw, (min-width: 30em) 33vw, 100vw"
+              ratio="4 / 5"
+              className={styles.entrance}
+              rise
+            />
           </div>
           <div className={styles.streetText} data-rise="">
             <h2 id="venue-street" className={styles.heading}>
@@ -152,13 +166,6 @@ export default function VenuePage() {
               {setting.fact.text}
             </p>
           ) : null}
-          <VenuePhoto
-            image={setting.entrance}
-            sizes="(min-width: 64em) 24rem, 80vw"
-            ratio="4 / 5"
-            className={styles.entrance}
-            rise
-          />
         </div>
       </section>
 
