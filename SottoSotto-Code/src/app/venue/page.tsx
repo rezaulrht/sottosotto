@@ -11,18 +11,94 @@ import styles from './venue.module.css';
 
 export const metadata = pageMetadata('venue', '/venue/');
 
-type WallImage = (typeof venue.wall.images)[number];
+type Room = (typeof venue.wall.rooms)[number];
+type RoomImage = Room['images'][number];
 
-/** Round-robin into columns, so the niches sit at different heights like a real wall. */
-function columns(images: WallImage[], count: number): WallImage[][] {
-  return Array.from({ length: count }, (_, c) => images.filter((_, i) => i % count === c));
+const RATIO: Record<RoomImage['shape'], string> = {
+  arch: '3 / 4',
+  round: '1 / 1',
+  plaque: '2 / 1',
+};
+
+/** One photo in its niche: an arch (the vault's own curve), a round frame or a plaque. */
+function Niche({ img, sizes }: { img: RoomImage; sizes: string }) {
+  return (
+    <VenuePhoto
+      image={img}
+      sizes={sizes}
+      ratio={RATIO[img.shape]}
+      className={`${styles.niche} ${styles[`niche-${img.shape}`]}`}
+      frameClassName={styles[img.shape]}
+      rise
+    />
+  );
+}
+
+/** Large niches side by side; a swipe row on phones (so reachable by keyboard too). */
+function NicheRow({ images, label }: { images: RoomImage[]; label: string }) {
+  return (
+    <div
+      className={styles.row}
+      style={{ '--count': images.length } as CSSProperties}
+      tabIndex={0}
+      role="region"
+      aria-label={label}
+    >
+      {images.map((img) => (
+        <Niche key={img.src} img={img} sizes="(min-width: 64em) 32vw, 78vw" />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * A room (D94). hall: the first photo in one wide window shaped like the vault, which opens
+ * as it scrolls into view, then the rest in a row of large niches. row: niches only.
+ * stonework: the carvings at size, each in the shape that suits it.
+ */
+function RoomChapter({ room }: { room: Room }) {
+  const [first, ...rest] = room.images;
+  const headingId = `room-${room.id}`;
+  return (
+    <section className={styles.room} aria-labelledby={headingId} data-venue-room={room.layout}>
+      <div className="container">
+        <h3 id={headingId} className={styles.roomHeading} data-rise="">
+          {room.heading}
+        </h3>
+        {room.layout === 'hall' && first ? (
+          <>
+            <div className={styles.hall} data-venue-hall="">
+              <VenuePhoto image={first} sizes="(min-width: 80em) 1200px, 94vw" fill />
+            </div>
+            {rest.length ? <NicheRow images={rest} label={`${room.heading}: photos`} /> : null}
+          </>
+        ) : room.layout === 'row' ? (
+          <NicheRow images={room.images} label={`${room.heading}: photos`} />
+        ) : (
+          <div className={styles.stonework}>
+            {room.images.map((img) => (
+              <Niche
+                key={img.src}
+                img={img}
+                sizes={
+                  img.shape === 'plaque'
+                    ? '(min-width: 64em) 60vw, 94vw'
+                    : '(min-width: 64em) 34vw, 94vw'
+                }
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
 }
 
 /**
  * Venue (PAGES.md Venue, D77): a walk from the street down into the vault, in the client's
  * own photos (D76). Street level on North Parade; scrolling takes the stairs (the street
- * closes overhead, the stone takes over); below, Our story and the rooms in arched niches
- * set into the stone wall. Scroll motion is CSS only; without it (reduced motion, older
+ * closes overhead, the stone takes over); below, Our story and the rooms, each a chapter of
+ * large niches set into the stone wall (D94). Scroll motion is CSS only; without it (reduced motion, older
  * browsers) every part reads as a plain, static page. "Our story" text is MOCK (Q34).
  */
 export default function VenuePage() {
@@ -76,6 +152,13 @@ export default function VenuePage() {
               {setting.fact.text}
             </p>
           ) : null}
+          <VenuePhoto
+            image={setting.entrance}
+            sizes="(min-width: 64em) 24rem, 80vw"
+            ratio="4 / 5"
+            className={styles.entrance}
+            rise
+          />
         </div>
       </section>
 
@@ -152,25 +235,11 @@ export default function VenuePage() {
             <h2 id="venue-rooms" className={styles.heading} data-effect="reveal-lines">
               The rooms
             </h2>
-            <div className={styles.niches} data-venue-wall="">
-              {columns(wall.images, 3).map((column, c) => (
-                <div key={c} className={styles.column}>
-                  {column.map((img) => (
-                    <VenuePhoto
-                      key={img.src}
-                      image={img}
-                      sizes="(min-width: 64em) 30vw, 46vw"
-                      ratio={
-                        img.shape === 'plaque' ? '2 / 1' : img.shape === 'round' ? '1 / 1' : '3 / 4'
-                      }
-                      className={`${styles.niche} ${styles[`niche-${img.shape}`]}`}
-                      frameClassName={styles[img.shape]}
-                      rise
-                    />
-                  ))}
-                </div>
-              ))}
-            </div>
+          </div>
+          <div data-venue-wall="">
+            {wall.rooms.map((room) => (
+              <RoomChapter key={room.id} room={room} />
+            ))}
           </div>
         </section>
 

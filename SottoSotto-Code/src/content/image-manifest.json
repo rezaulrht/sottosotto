@@ -1910,321 +1910,6 @@
       ]
     }
   },
-  "venue-client-2026-11-19-03-bar-shelves-wine-fridges": {
-    "source": "client-2026-11-19/03-bar-shelves-wine-fridges.jpg",
-    "sourceHash": "089d495fe1e2f7f367a4367fb315e5d19fef154eb1da7d0713e1020e4071d8db",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAAAQBQCdASoYABIAPu1sq1EppaOiqAqpMB2JbACdMy/BePb0DtvM4AFW1P0CUHh8lyJ4AOETthAe5qES9JRobGyrzsl2HANfybTu5B9C39USkUqkwT9vsyyrdBcAL1nZRFexZNXJWeF5Zv5PmzwUhkN2t64FVGNeZB7BwTveQJ7SNn8XUhk3HyxxPPumSx22OXb8pnCJY+jjzK8KZyahSXddzyI4Bet9a3SXkfOmSZEu7nMIUAocArE9oOWPd5EwHBOAAA==",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-03-bar-shelves-wine-fridges-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-03-bar-shelves-wine-fridges-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-03-bar-shelves-wine-fridges-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-03-bar-shelves-wine-fridges-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-03-bar-shelves-wine-fridges-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-03-bar-shelves-wine-fridges-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-03-bar-shelves-wine-fridges-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-03-bar-shelves-wine-fridges-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-04-bar-shakers": {
-    "source": "client-2026-11-19/04-bar-shakers.jpg",
-    "sourceHash": "66f27332f557e5ecbe82c9742e2e12b239024d63ff60ef280369777cdb8db50a",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASoYABIAPu1sq1EppaOiqAqpMB2JQBhQO7SNfVGOeJD27+c09CKkt8p3EwAA/U812bwPgdSS6p+Lg8laugDuVRmi6ZyNgPntKykiXqes1SZSfUsyaWcN4+urkDMsTbnRfLeM8oaH0nG0ULQNrDs3PwtqJnYWZMOzPh+BDnJcf+PeQJBAsOJrrCDc8zFnCtzuB7MBsOzdg9ERBL+Vzgqbl5t1Um3Qal4bQWoP1X2oBoC8kVNUPEgAAA==",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-04-bar-shakers-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-04-bar-shakers-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-04-bar-shakers-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-04-bar-shakers-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-04-bar-shakers-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-04-bar-shakers-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-04-bar-shakers-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-04-bar-shakers-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-06-dining-tables-stone-wall": {
-    "source": "client-2026-11-19/06-dining-tables-stone-wall.jpg",
-    "sourceHash": "27132242616e30cda8f73ca954941e1880a0880be9a1b8bf34b63aa06d29f011",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAABwBQCdASoYABIAPu1sqlEppaOiqAqpMB2JQBdkGxVIHvYGU83j/mIRz3yS8zJLG5bjPdegAP3AaotFBxNhcoksDrWwcKZyqkDf7QrNqJsNb80+1lJtQjPFdUxDBldiPBXCLoqtdesLqsrhY9ApBtl6y8P0nEBSi3gSVjkStVxzOgM3xCey5UolgnkiMYqu91sx+b2cwLY1r/hdeeZ9ON5tsC/hA3lqVMTeXPv+WU2l8pUj7VVDaDeHJzuzW3u7NbdUQPexdKFdXzoqJIESgAAA",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-06-dining-tables-stone-wall-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-06-dining-tables-stone-wall-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-06-dining-tables-stone-wall-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-06-dining-tables-stone-wall-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-06-dining-tables-stone-wall-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-06-dining-tables-stone-wall-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-06-dining-tables-stone-wall-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-06-dining-tables-stone-wall-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-07-bar-onyx-bartender": {
-    "source": "client-2026-11-19/07-bar-onyx-bartender.jpg",
-    "sourceHash": "04c341739d74173d883518a1af5ad193c4936cd7318e4b46ac91fa76a3b37558",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAQBQCdASoYABIAPu1sqlGppaOiqAqpMB2JbACdMoPJ5BHqATpOfLzH0GN8vMEfStdQAP4zrqge32EgvUtEDVYZ/4vDf8xzsgjRnPSJAzB1q4ggRinETlIWOvhScKnVBGJ+Lb3Xz4ciRu0uGf0mLYAXMmvhN/Wij+7dY6NyhT6H9oqwnO60aHQZZc0J595ByOyEkPkTWuFD8b+VvGUQuQHTph1xe36NGjiBbWHd/HMTzUQC9lnBWuvEY33bctXrPazvdhNLN+Tyji+oAAA=",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-07-bar-onyx-bartender-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-07-bar-onyx-bartender-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-07-bar-onyx-bartender-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-07-bar-onyx-bartender-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-07-bar-onyx-bartender-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-07-bar-onyx-bartender-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-07-bar-onyx-bartender-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-07-bar-onyx-bartender-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-08-vault-lattice-screens": {
-    "source": "client-2026-11-19/08-vault-lattice-screens.jpg",
-    "sourceHash": "073b323fdd1932b6bee2f06f0d053d4f621b86429676ad115f1dc7a4a9ad8b5b",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoYABIAPu1oqVAppaOiqA1RMB2JYwCw7BDYHXgwWDEQbInTjqj2M7YAAP7Pgn+d9ADC59PzeEIHiFlV917Eggh0jvITMdZz8tUa+kyisxLNgeamR4MKFGBEUZJbYhYNstEoBT9XsfvAZ4Gw1shoLpXvee4gZLG1ZwgjVj48FqXABVPXTDYC9iYHWXCWqUivvRXF9bP6oRewAA==",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-08-vault-lattice-screens-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-08-vault-lattice-screens-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-08-vault-lattice-screens-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-08-vault-lattice-screens-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-08-vault-lattice-screens-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-08-vault-lattice-screens-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-08-vault-lattice-screens-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-08-vault-lattice-screens-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-09-wall-medallion": {
-    "source": "client-2026-11-19/09-wall-medallion.jpg",
-    "sourceHash": "1f39d62a8f9f94e9e438edf16aaf4589e7c2592277806ccbb6e7f3fb21593a99",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoYABIAPu1qqk8ppiOiMBgIATAdiWIAABSEYGCzZCzxROFCtEAAkW/EA7AO1wOrYFfJ/0TFxEC92K02//9fcsF3Ur5/navJs9YCrhEnrYzveP7iQrAkumLR7tfYs6DooIEuYFgEjGmf8CfFgAA=",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-09-wall-medallion-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-09-wall-medallion-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-09-wall-medallion-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-09-wall-medallion-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-09-wall-medallion-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-09-wall-medallion-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-09-wall-medallion-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-09-wall-medallion-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-10-table-set-close": {
-    "source": "client-2026-11-19/10-table-set-close.jpg",
-    "sourceHash": "0b8140ec3a9e02ca4623eed05875d03a54bf88d9be06783d716880ffe315b832",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAADwBQCdASoYABIAPu1srFEppaQiqAqpMB2JZgCdMoCGAZ6yXlmELCIXzJPNBuOP13fPEOjxI5G6AAD+0eOvz0LWJCLv6vs+eKVMcUlH1sYhfiabji1YyALlLBy0Ky5pYy6C6hBvO56R+gkeSt1a7yv5nHQM0oMEaEBuynYOirCnWVgyrN/gDppaKROOZYDqRJXh2yq/XNBbfVvpPvFOGBc5OuPpgeN3Ey0T3M9HF50TGfFa54rKTHrEgxsWQU8XHzEMF+cWm27hC6LgWA6CIq5doGjJsODkGRJaBHwQ4N8cpMtDC6hJbIYBoLNJkCsAAAA=",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-10-table-set-close-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-10-table-set-close-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-10-table-set-close-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-10-table-set-close-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-10-table-set-close-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-10-table-set-close-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-10-table-set-close-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-10-table-set-close-1600.webp"
-        }
-      ]
-    }
-  },
   "venue-client-2026-11-19-12-wine-barrels-wall": {
     "source": "client-2026-11-19/12-wine-barrels-wall.jpg",
     "sourceHash": "78467a242a6adaf756e69a27a45ed50dcee6699b27011752105440cfbbeafd4d",
@@ -2258,96 +1943,6 @@
         {
           "width": 1200,
           "src": "/img/venue/venue-client-2026-11-19-12-wine-barrels-wall-1200.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-16-frieze-warm": {
-    "source": "client-2026-11-19/16-frieze-warm.jpg",
-    "sourceHash": "e5077659ebb2fe16b7e5dd0dc4cd6ac361f19c7812a6dec106782e3a7ee5d00c",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoYABIAPu1irVAppSQisBgIATAdiUAW2QI9NQhC4D3qOwBGLU2JTvVHDAAA/Fd5pr/6qnFT2GcdCUZJCn88+UrgYdz7qenjsj7zVAsTNvWb9JGOF8zU2rAqf1KwMqvNSwiP7xXKv0kO5UVAAAA=",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-16-frieze-warm-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-16-frieze-warm-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-16-frieze-warm-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-16-frieze-warm-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-16-frieze-warm-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-16-frieze-warm-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-16-frieze-warm-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-16-frieze-warm-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-21-bottles-lit-a": {
-    "source": "client-2026-11-19/21-bottles-lit-a.jpg",
-    "sourceHash": "408e40c40b58b71e2481e2474c75587dffa06309578fd648eeef05db3061b5e6",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoYABIAPu1krE+ppSQiMBgIATAdiWIAABMtlmNa+I5yQhURAAD+qFwIP3SeWPjo8xJoUqynO9AcfWi5L405sedDBg4HI6v9J4cVlp36tpZLEWCfwDjii8kftaG3xwoVNGGl/ugJMVRCpGGYw8M5smJ0AejJv5msWKGAAAAA",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-21-bottles-lit-a-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-21-bottles-lit-a-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-21-bottles-lit-a-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-21-bottles-lit-a-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-21-bottles-lit-a-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-21-bottles-lit-a-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-21-bottles-lit-a-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-21-bottles-lit-a-1600.webp"
         }
       ]
     }
@@ -2397,186 +1992,6 @@
       ]
     }
   },
-  "venue-client-2026-11-19-25-vault-long-tables": {
-    "source": "client-2026-11-19/25-vault-long-tables.jpg",
-    "sourceHash": "3e3df5f600a6da626e576371375282e78b99548a3c251223a52dfa7fdda4c9dd",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACwBACdASoYABIAPu1urlIppiQiqAgBMB2JQAh/5VgAXA+xBvsnVvKHMZHtIkAAAPZD7C6mHFhJQf2qen8K2k5a/VVHbt0YtdX6zaefizQsRX/jf4zbmllAGqQ+QmPFm6/Kk2B+QPmHwuH6Gi9U/OwoNaJPwc0ktcEPavNDRLdfCBc6PEDohv8mTGP+x4eSg/QLLxVVWdPsgX6+b3fJdbDWU12Jz8aIl0m+O1TMByd2gSy2sAA=",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-25-vault-long-tables-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-25-vault-long-tables-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-25-vault-long-tables-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-25-vault-long-tables-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-25-vault-long-tables-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-25-vault-long-tables-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-25-vault-long-tables-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-25-vault-long-tables-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-27-relief-two-figures": {
-    "source": "client-2026-11-19/27-relief-two-figures.jpg",
-    "sourceHash": "41c45bd187d4afefd2746a5fadbebe5494640ea70855a2202277dffae0f61abf",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBACdASoYABIAPu1sq1EppiOiqAqpMB2JYwCdMoBOAbVIBi7KBJkuMZnslioAAMrQBsPRk1GyVZ/WgBzvy/DJoYPlsU4Kyrcgt8AkakWHZu521Cyig/bsVB3b+WoDlnVeW0peEVU+d6ykjwaSsJ6rAyDqrf1AiGrUTOQvyncVu/XL9M2vcTwW/wOOQ+CNTXaF1Rt92jkTykcYNg6o3j6xmN8ncAAA",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-27-relief-two-figures-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-27-relief-two-figures-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-27-relief-two-figures-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-27-relief-two-figures-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-27-relief-two-figures-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-27-relief-two-figures-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-27-relief-two-figures-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-27-relief-two-figures-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-28-table-down-the-vault": {
-    "source": "client-2026-11-19/28-table-down-the-vault.jpg",
-    "sourceHash": "141d9707da4298683512e88d828ca11bc54ba42e7ed47ffe1a04ee50c75e2497",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAQBgCdASoYABIAPu1sqlEppaOiqAqpMB2JQBdl9C4/lWBFEBQOxQvUaIYovPK7l7v9nvb3jUH7mAAA+GCkT/9Xmk9eee9r4TY6SghgZcdjG6C6ah9HTyY2o6twjJM7FRNiGh/sTzDfd9ij2R9v+9b9JmYQEN9IlUyiq981Cnqil2lG+Wo3vY2IPYfFiLDyjNOroN3c+j4i4QRu5weHrVQ8+CWZ6oGani94uOQnwfN0xg5fOltpgR7g/t6yi5XYyxYrEyONxh+ZOeQCJGbT+cykKIG7fPFxyAA=",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-28-table-down-the-vault-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-28-table-down-the-vault-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-28-table-down-the-vault-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-28-table-down-the-vault-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-28-table-down-the-vault-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-28-table-down-the-vault-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-28-table-down-the-vault-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-28-table-down-the-vault-1600.webp"
-        }
-      ]
-    }
-  },
-  "venue-client-2026-11-19-29-tables-stone-wall-b": {
-    "source": "client-2026-11-19/29-tables-stone-wall-b.jpg",
-    "sourceHash": "981b78d5c15ac79314c05f4743490d78a91e0ddd1b94d6bc3dfd7391541af5b2",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABQBQCdASoYABIAPu1wsFIppiSiqAgBMB2JQBYj6x2O6TQRKfuvOlxX8HdjApWf1hqjNDAA/cO8BYsGBZcnPjYxOQlUaSgXuVOj8dIEv6NaIwtFv3lJ4+wGLNV89zFTtPpWHs6hLEepMEOi1Sz88YORqeWqzJ0FnNv1an/wOe1BWbCqhqELj7aUm9mXD/sR2yce8j+hlbv5CuPUQ1v2SogJs7zla4ulmb5/VgRz2f4Fl+eW/MFalmyQ9Qc6BjwXguxnSklmVsiAAA==",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-29-tables-stone-wall-b-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-29-tables-stone-wall-b-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-29-tables-stone-wall-b-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-29-tables-stone-wall-b-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-29-tables-stone-wall-b-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-29-tables-stone-wall-b-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-29-tables-stone-wall-b-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-29-tables-stone-wall-b-1600.webp"
-        }
-      ]
-    }
-  },
   "venue-client-2026-11-19-32-wall-texture-9": {
     "source": "client-2026-11-19/32-wall-texture-9.jpg",
     "sourceHash": "84585690609f2be5463e677fb09f63b1fc35445067fd18cb08a0b6b6e523eb18",
@@ -2618,6 +2033,879 @@
         {
           "width": 1600,
           "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-1600.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-01-bacchus-railings": {
+    "source": "client-2026-11-30/01-bacchus-railings.png",
+    "sourceHash": "0790027fff0fe4899906be0db1513043d231cf755bd56c7614daa4514953e469",
+    "width": 1025,
+    "height": 1535,
+    "lqip": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADwBQCdASoYACQAPu1irk6ppSSiMBVaqTAdiUAWI/AQGZBFIhvAYVBBDVcYwK1kHzq0Zq0vQN8acAD+7EdQhqxaKG5ZAyOKQhr3VSnJN/4bxZT11yJnUQWrIfiIsWShZF78g742UwjdHBSNgckcyN4PHFS9XuSEetZj/eu53IcctbJK9B7F9lJh6efAFqjCH/Eti2ajMxq6SCHwnp+kfdeZJxu5xuhrGolYv0ez8s1Kqo0Q4HN0qkKhE46HMPWnS7DQcEL/MswkfyM4SI1SR3EOslc6RLowP4W9kCrpg7cgB62AAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-01-bacchus-railings-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-01-bacchus-railings-800.avif"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-01-bacchus-railings-1025.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-01-bacchus-railings-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-01-bacchus-railings-800.webp"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-01-bacchus-railings-1025.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-02-table-candlelit-wide": {
+    "source": "client-2026-11-30/02-table-candlelit-wide.png",
+    "sourceHash": "f23a31d401a9e5bbe730e2b09e3bbdc305d770c06649e1bcf7b819b603690b89",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoRwAc/44jMR4bxnKo/3d/ukAP7lM242WNWCoZzv3zRCLve+uremCaz/if21pD/PKAZ2UvFWQs7OiKpwidunIAGGf7iGWWZ5XO5cspt8Yha5e5SmvQPeovc5nvsV1KU1+BIs9Tud6gFLqEMml86NiQNhM6995wuDU2qHQrK1re3aZfcHsgriZK3bCbW+o2+9lmYDcFhzB7Y+RIdEBbLtuMRAEgYAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-02-table-candlelit-wide-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-02-table-candlelit-wide-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-02-table-candlelit-wide-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-02-table-candlelit-wide-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-02-table-candlelit-wide-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-02-table-candlelit-wide-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-02-table-candlelit-wide-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-02-table-candlelit-wide-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-03-dining-room-banquette": {
+    "source": "client-2026-11-30/03-dining-room-banquette.png",
+    "sourceHash": "4c33bd0fa9c17ccbcfab48aa262296f2f885e4fac87d6639121c00faf89c7048",
+    "width": 1511,
+    "height": 1041,
+    "lqip": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADQBQCdASoYABEAPu1qrVCppaQiqAqpMB2JbACdMzKT/xjj6BxABsOtfsUnZg/qJM4b4YRj/MsAAPwnanJrHslnpGyGk5glj3ZjYO0XeBA2fP0yO5LCsHtaeQb4KtSB1qtED0fVAwbsswMSV9ARr3S7rVenvL3Kcsa13m23Zvao8fkctNXfV0szqp0I9RkR4h+ioLGCHqyXujoVGE//lrgznMctcWqgoPng0YvW0sUbjs65jwdjf0kawef8/prpo2vX+IHqR47o6ZADhOSj2eBMdyWfEwEaAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-03-dining-room-banquette-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-03-dining-room-banquette-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-03-dining-room-banquette-1200.avif"
+        },
+        {
+          "width": 1511,
+          "src": "/img/venue/venue-client-2026-11-30-03-dining-room-banquette-1511.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-03-dining-room-banquette-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-03-dining-room-banquette-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-03-dining-room-banquette-1200.webp"
+        },
+        {
+          "width": 1511,
+          "src": "/img/venue/venue-client-2026-11-30-03-dining-room-banquette-1511.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-05-relief-two-figures": {
+    "source": "client-2026-11-30/05-relief-two-figures.png",
+    "sourceHash": "bfa4a7a87d84e7f5ac919ef1cd268644c10b80fd651522cc61964b8d6af9ccf7",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoRwACVZk9Zd/ZqTtgYAAP4j5Y7QFIwH5cFVbTprYtdK7xX3ahkHNDraEvWISYxm0LZ66B7wO7f67ZXCs3eQO4Jo6ghYTCnwOIGNbvcaRooDo3gXKKWd9jCNoeqn5FFTo7JQA0vMyilm9tMdEaTyE2iP2J3LcAAA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-05-relief-two-figures-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-05-relief-two-figures-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-05-relief-two-figures-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-05-relief-two-figures-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-05-relief-two-figures-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-05-relief-two-figures-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-05-relief-two-figures-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-05-relief-two-figures-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-06-frieze-procession": {
+    "source": "client-2026-11-30/06-frieze-procession.png",
+    "sourceHash": "5fa4f07a5be45902203d62f5efa1cee599d5471733e4a29110b5aacbcd3485e3",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JbACdMoRgC3AApIGicmLEbDJ56kAA/Ztly/VdFMItylCpGuoe5gZ0NezYSfSQfXfhEgPrCDyfZZjowS/VV82RPR9gwAbrxiVCtOm4Yqs8ScJyU3/axjERtJSnkFyUAwUquaKBpnTa7ce00WAAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-06-frieze-procession-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-06-frieze-procession-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-06-frieze-procession-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-06-frieze-procession-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-06-frieze-procession-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-06-frieze-procession-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-06-frieze-procession-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-06-frieze-procession-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-07-tables-down-the-vault": {
+    "source": "client-2026-11-30/07-tables-down-the-vault.png",
+    "sourceHash": "3c735fd19ff4c8260ce1ac89a1e8c82f176d2c4c12cddfd380a66403dbbe2703",
+    "width": 1050,
+    "height": 1498,
+    "lqip": "data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAADwBgCdASoYACIAPu1kq06ppaQiMBVaqTAdiWYAnTKEfjSAHOzKkOkAztiSNF0ZmsjA+itGeVzHhFc1lMII7kQAAP7pI4P1RxT5WU3QnvFJrvNa/oCcyK8vW5N4sxWvHkP/CDFLPKm/jKW+jzS5J33RsSjNitBd+Ba0bSz/ejgv58Esa+/06eIG1kCdblHw+stdKLqT5t1Me/HOKxnxuL3MEYtuyfzqobbP5OCa8KDM6Qvsn1uvgBlX3eqbN+qmNeyyXKUuRRgybShFrn3P1RfRMwoejJqd7DUXMOSPmaLp9JCjRw4xftG3qOOEx2jVqyOH9zBqV30AcEIyhQCjcn4JHWwiPixUQgtPD9LBgAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-07-tables-down-the-vault-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-07-tables-down-the-vault-800.avif"
+        },
+        {
+          "width": 1050,
+          "src": "/img/venue/venue-client-2026-11-30-07-tables-down-the-vault-1050.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-07-tables-down-the-vault-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-07-tables-down-the-vault-800.webp"
+        },
+        {
+          "width": 1050,
+          "src": "/img/venue/venue-client-2026-11-30-07-tables-down-the-vault-1050.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-08-table-candles-close": {
+    "source": "client-2026-11-30/08-table-candles-close.png",
+    "sourceHash": "5d4779f8e88b6eea0b402406a095ef2b11655dfd4c2b5292e27397183052d92b",
+    "width": 1196,
+    "height": 1315,
+    "lqip": "data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAABwBgCdASoYABoAPuFWpE2opKOiN/qoARAcCWgAnTKEeWnQxQY9WQx6xKIOw0tNpsn8/fhRsxqjuD00fwAA/uQtNY4l9uNPP1vEzU9YfppIDm8NA0vHSN00KJX33JFR0Q07xpioKdkBmc3tusOmnhLw5T316P6AQ6kpMPnI9W9He7nshsH3GiiyO6ycC3KlQU3BYzfRYFO08VsliyCNNJTYFO0GkhkB5RtpBdRVoffhPIu6KjtfcL0JXxbH33s3OrrqK5wRuGaq9/Hhk9oGPhc960+uOViCUIDWh09E1OSz16YaT8VXl1dfp/95R84DKhQGQ5gf5UGlJk04mRbSoZpO954tTZwA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-08-table-candles-close-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-08-table-candles-close-800.avif"
+        },
+        {
+          "width": 1196,
+          "src": "/img/venue/venue-client-2026-11-30-08-table-candles-close-1196.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-08-table-candles-close-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-08-table-candles-close-800.webp"
+        },
+        {
+          "width": 1196,
+          "src": "/img/venue/venue-client-2026-11-30-08-table-candles-close-1196.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-09-waterfall-sign": {
+    "source": "client-2026-11-30/09-waterfall-sign.png",
+    "sourceHash": "f065cd5e58832a85fcbc12d374e87ab78a41667ea58a38f0eb11f7e9b3204623",
+    "width": 1025,
+    "height": 1535,
+    "lqip": "data:image/webp;base64,UklGRiYBAABXRUJQVlA4IBoBAABwBwCdASoYACQAPulgpU2pJaMiMBqtUSAdCWQAnTOk9oEYgGoJoRt+h6JeY7lWe/vGruE3bZlO8jCntdIkH8CsyDMWAAD+8squ5Twt7yf+RvzmjFHOqBjGV7wj7/KcevMBkzs9mVZy+dvxs524CgGoNaoLhuJw8mI6zTQfApseeZxWWmRxG5ik75grrpwVQRUOIjtKB6f9ODx/CnjAgDPcLclazppu1KYQp0r1CO7hZjfuAyHBTQGU8jLdwcx1vJdnlhPPhZvo/p7jK4VHOyCdggdZv7HOBwHwSM2Kl2ejFBkJyCpxXh33Kwk0lDqqfqCa6tBzIYbwq2CgMDC3SVUPMpgttlURD6mJP8GqsxLf4Mq4BsCgvoAAAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-09-waterfall-sign-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-09-waterfall-sign-800.avif"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-09-waterfall-sign-1025.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-09-waterfall-sign-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-09-waterfall-sign-800.webp"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-09-waterfall-sign-1025.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-10-urn-etching": {
+    "source": "client-2026-11-30/10-urn-etching.png",
+    "sourceHash": "3336116c3712636d73a8902d445de792ae5b73265c07a9d6126fdb1173d76aa0",
+    "width": 1025,
+    "height": 1534,
+    "lqip": "data:image/webp;base64,UklGRlgBAABXRUJQVlA4IEwBAAAQCACdASoYACQAPu1eq1AppKOisBVaqTAdiWoAqSeTREgYh/xwm1RiQ0clEUWMhNGfMYv0b2HmWzMZ2A+stq4UMo3cQS+xexTAAP7w36+QOIogJA/4SvfF9FfE7nZKD1t6V4NaXxrlcF1ifvwYE0ps21E/XnECf0lKCdeSw7isj8V7NQwWm11IRb+D5p+rsqLkax3unO38RVukXPSrvCMIioRkpIsV30o+8APa+zJmnOagc/mubdhRNvnWWojR/fJsMItdqwVAW25mVQB3DDS9pSZkJURc9iQJWAonoTcR2Q/NEDW596fHAG6x9H6Tm3zwpPRWFd+XqqOlPxxnPczcObBWPqp4+kZpFWVNc0AzV9mUF3Wym9Ik2cwL9yZkQTldStHplV3cOr4ZfRZwI6+PTaZ/gSuekxhVuWAq8hqL9hU/Wc34IkZjE6gAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-10-urn-etching-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-10-urn-etching-800.avif"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-10-urn-etching-1025.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-10-urn-etching-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-10-urn-etching-800.webp"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-10-urn-etching-1025.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-11-cocktail-highball": {
+    "source": "client-2026-11-30/11-cocktail-highball.png",
+    "sourceHash": "47a0b5cefec793eb9a8941c379bda7302eb55cd599887bb64369862f14c826ae",
+    "width": 1535,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdABRad61Yit1O9/AA/uaZNK5/BNo3hD87Fmk2H3x1C/A3HLshoygEbWLRAEF21RlzaSz2dahGMmdThbCca0y46SsYApKlZikJjQa65CRVGU2mDTqYa5N/dLgp4JiQYImTcHYIXO5C2YDy9uIROKHp+/eT0tJiQG2TJPn16Hpg9cU3gAAA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-11-cocktail-highball-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-11-cocktail-highball-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-11-cocktail-highball-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-11-cocktail-highball-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-11-cocktail-highball-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-11-cocktail-highball-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-11-cocktail-highball-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-11-cocktail-highball-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-12-bar-arched": {
+    "source": "client-2026-11-30/12-bar-arched.png",
+    "sourceHash": "4d96f805ca66a92ec7fef68b314b687a0140c23645019dae256fedd3535b1589",
+    "width": 1535,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoAlvxQm61G/rDbJMOUwpySTAAD+zP20mQsHLH2FIkh9omKS0q+TE8h9qlKM5XGsHWV+CLr8Stna1lFGkAKcvrfCH94cssE4DHLG42ueqofRLLp3d90XNyrV4N952rZfj39mNpjvmpOSARXgvxBjyV/PXb81q09D59u86Gk5UdMa9xaXtYbhcGpjOsPk55kUOAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-12-bar-arched-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-12-bar-arched-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-12-bar-arched-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-12-bar-arched-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-12-bar-arched-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-12-bar-arched-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-12-bar-arched-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-12-bar-arched-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-13-golden-torso": {
+    "source": "client-2026-11-30/13-golden-torso.png",
+    "sourceHash": "a08fc031a9441d3ee106be91e9051a3a25c942e5930ca002becba9f44480087b",
+    "width": 1025,
+    "height": 1534,
+    "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAQBgCdASoYACQAPu1urlCppqQiqqgBMB2JYgCnFA35HlRz+HGujiVBWh0xI8ULytaXjjeeqARDWQAA4Rm9IKHrNCJgeeQhLwDDhHbpYz3G1uGAYPf0+xxLokpZ+1lxr75w3N161u7NYcGodUmw23I33MNeA7OCWfb+ciNLZA+bJmt+ybzbo6641OR6pSBocT25khQ1RcWLWmXTmp6fzusBlYNZx1vx4zvKge0It8zGCIFzkhS0WdHiHq8mEhaSWUCKjAwj59O1Sq1m6XCXRSiw4XgAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-800.avif"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-1025.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-800.webp"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-1025.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-14-lion-relief": {
+    "source": "client-2026-11-30/14-lion-relief.png",
+    "sourceHash": "f4f7ffe7ca9e3494da618aeda3f850349aefd469478d621d94735db4442470a7",
+    "width": 1498,
+    "height": 1050,
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBQCdASoYABEAPu1srVCppiQiqAqpMB2JaACdMoRwABLJveVkb/4Yyvh2fQY7YWFxCEAA/tzMxA60WgsRzAA0CsO5ZO5KVp4km/dWxA8TNutOnHFeZU2o/k57vwOUZIr1R9HPuP48M5DV1VihIZirtc876yXGbYMH2lC+RNQi0biCOdVRPQWBTvYsAMMBc8/CXmoOken4U0o6gAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-14-lion-relief-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-14-lion-relief-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-14-lion-relief-1200.avif"
+        },
+        {
+          "width": 1498,
+          "src": "/img/venue/venue-client-2026-11-30-14-lion-relief-1498.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-14-lion-relief-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-14-lion-relief-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-14-lion-relief-1200.webp"
+        },
+        {
+          "width": 1498,
+          "src": "/img/venue/venue-client-2026-11-30-14-lion-relief-1498.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-15-winged-helmet": {
+    "source": "client-2026-11-30/15-winged-helmet.png",
+    "sourceHash": "b96a3ff6b0a25c401b2268a619e9c387c1bcafa398726bc321b622c0f6f07fe6",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoRwAA6Wn1lFiMLnDAAA/oePakc0YG7N5i5Q2E+BJ6lDMxxOj1JE/CfH+kBFEEQSdCohNYQls3/XiTyp95EiT7/Hys2BHIANOaYAUwbKJiqZ8jAyuaN0JlcLbwAAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-15-winged-helmet-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-15-winged-helmet-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-15-winged-helmet-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-15-winged-helmet-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-15-winged-helmet-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-15-winged-helmet-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-15-winged-helmet-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-15-winged-helmet-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-16-cocktail-raspberry": {
+    "source": "client-2026-11-30/16-cocktail-raspberry.png",
+    "sourceHash": "08d8f50ce59eb7a3428748521cc8c97963a38651b6d1c8ceeb64201848f9f7e5",
+    "width": 1025,
+    "height": 1534,
+    "lqip": "data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAADQBQCdASoYACQAPu1mqE8ppaOiKqwBMB2JbAC7INMB0mJVA1vNtUFQMT+Cl+SG8670mscTJUcAAP7vLQFDbjv0zUKPDctzSOUHDyd9JvKIan5txvUvCYWMCoSPUD0jBZKDrqWtCNkTSnpsEXKJdsitTrnCoGrg2gHa0j9d4+iwTRpF4VsZtTOayxOmHV8sbpQHsTkw5gvJSD+TwoiF64HPhyNeki1w60Kt6LydjZQEDH9DpN+ts2IJ1rUErwRbMtIEF/JXPTwDyIr+tH2Ct+JcF3yOloZB2GbUNyHgBz37frhxdeY71K+xqw5uI5RbjzUEsYuzmfG1nfGHQdU0xTqoD8HvhJcpXKP0UcaAAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-16-cocktail-raspberry-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-16-cocktail-raspberry-800.avif"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-16-cocktail-raspberry-1025.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-16-cocktail-raspberry-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-16-cocktail-raspberry-800.webp"
+        },
+        {
+          "width": 1025,
+          "src": "/img/venue/venue-client-2026-11-30-16-cocktail-raspberry-1025.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-17-wine-barrels": {
+    "source": "client-2026-11-30/17-wine-barrels.png",
+    "sourceHash": "ec36e60a1a9cb34d824325bf469ba631660011defe66fa24e1603d8ddadb2aa4",
+    "width": 1024,
+    "height": 1535,
+    "lqip": "data:image/webp;base64,UklGRjIBAABXRUJQVlA4ICYBAACwBwCdASoYACQAPu1qqU6ppiOiKqwBMB2JZgCpJw5AIEGIVtbV0qDy9BdL9fJ4s845R1GGZ/dG+/tPbJTBwg8GXcVYut4AAP7ASzc6VtAqp9bPecEkldWPC+U9W5PIUZ7Qe3a2ljmlAm//39JZEsG9NLsRJRT/XQn27ZN3x62rxyWW5kvnBsHJCs4m5AsSM2tINVBXJ0Uj9+OwQ38vy0DcAFAL4fGr2TPwTOKXyqlzpZcghjEglr1FWPwz9ZXJ+5UQCINvJTKmZA0/Vmoi5cWJzV3jbYDHc26eokLAbrRNa4eE/6Q4RCdqlOZ1HYdRF2GXXqahPYn3ZePq/8ZotFgQf33yFHlMuc1UHlfJgOzeCkVWqwaG6QkNXCP7/KIjwjuNzK1AAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-17-wine-barrels-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-17-wine-barrels-800.avif"
+        },
+        {
+          "width": 1024,
+          "src": "/img/venue/venue-client-2026-11-30-17-wine-barrels-1024.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-17-wine-barrels-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-17-wine-barrels-800.webp"
+        },
+        {
+          "width": 1024,
+          "src": "/img/venue/venue-client-2026-11-30-17-wine-barrels-1024.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-18-cocktail-smoke": {
+    "source": "client-2026-11-30/18-cocktail-smoke.png",
+    "sourceHash": "5931c86b0e13117d99a489193b2e76b911346cbb7890f54b6dcbd7d200f0e401",
+    "width": 1366,
+    "height": 1151,
+    "lqip": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAAAQBQCdASoYABQAPu1ur1IppiQiqAgBMB2JagCdL9SAval7YbXw/dM5jOp8IUpo67wAAP68nN5UWMtZnJsLNvrHbj82LV+W/63ChdwNfIKzNHdfpNxTw4FO+72tSk3xbtWEviCoB7UWalLQ+lUy9EndHg5ra7KOuch1+VAv8cqBy/+WTeg6eJFsmoJyf2i56ISkph1chC/xuVCoAYorMGItEiF981DCYBwOH/8KxqGZt36chDqhPvgvhwYQ1jDJbMh0naXqyoL9XElP3D5Vo5wA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-18-cocktail-smoke-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-18-cocktail-smoke-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-18-cocktail-smoke-1200.avif"
+        },
+        {
+          "width": 1366,
+          "src": "/img/venue/venue-client-2026-11-30-18-cocktail-smoke-1366.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-18-cocktail-smoke-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-18-cocktail-smoke-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-18-cocktail-smoke-1200.webp"
+        },
+        {
+          "width": 1366,
+          "src": "/img/venue/venue-client-2026-11-30-18-cocktail-smoke-1366.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-19-entrance-sign": {
+    "source": "client-2026-11-30/19-entrance-sign.png",
+    "sourceHash": "b8ea5476daed9899da238b4eb24288fb65f70efbb096adede4ca4d73896c0963",
+    "width": 1024,
+    "height": 1535,
+    "lqip": "data:image/webp;base64,UklGRjgBAABXRUJQVlA4ICwBAAAQCACdASoYACQAPu1ur1IppiQiqrgIATAdiWoAnTmNX/aKvo3loD+ANfLOs5pyYYEzZpzIZkKcf1R6NSQHOtSYAjgNNjSlcblgAP2tuomfMHr3oy8AiPW9ROgJvaKfyfqtTMEZkSmCuqXVHoHWu+VK4yrY9YaJlNPinIbbn6rlezXEWvGluNJXFdcZ/8Vb9Y2CmoPz8I8Auc3LohANb5+V5oOA54tX65kcVHgOGSGPqYsj56re1aL+6kGc65xz8BVGVOYZF/tX/UHI3UNFS05X9Sr7XbE0XklAglAYzqQl38siDSNp8cK73HgWRLB9NQX/CNSbfL19aU4DFHlnJWHMVzA5eTYCufe0xqaubSxAtI3HTb3BnC+D2j+IP7MGImY1lHAVr00nutgAAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-19-entrance-sign-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-19-entrance-sign-800.avif"
+        },
+        {
+          "width": 1024,
+          "src": "/img/venue/venue-client-2026-11-30-19-entrance-sign-1024.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-19-entrance-sign-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-19-entrance-sign-800.webp"
+        },
+        {
+          "width": 1024,
+          "src": "/img/venue/venue-client-2026-11-30-19-entrance-sign-1024.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-20-vault-hall": {
+    "source": "client-2026-11-30/20-vault-hall.png",
+    "sourceHash": "1f6745391a70fca6b0683f753cbe19749d07297ca1ac13a8e62d3ba719065257",
+    "width": 1535,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAQBQCdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoR3Ff/i1+nLNX8G7rL+USh8Z7+AAP6EG7bwCwv7vMy0zVKoL5xt3PiVh0RzEeLXp8zOA23d2llHhohwRCDAVPEli6g1h7D0nedibuLc4GaIOdnz62ryhae5xAGd2aC7+u9Z/WZp6j2yI1WB/LqL3gwHqHnVZ4NOiuE7WGbRIwd60g920sz9/nzK5YtoXFIlwAb7zqLL2RkO1ZLtr6RQMYKzdO5SNay2U41NJCi4jOAAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-20-vault-hall-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-20-vault-hall-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-20-vault-hall-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-20-vault-hall-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-20-vault-hall-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-20-vault-hall-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-20-vault-hall-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-20-vault-hall-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-21-bar-bottles": {
+    "source": "client-2026-11-30/21-bar-bottles.png",
+    "sourceHash": "7c243b43b48050dcd9812fea4fc38e13de166f111eba98e31cfefc8844542ceb",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYA0ixCsEQcUoPHArtJ7QAzXHG9qrcRqo4OX79+xgbMXPrGKVKBXJXwAvdpvPtBUSoBFzy9XndykREHPf4x3+d64hFDonrdf5Uf0H2G4DEda2rann6XDdCEJQ6czDt5bOa7GDzEaQz3huGN02eHqwzV+T/sbirWACzlvKz1EZeu/eHVTbVwtCbSE06lQFgUWmLaz2UI9hPxP//0odcu8bB+hP9f51WAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-21-bar-bottles-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-21-bar-bottles-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-21-bar-bottles-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-21-bar-bottles-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-21-bar-bottles-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-21-bar-bottles-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-21-bar-bottles-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-21-bar-bottles-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-11-30-22-wine-racks": {
+    "source": "client-2026-11-30/22-wine-racks.png",
+    "sourceHash": "2dd5ca649c905185f224e51394b9804ac0d13a44500ed70e31563f54a29e39aa",
+    "width": 1535,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoR3ACmZtWA3dlGsHfuLFIeAAP7s0NRAH1Np+rZDXcH3x38aBmmcyiD92qHdi7cFmVoOSIGmnHqWijZGOQwbcpJLJHFtv8t5LaNN3+yrlRV/mNls5nkaXqmfTFZFrT35B7uPJhGK+iLWdsGJKS2P87BnF4AAAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-22-wine-racks-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-22-wine-racks-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-22-wine-racks-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-22-wine-racks-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-11-30-22-wine-racks-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-11-30-22-wine-racks-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-11-30-22-wine-racks-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-11-30-22-wine-racks-1535.webp"
         }
       ]
     }

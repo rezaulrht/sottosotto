@@ -28,7 +28,7 @@ test("the street photo is credited; the venue photos are the client's own, not f
   await page.goto('/venue/');
   // No placeholders left: the venue photos are the client's own (D76).
   await expect(page.locator('main [data-placeholder]')).toHaveCount(0);
-  await expect(page.getByRole('img', { name: venue.wall.images[0]!.alt })).toBeAttached();
+  await expect(page.getByRole('img', { name: venue.wall.rooms[0]!.images[0]!.alt })).toBeAttached();
   const { flags } = JSON.parse(readFileSync('content-report.json', 'utf8')) as {
     flags: Array<{ file: string; path: string; reasons: string[] }>;
   };
@@ -41,22 +41,37 @@ test("the street photo is credited; the venue photos are the client's own, not f
   ).toBeAttached();
 });
 
-test('the rooms are set into the stone wall: every photo in an arch, round or plaque niche', async ({
+const roomImages = venue.wall.rooms.flatMap((r) => r.images);
+
+test('the rooms: a chapter per room, every photo once, large enough to look into (D94)', async ({
   page,
 }) => {
   await page.goto('/venue/');
-  await expect(wall(page).locator('figure')).toHaveCount(venue.wall.images.length);
-  for (const img of venue.wall.images) {
-    await expect(wall(page).getByRole('img', { name: img.alt }).first()).toBeAttached();
+  for (const room of venue.wall.rooms) {
+    await expect(page.getByRole('heading', { level: 3, name: room.heading })).toBeAttached();
   }
+  await expect(wall(page).locator('figure')).toHaveCount(roomImages.length);
+  for (const img of roomImages) {
+    await expect(wall(page).getByRole('img', { name: img.alt })).toHaveCount(1);
+  }
+  // The hall window spans the content width; the niches are far larger than the old 214 px.
+  const hall = await wall(page).locator('[data-venue-hall]').first().boundingBox();
+  expect(hall!.width).toBeGreaterThan(page.viewportSize()!.width * 0.7);
+  const niche = await wall(page).locator('[data-venue-room="row"] figure').first().boundingBox();
+  expect(niche!.width).toBeGreaterThan(280);
   // Arches have a round top: the frame's top corners are fully rounded.
   const radius = await wall(page)
-    .locator('figure')
+    .locator('[data-venue-room="row"] figure')
     .first()
     .locator('div')
     .first()
     .evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
   expect(parseFloat(radius)).toBeGreaterThan(50);
+  // No photo appears twice anywhere on the page.
+  const srcs = await page
+    .locator('main img')
+    .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).alt).filter(Boolean));
+  expect(new Set(srcs).size).toBe(srcs.length);
   // Our story sits in a niche beside its heading.
   await expect(page.getByRole('img', { name: venue.story.image.alt })).toBeAttached();
   await expect(page.getByRole('heading', { name: venue.story.heading })).toBeVisible();

@@ -36,7 +36,7 @@ describe('JSON-LD Restaurant (D43)', () => {
 
   it('includes the confirmed address and pin (D81); leaves out flagged telephone and social', () => {
     expect(ld).toMatchObject({
-      address: { streetAddress: '10 North Parade', postalCode: 'BA2 4AL', addressCountry: 'GB' },
+      address: { streetAddress: '12 North Parade', postalCode: 'BA2 4AL', addressCountry: 'GB' },
       geo: { latitude: site.geo.lat, longitude: site.geo.lng },
     });
     expect(ld).not.toHaveProperty('telephone');

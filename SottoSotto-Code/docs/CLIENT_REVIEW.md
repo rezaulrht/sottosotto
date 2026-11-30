@@ -8,7 +8,7 @@ The site cannot go live until both lists are empty: the production build refuses
 
 | # | Question |
 |---|---|
-| Q1 | Are the phone number (01225 330236) and the info@ and careers@ emails current? They are placeholders from the current site. (Address and map pin are now confirmed from the Food Standards Agency register and OpenStreetMap: 10 North Parade, Bath BA2 4AL, D81.) |
+| Q1 | Are the phone number (01225 330236) and the info@ and careers@ emails current? They are placeholders from the current site. (Address is 12 North Parade, Bath BA2 4AL on the client's instruction, D95; map pin from D81.) |
 | Q4 | Check the 9 "likely" photo matches by eye (list in `ASSETS.md`). |
 | Q5 | Are the 35 dish images real photographs of Sotto Sotto's dishes? Are larger originals available (they are about 1535 px wide; the spec asks for 3000 px)? |
 | Q10 | Which social accounts are current? Facebook and Twitter links are mock (from the old site, not checked). Is there an Instagram account to link (link only, no feed)? |

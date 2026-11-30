@@ -28,7 +28,7 @@ All copy for the new site. Source for existing copy: `~/byteSpate/targets/sottos
 | Booking note [762] | Sotto Sotto is a very small restaurant and booking is strongly recommended. | Keep |
 | Hours [764] | We are open 5 days a week 12 pm to 2 pm & 5 pm to 10 pm. We are closed on Mondays and Sundays. | Keep (generated from `site.json`) |
 | Seasonal closures [766] | We are closed on Mondays and Sundays, Christmas Day & from 1st - 14th January | Hold (Q14) |
-| Address | Sotto Sotto, 10 North Parade, Bath, BA2 4AL **(MOCK)**. The current site shows both "12a North Parade" [769] and "10 N Parade" [392]. | Hold (Q1, D23) |
+| Address | Sotto Sotto, 12 North Parade, Bath, BA2 4AL, on the client's instruction (D95). The current site shows both "12a North Parade" [769] and "10 N Parade" [392]. | Final (D95) |
 | Phone [769] | Reservations & Enquiries: 01225 330236 (placeholder, to confirm) | Hold (Q1, D24) |
 | Email [769] | Enquiries only: info@sottosotto.co.uk (placeholder, to confirm) | Hold (Q1, D24) |
 | Privacy link | Privacy Policy | Keep |

@@ -141,11 +141,11 @@
     "_note": "Placeholders from the current site's index.html, to confirm with the client (decision D24)."
   },
   "address": {
-    "line1": "10 North Parade",
+    "line1": "12 North Parade",
     "city": "Bath",
     "postcode": "BA2 4AL",
     "country": "United Kingdom",
-    "_note": "Confirmed 2026-11-19 (D81): 10 North Parade, Bath BA2 4AL in the Food Standards Agency register (FHRSID 359645, ratings.food.gov.uk) and on OpenStreetMap (Sotto Sotto, amenity=restaurant); the press pages (2012–2015) give the same. The old site's \"12a North Parade\" is not used."
+    "_note": "12 North Parade on the client's instruction, 2026-11-30 (D95), replacing 10. Earlier (D81): 10 North Parade, Bath BA2 4AL in the Food Standards Agency register (FHRSID 359645, ratings.food.gov.uk) and on OpenStreetMap (Sotto Sotto, amenity=restaurant); the press pages (2012–2015) give the same. The old site's \"12a North Parade\" is not used."
   },
   "geo": {
     "lat": 51.38069,

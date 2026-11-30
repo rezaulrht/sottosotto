@@ -106,6 +106,23 @@ export function validateContent(raw: RawFiles): Content {
 
   // ---- Cross-file checks (only on files that parsed)
 
+  // Each photo is shown in one place only (D94): no venue photo twice, here or in parking.
+  if (venue && site) {
+    const seen = new Set<string>();
+    const places = site.parking.flatMap((p) => (p.image?.src ? [p.image] : []));
+    for (const ref of [...venueImageRefs(venue), ...places]) {
+      if (!ref.src) continue;
+      if (seen.has(ref.src)) {
+        issues.push({
+          file: 'venue.json',
+          path: `image "${ref.src}"`,
+          message: `"${ref.src}" is used more than once. Each photo may appear in one place only (D94).`,
+        });
+      }
+      seen.add(ref.src);
+    }
+  }
+
   if (venue && manifest) {
     for (const ref of venueImageRefs(venue)) {
       if (!ref.src) continue;

@@ -481,6 +481,8 @@ export const venueSchema = z.strictObject({
     fact: z.strictObject({ text: nonEmpty, needsVerification: z.boolean(), source: nonEmpty }),
     close: nonEmpty,
     image: venueImage,
+    /** The way in from the street, beside the river photo (D94). */
+    entrance: venueImage,
   }),
   /** The street seen as you go down the stairs (D80). */
   stairs: z.strictObject({ image: venueImage }),
@@ -490,10 +492,20 @@ export const venueSchema = z.strictObject({
     text: nonEmpty,
     image: venueImage,
   }),
-  /** The vault's stone wall and the photos set into it (D77). */
+  /** The vault's stone wall and the rooms set into it, in chapters of large niches (D77, D94). */
   wall: z.strictObject({
     texture: venueImage,
-    images: z.array(venueImage.extend({ shape: z.enum(['arch', 'round', 'plaque']) })).min(1),
+    rooms: z
+      .array(
+        z.strictObject({
+          id: z.string().regex(/^[a-z0-9-]+$/),
+          heading: nonEmpty,
+          /** hall: the first photo in one wide window, the rest in a row; row; stonework. */
+          layout: z.enum(['hall', 'row', 'stonework']),
+          images: z.array(venueImage.extend({ shape: z.enum(['arch', 'round', 'plaque']) })).min(1),
+        }),
+      )
+      .min(1),
   }),
   bookingPrompt: z.strictObject({ heading: nonEmpty, button: nonEmpty }),
   /** Venue photos Home uses: beside the wine list and behind "Reserve your table" (D76). */

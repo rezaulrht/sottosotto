@@ -22,7 +22,7 @@ describe('image jobs (M5)', () => {
   });
 
   it('lists every venue image in page order', () => {
-    expect(venueImageRefs(venue)).toHaveLength(1 + 4 + 1 + 1 + 1 + 1 + 12 + 2);
+    expect(venueImageRefs(venue)).toHaveLength(1 + 4 + 2 + 1 + 1 + 1 + 14 + 2);
   });
 
   it('builds every dish photo and only the venue photos that have a src', () => {
@@ -33,16 +33,19 @@ describe('image jobs (M5)', () => {
       venue.opening.image,
       ...venue.descent.images,
       venue.setting.image,
+      venue.setting.entrance,
       venue.stairs.image,
       venue.story.image,
       venue.wall.texture,
-      ...venue.wall.images,
+      ...venue.wall.rooms.flatMap((r) => r.images),
       venue.home.wine,
       venue.home.booking,
     ]
       .map((i) => i.src)
       .filter((s): s is string => s !== null);
-    expect(withSrc).toHaveLength(23);
+    expect(withSrc).toHaveLength(26);
+    // Each photo is used once across the site (D94).
+    expect(new Set(withSrc).size).toBe(withSrc.length);
     expect(
       jobs
         .filter((j) => j.folder === 'venue')
@@ -54,7 +57,7 @@ describe('image jobs (M5)', () => {
   it('adds a venue job, once, as soon as a src is set', () => {
     const withPhoto = structuredClone(venue) as Mutable;
     withPhoto.opening.image.src = SAMPLE;
-    withPhoto.wall.images[0].src = SAMPLE; // the same photo twice is processed once
+    withPhoto.wall.rooms[0].images[0].src = SAMPLE; // the same photo twice is processed once
     const sampleJobs = imageJobs(dishes, withPhoto as typeof venue).filter(
       (j) => j.folder === 'venue' && j.source === SAMPLE,
     );

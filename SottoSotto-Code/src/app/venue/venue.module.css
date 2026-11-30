@@ -81,12 +81,15 @@
     column-gap: var(--space-9);
     row-gap: var(--space-8);
   }
-  .streetPhoto {
-    grid-row: span 2;
-  }
   .pull {
     align-self: start;
   }
+  .streetPhoto {
+    grid-row: span 3;
+  }
+}
+.entrance {
+  width: min(100%, 24rem);
 }
 
 /* ---- 3. The stairs. Static (no scroll timeline, reduced motion): the line on the stone. */
@@ -270,6 +273,9 @@
 .vault {
   position: relative;
   isolation: isolate;
+  /* Keeps the held stone inside the vault: without it, it runs 100svh past the end and
+     covers the top of the footer. clip (not hidden) so the stone can still stick. */
+  overflow: clip;
 }
 .vaultStone {
   position: sticky;
@@ -358,83 +364,156 @@
   }
 }
 
-/* ---- 4b. The rooms: three columns of niches at different heights */
+/* ---- 4b. The rooms (D94): a chapter per room, its photos large enough to look into. */
 .wall {
   padding-block: var(--space-7) var(--section-pad);
 }
-.niches {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-8) var(--space-6);
-  align-items: start;
-  margin-top: var(--space-7);
+.room {
+  padding-block: var(--space-9) var(--space-10);
 }
-/* Phones: the columns dissolve into a two-up grid of smaller niches. */
-.column {
-  display: contents;
+.roomHeading {
+  margin-bottom: var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--step-h2);
+  font-weight: 300;
+  color: var(--bone-100);
 }
-.niche-round {
-  width: 78%;
-  justify-self: center;
+.roomHeading::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-bottom: var(--space-4);
+  background: var(--color-accent);
 }
-.niche-plaque {
-  grid-column: 1 / -1;
+
+/* The hall: one wide window, its top the vault's own low curve. */
+.hall {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 50% 50% 0.25rem 0.25rem / 18% 18% 0.25rem 0.25rem;
+  outline: 1px solid rgb(237 232 223 / 0.22);
+  outline-offset: 9px;
+  box-shadow:
+    0 0 0 10px rgb(12 11 10 / 0.45),
+    0 40px 80px -30px rgb(0 0 0 / 0.9);
+}
+.hall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 40px 60px -20px rgb(0 0 0 / 0.75);
+  pointer-events: none;
 }
 @media (min-width: 48em) {
-  .niches {
-    grid-template-columns: repeat(3, 1fr);
+  .hall {
+    aspect-ratio: 16 / 9;
+    border-radius: 50% 50% 0.25rem 0.25rem / 30% 30% 0.25rem 0.25rem;
+  }
+}
+
+/* A row of large niches: a swipe row on phones, side by side from tablets up. */
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78vw, 22rem);
+  gap: var(--space-7);
+  align-items: start;
+  margin-top: var(--space-9);
+  margin-inline: calc(var(--margin) * -1);
+  padding: var(--space-4) var(--margin) var(--space-5);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin);
+  scrollbar-width: thin;
+}
+.row > * {
+  scroll-snap-align: start;
+}
+@media (min-width: 48em) {
+  .row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(var(--count), 1fr);
+    grid-auto-columns: auto;
     gap: var(--space-8);
+    margin-inline: 0;
+    padding: var(--space-4) 0 0;
+    overflow: visible;
   }
-  .column {
-    display: grid;
-    gap: var(--space-9);
-    align-content: start;
+  /* The middle niche sits lower, like niches cut at different heights. */
+  .row > :nth-child(2) {
+    margin-top: var(--space-10);
   }
-  .column:nth-child(2) {
-    margin-top: var(--space-11);
-  }
-  .column:nth-child(3) {
+  .row > :nth-child(3) {
     margin-top: var(--space-7);
   }
-  .niche-plaque {
-    grid-column: auto;
+}
+
+/* The stonework: the frieze wide, the helmet round beside it, the figures in tall arches. */
+.stonework {
+  display: grid;
+  gap: var(--space-9);
+  align-items: center;
+  padding-top: var(--space-4);
+}
+.niche-round {
+  width: min(80%, 24rem);
+  justify-self: center;
+}
+@media (min-width: 48em) {
+  .stonework {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-10) var(--space-8);
+  }
+  .stonework > .niche-plaque {
+    grid-column: 1 / span 8;
+  }
+  .stonework > .niche-round {
+    grid-column: 9 / span 4;
+    width: 100%;
+  }
+  .stonework > .niche-arch:nth-of-type(3) {
+    grid-column: 2 / span 4;
+  }
+  .stonework > .niche-arch:nth-of-type(4) {
+    grid-column: 7 / span 4;
+    margin-top: var(--space-11);
   }
 }
-@media (min-width: 64em) {
-  .niches {
-    gap: var(--space-10);
-  }
-}
-/* Depth (D80): on wide screens the outer columns drift against the middle one as you scroll. */
+
+/* The hall window opens as it scrolls in: from a narrow arch to the full vault. */
 @supports (animation-timeline: view()) {
-  @media (min-width: 48em) and (prefers-reduced-motion: no-preference) {
-    .niches {
-      view-timeline: --wall block;
+  @media (prefers-reduced-motion: no-preference) {
+    .hall {
+      animation: hall-opens linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
     }
-    .column:nth-child(1) {
-      animation: drift-up linear both;
-      animation-timeline: --wall;
-    }
-    .column:nth-child(3) {
-      animation: drift-down linear both;
-      animation-timeline: --wall;
+    .hall picture {
+      animation: hall-settles linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 60%;
     }
   }
 }
-@keyframes drift-up {
+@keyframes hall-opens {
   from {
-    transform: translateY(4rem);
+    clip-path: inset(0 22% 0 22%);
   }
   to {
-    transform: translateY(-4rem);
+    clip-path: inset(0 0 0 0);
   }
 }
-@keyframes drift-down {
+@keyframes hall-settles {
   from {
-    transform: translateY(-2.5rem);
+    transform: scale(1.18);
+    filter: brightness(0.55);
   }
   to {
-    transform: translateY(2.5rem);
+    transform: none;
+    filter: none;
   }
 }
 

@@ -1,43 +1,43 @@
 {
-  "_about": "Venue page content, plus the two venue photos Home uses (home). Photos: the client's own (2026-11-19, D76); the street photo is openly licensed (D63). Copy and its status: docs/CONTENT.md section 4.",
+  "_about": "Venue page content, plus the venue photos Home uses (descent, home). Photos: the client's own (2026-11-19 phone, D76; 2026-11-30 camera, D94); the street photos are openly licensed (D63). Each photo is used once across the site (D94). Copy and its status: docs/CONTENT.md section 4.",
   "opening": {
     "image": {
       "mock": false,
-      "src": "client-2026-11-19/08-vault-lattice-screens.jpg",
-      "alt": "The vaulted stone dining room seen between two wooden lattice screens, tables set down both sides",
+      "src": "client-2026-11-30/20-vault-hall.png",
+      "alt": "The vaulted stone dining hall, lamps glowing along the curve of the ceiling and tables set down both sides to a door at the far end",
       "caption": null,
-      "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+      "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
     }
   },
   "descent": {
     "images": [
       {
         "mock": false,
-        "src": "client-2026-11-19/07-bar-onyx-bartender.jpg",
-        "alt": "A bartender at work behind the bar, its front lit amber through onyx panels, glasses hanging under the stone vault",
+        "src": "client-2026-11-30/02-table-candlelit-wide.png",
+        "alt": "A table set for dinner by candlelight: folded white napkins, wine glasses and a small bottle of oil",
         "caption": null,
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
       },
       {
         "mock": false,
-        "src": "client-2026-11-19/25-vault-long-tables.jpg",
-        "alt": "A long row of set tables beside a leather banquette, candles lit, running down the stone vault",
+        "src": "client-2026-11-30/12-bar-arched.png",
+        "alt": "The bar under the arched stone vault, glasses hanging above the counter and bottles lit on the shelves",
         "caption": null,
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
       },
       {
         "mock": false,
-        "src": "client-2026-11-19/29-tables-stone-wall-b.jpg",
-        "alt": "Tables laid with folded napkins and wine glasses against the stone wall",
+        "src": "client-2026-11-30/22-wine-racks.png",
+        "alt": "Racks of wine bottles lit warm in the cellar",
         "caption": null,
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
       },
       {
         "mock": false,
-        "src": "client-2026-11-19/21-bottles-lit-a.jpg",
-        "alt": "Bottles lit from below on a shelf along the stone wall",
+        "src": "client-2026-11-30/14-lion-relief.png",
+        "alt": "A terracotta lion's head relief on the stone wall",
         "caption": null,
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
       }
     ]
   },
@@ -63,6 +63,13 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath,_Somerset_-_01.jpg"
       },
       "_note": "Openly licensed street photo from Wikimedia Commons (D63), downloaded with the user's OK on 2026-11-15. Original in sotto sotto assets/commons/. The credit line must stay with the photo. Can be replaced by the client's own photo."
+    },
+    "entrance": {
+      "mock": false,
+      "src": "client-2026-11-30/19-entrance-sign.png",
+      "alt": "The Sotto Sotto sign hanging from an iron bracket at night, a blue Entrance sign lit below it",
+      "caption": null,
+      "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
     }
   },
   "stairs": {
@@ -87,14 +94,14 @@
     "text": "(MOCK) Placeholder: who founded Sotto Sotto and when it opened. To come from the client.",
     "image": {
       "mock": false,
-      "src": "client-2026-11-19/27-relief-two-figures.jpg",
+      "src": "client-2026-11-30/05-relief-two-figures.png",
       "alt": "A carved stone relief of two classical figures set into the stone wall",
       "caption": null,
-      "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+      "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
     }
   },
   "wall": {
-    "_note": "The Venue page wall (D77): the stone texture behind the vault, and the photos set into it in niches. shape: arch (the vault), round or plaque.",
+    "_note": "The Venue page wall (D77, reworked D94): the stone texture behind the vault, and the rooms in chapters of large niches. layout: hall (one wide arched window that opens as you scroll), pair, row or stonework. shape: arch, round or plaque.",
     "texture": {
       "mock": false,
       "src": "client-2026-11-19/32-wall-texture-9.jpg",
@@ -102,102 +109,146 @@
       "caption": null,
       "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
     },
-    "images": [
+    "rooms": [
       {
-        "mock": false,
-        "src": "client-2026-11-19/25-vault-long-tables.jpg",
-        "alt": "A long row of set tables beside a leather banquette, candles lit, running down the stone vault",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+        "id": "vault",
+        "heading": "The vault",
+        "layout": "hall",
+        "images": [
+          {
+            "mock": false,
+            "src": "client-2026-11-30/03-dining-room-banquette.png",
+            "alt": "Tables laid with white napkins beside a long leather banquette under the curved stone wall",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/07-tables-down-the-vault.png",
+            "alt": "A row of set tables running down the vault beside the banquette, lamps along the ceiling",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/08-table-candles-close.png",
+            "alt": "Wine glasses, folded napkins and a lit candle on a table, the long tables beyond",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          }
+        ]
       },
       {
-        "mock": false,
-        "src": "client-2026-11-19/07-bar-onyx-bartender.jpg",
-        "alt": "A bartender at work behind the bar, its front lit amber through onyx panels, glasses hanging under the stone vault",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+        "id": "bar",
+        "heading": "The bar",
+        "layout": "hall",
+        "images": [
+          {
+            "mock": false,
+            "src": "client-2026-11-30/21-bar-bottles.png",
+            "alt": "Bottles lit on the shelves behind the bar, against the stone wall",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/11-cocktail-highball.png",
+            "alt": "A highball of amber cocktail with lemon and mint on the bar",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/16-cocktail-raspberry.png",
+            "alt": "A red cocktail over crushed ice with a raspberry and lime",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/18-cocktail-smoke.png",
+            "alt": "A cocktail poured through smoke into a glass with an orange twist and cherry",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          }
+        ]
       },
       {
-        "mock": false,
-        "src": "client-2026-11-19/09-wall-medallion.jpg",
-        "alt": "A round bronze medallion of a helmeted head on the stone wall",
-        "caption": null,
-        "shape": "round",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+        "id": "cellar",
+        "heading": "The cellar",
+        "layout": "row",
+        "images": [
+          {
+            "mock": false,
+            "src": "client-2026-11-30/17-wine-barrels.png",
+            "alt": "Wine barrels set into the stone wall around a rack of bottles; the top barrel reads Sotto Sotto",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/10-urn-etching.png",
+            "alt": "An urn etched into frosted glass, dated MMXI, with the cellar glowing behind",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/09-waterfall-sign.png",
+            "alt": "A water wall with the Sotto Sotto name, between green planting",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          }
+        ]
       },
       {
-        "mock": false,
-        "src": "client-2026-11-19/28-table-down-the-vault.jpg",
-        "alt": "A set table looking down the vaulted dining room",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-      },
-      {
-        "mock": false,
-        "src": "client-2026-11-19/16-frieze-warm.jpg",
-        "alt": "A carved frieze of dancing figures on the stone wall",
-        "caption": null,
-        "shape": "plaque",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-      },
-      {
-        "mock": false,
-        "src": "client-2026-11-19/12-wine-barrels-wall.jpg",
-        "alt": "Wine barrels set into the stone wall around a rack of bottles; the top barrel reads Sotto Sotto Est. 2011",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-      },
-      {
-        "mock": false,
-        "src": "client-2026-11-19/06-dining-tables-stone-wall.jpg",
-        "alt": "A row of set tables along the curved stone wall",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-      },
-      {
-        "mock": false,
-        "src": "client-2026-11-19/21-bottles-lit-a.jpg",
-        "alt": "Bottles lit from below on a shelf along the stone wall",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-      },
-      {
-        "mock": false,
-        "src": "client-2026-11-19/29-tables-stone-wall-b.jpg",
-        "alt": "Tables laid with folded napkins and wine glasses against the stone wall",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-      },
-      {
-        "mock": false,
-        "src": "client-2026-11-19/03-bar-shelves-wine-fridges.jpg",
-        "alt": "Bottles on the bar shelf above lit wine fridges",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-      },
-      {
-        "mock": false,
-        "src": "client-2026-11-19/10-table-set-close.jpg",
-        "alt": "Wine glasses, folded napkins and plates on a wooden table by the stone wall",
-        "caption": null,
-        "shape": "round",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-      },
-      {
-        "mock": false,
-        "src": "client-2026-11-19/04-bar-shakers.jpg",
-        "alt": "Cocktail shakers on the bar, with bottles and lit fridges behind",
-        "caption": null,
-        "shape": "arch",
-        "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+        "id": "stonework",
+        "heading": "The stonework",
+        "layout": "stonework",
+        "images": [
+          {
+            "mock": false,
+            "src": "client-2026-11-30/06-frieze-procession.png",
+            "alt": "A carved frieze of a procession of figures under garlands of grapes",
+            "caption": null,
+            "shape": "plaque",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/15-winged-helmet.png",
+            "alt": "A winged bronze helmet mounted on the stone wall",
+            "caption": null,
+            "shape": "round",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/01-bacchus-railings.png",
+            "alt": "A bronze head of Bacchus crowned with grapes, on iron railings",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          },
+          {
+            "mock": false,
+            "src": "client-2026-11-30/13-golden-torso.png",
+            "alt": "A golden classical torso on a plinth against the stone wall",
+            "caption": null,
+            "shape": "arch",
+            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+          }
+        ]
       }
     ]
   },

@@ -76,6 +76,7 @@ Total: 27 assigned + 8 spare = 35.
 |---|---|---|
 | 4 side-dish photos | Menu: I contorni | Text-only (D14) |
 | Venue photos (entrance, stairs, rooms, details, restaurant) | Venue page, Home venue teaser, Home wine list and booking band | The client's 32 photos (2026-11-19, 1600 × 1200) in `sotto sotto assets/client-2026-11-19/`, 16 in use (D76). No entrance or stairs photo yet. The 13 old-website photos (D69) are no longer used. Ten bare-wall close-ups could become the real wall texture |
+| Venue camera photos | Venue page (opening, entrance, story, rooms) and Home venue descent | Arrived: the client's 22 camera photos (2026-11-30) in `sotto sotto assets/client-2026-11-30/`, each used once (D94); the steak photo is not used |
 | Hero video | Home hero | The client's full film, transitions remade, 39.8 s loop at 48 fps (D85; `site.json` `media.heroVideo`) |
 | Booking-section video (optional) | Home booking band | Placeholder clip and poster **(MOCK)** (`site.json` `media.bookingVideo`) |
 | Logo in vector format (SVG/AI/EPS) | Header, footer, favicon, social image | Placeholder **(MOCK)**. The current site has only a 300 × 115 PNG |
