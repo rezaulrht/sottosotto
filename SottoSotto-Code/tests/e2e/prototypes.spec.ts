@@ -24,7 +24,37 @@ test.describe('home hero', () => {
     expect(playing).toBe(true);
   });
 
-  test('pause stops the video and the badge, and is remembered for the session', async ({
+  test('a phone held upright plays the 9:16 cut and shows its poster (D88)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'Phones only');
+    await page.goto('/');
+    await expect(hero(page)).toHaveAttribute('data-video-state', 'playing', { timeout: 15_000 });
+    const clip = await page.locator('[data-hero] video').evaluate((v: HTMLVideoElement) => ({
+      src: v.currentSrc,
+      w: v.videoWidth,
+      h: v.videoHeight,
+    }));
+    expect(clip.src).toContain('hero-portrait-');
+    expect(clip.h).toBeGreaterThan(clip.w);
+    const poster = await page
+      .locator('[data-hero] picture img')
+      .evaluate((i: HTMLImageElement) => i.currentSrc);
+    expect(poster).toContain('hero-portrait-poster-');
+  });
+
+  test('a laptop keeps the landscape cut', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Laptops only');
+    await page.goto('/');
+    await expect(hero(page)).toHaveAttribute('data-video-state', 'playing', { timeout: 15_000 });
+    const src = await page
+      .locator('[data-hero] video')
+      .evaluate((v: HTMLVideoElement) => v.currentSrc);
+    expect(src).not.toContain('portrait');
+  });
+
+  test('pause stops the video and the grain, and is remembered for the session', async ({
     page,
   }) => {
     await page.goto('/');
@@ -43,7 +73,7 @@ test.describe('home hero', () => {
     await expect(page.locator('[data-hero] video source')).toHaveCount(0);
   });
 
-  test('Save-Data keeps the poster but offers the pause button for the badge', async ({ page }) => {
+  test('Save-Data keeps the poster but offers the pause button for the grain', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'connection', {
         value: {
@@ -61,10 +91,53 @@ test.describe('home hero', () => {
     await expect(page.getByRole('button', { name: 'Pause background motion' })).toBeVisible();
   });
 
-  test('the badge is a real booking link', async ({ page }) => {
+  test('the hero has no Book a Table of its own (D89)', async ({ page }) => {
     await page.goto('/');
-    const badge = page.locator('[data-hero]').getByRole('link', { name: 'Book a Table' });
-    await expect(badge.last()).toHaveAttribute('href', site.booking.url);
+    await expect(page.locator('[data-hero] a[data-booking]')).toHaveCount(0);
+  });
+
+  test('laptop hero: name, tagline, Roman Baths line, See the menu, hours (D89)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'Laptops only');
+    await page.goto('/');
+    const hero = page.locator('[data-hero]');
+    await expect(hero.getByText(site.copy.homeIntro)).toBeVisible();
+    await expect(hero.getByRole('link', { name: 'See the menu' })).toHaveAttribute(
+      'href',
+      '/menu/',
+    );
+    // Not repeated in Philosophy on a laptop.
+    await expect(page.locator('main p', { hasText: site.copy.homeIntro })).toHaveCount(2);
+    await expect(page.locator('main p:visible', { hasText: site.copy.homeIntro })).toHaveCount(1);
+  });
+
+  test('phone held upright: only name, tagline and hours over the film (D91)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'Phones only');
+    await page.goto('/');
+    const hero = page.locator('[data-hero]');
+    await expect(hero.getByRole('heading', { level: 1, name: site.name })).toBeVisible();
+    await expect(hero.getByText(site.tagline)).toBeVisible();
+    await expect(hero.getByText(site.copy.homeIntro)).toBeHidden();
+    await expect(hero.getByRole('link', { name: 'See the menu' })).toBeHidden();
+    // The Roman Baths line opens Philosophy instead.
+    const where = page
+      .locator('section[aria-labelledby="home-philosophy"] p', { hasText: site.copy.homeIntro })
+      .first();
+    await where.scrollIntoViewIfNeeded();
+    await expect(where).toBeVisible();
+  });
+
+  test('phone turned sideways: the laptop hero again (D91)', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Phones only');
+    const { width, height } = page.viewportSize()!;
+    await page.setViewportSize({ width: height, height: width });
+    await page.goto('/');
+    await expect(page.locator('[data-hero]').getByText(site.copy.homeIntro)).toBeVisible();
   });
 });
 

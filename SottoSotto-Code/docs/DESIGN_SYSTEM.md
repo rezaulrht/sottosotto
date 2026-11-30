@@ -126,7 +126,6 @@ Slow and deliberate. No bounce, no overshoot, no springs.
 | Stair descent (pinned) | Section pins for about 3–4 viewport heights. Each scroll step swaps to the next photo with a vertical slide; a warm dark overlay goes from about 0% to 45% across the steps. On phones: a simple vertical stack with the same darkening, no pinning. |
 | Hover lighting | Card goes from dimmed (about 70% on Home, about 30% on Menu) to 100% in `dur-hover`, with a radial `amber-300` glow at 10–15% opacity behind it. |
 | Candle cursor | Desktop pointers only (`hover: hover` and `pointer: fine`). Small flame follows the pointer with a slight lag; radial glow about 240 px wide. Spark on entering a dish: 400 ms, once. Flicker: slow, low amplitude (opacity ±5%). The real cursor stays available on links, buttons and the booking iframe. |
-| Rotating badge | One turn per 20–30 s, linear. |
 | Wine rack | The pointed, tapped or arrowed label rises 1.5rem; the card's name settles in (420 ms). |
 | Page arrival (D79) | In-app navigation only: rise 12px, fade, blur 4px → 0, 450 ms ease-out. |
 | Press | Buttons, tabs, summaries, Book a Table: scale 0.97, 140 ms. |
@@ -146,7 +145,6 @@ Slow and deliberate. No bounce, no overshoot, no springs.
 | Pinned stair descent | Normal stacked photos |
 | Horizontal gallery | Normal horizontal scroll with native scrolling |
 | Candle cursor, spark, flicker | Off; all dishes at full brightness |
-| Rotating badge | Static |
 | Smooth scrolling | Native scrolling |
 
 ## 5. Performance budgets

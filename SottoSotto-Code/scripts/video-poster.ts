@@ -26,10 +26,12 @@ const MAX_POSTER_BYTES = 200 * 1024;
 mkdirSync(videoDir, { recursive: true });
 const { width = 1920, height = 1080 } = await sharp(posterPng).metadata();
 
+// Never upscaled: a narrower poster (the 720-wide portrait hero, D88) stops at its own width.
+const widths = [...WIDTHS.filter((w) => w < width), Math.min(width, WIDTHS.at(-1)!)];
 const avif: Array<{ src: string; width: number }> = [];
 const webp: Array<{ src: string; width: number }> = [];
 const warnings: string[] = [];
-for (const w of WIDTHS) {
+for (const w of widths) {
   const base = `${key}-poster-${w}`;
   await sharp(posterPng)
     .resize(w)
@@ -77,4 +79,4 @@ const manifest: VideoManifest = videoManifestSchema.parse({
 writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
 for (const w of warnings) console.warn(`⚠ Poster over 200 KB: ${w}`);
-console.log(`✓ Poster ${width}×${height} at ${WIDTHS.join(', ')} px; manifest written`);
+console.log(`✓ Poster ${width}×${height} at ${widths.join(', ')} px; manifest written`);

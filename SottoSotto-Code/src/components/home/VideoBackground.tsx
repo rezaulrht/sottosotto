@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Picture } from '@/components/shared/Picture';
 import type { VideoEntry } from '@/content/schemas';
-import { pickHeight, posterReason, type PosterReason } from '@/lib/playback';
+import { PORTRAIT_QUERY, pickHeight, posterReason, type PosterReason } from '@/lib/playback';
 import styles from './VideoBackground.module.css';
 
 interface Props {
   video: VideoEntry;
+  /** The 9:16 cut, played instead on phones held upright (D88). */
+  portrait?: VideoEntry;
   /** Session key that remembers the pause choice; one per clip (D71). */
   pauseKey?: string;
   /** `light`: a thinner overlay for daylight footage (the Find Us drone clip, D71). */
@@ -46,10 +48,15 @@ function writePaused(key: string, paused: boolean) {
  * Hero background (ARCHITECTURE §6.2, D37). The poster is in the HTML and is the LCP
  * element. After `load`, sources are added and the loop plays only when motion is allowed,
  * Save-Data is off, the connection is not slow and the hero is on screen. The pause
- * button (WCAG 2.2.2) stops the video and every other hero motion (the rotating badge),
+ * button (WCAG 2.2.2) stops the video and every other hero motion (the film grain),
  * and the choice is kept for the session.
  */
-export function VideoBackground({ video, pauseKey = HERO_PAUSE_KEY, tone = 'dark' }: Props) {
+export function VideoBackground({
+  video,
+  portrait,
+  pauseKey = HERO_PAUSE_KEY,
+  tone = 'dark',
+}: Props) {
   const mediaRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const toggleRef = useRef<() => void>(() => {});
@@ -65,6 +72,7 @@ export function VideoBackground({ video, pauseKey = HERO_PAUSE_KEY, tone = 'dark
     if (!el || !media) return;
     const hero = media.closest<HTMLElement>('[data-hero]');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const upright = window.matchMedia(PORTRAIT_QUERY);
     const conn = (navigator as Navigator & { connection?: NetworkInformation }).connection;
 
     let loaded = document.readyState === 'complete';
@@ -73,13 +81,14 @@ export function VideoBackground({ video, pauseKey = HERO_PAUSE_KEY, tone = 'dark
     let userPaused = readPaused(pauseKey);
 
     const addSources = () => {
+      const clip = portrait && upright.matches ? portrait : video;
       const height = pickHeight(
-        video.mp4.map((s) => s.height),
+        clip.mp4.map((s) => s.height),
         window.innerWidth,
       );
       for (const [type, list] of [
-        ['video/webm', video.webm],
-        ['video/mp4', video.mp4],
+        ['video/webm', clip.webm],
+        ['video/mp4', clip.mp4],
       ] as const) {
         const match = list.find((s) => s.height === height) ?? list.at(-1);
         if (!match) continue;
@@ -124,6 +133,23 @@ export function VideoBackground({ video, pauseKey = HERO_PAUSE_KEY, tone = 'dark
       sync();
     };
 
+    // Turned sideways or back upright: swap to the cut that fits, from the same moment.
+    const onTurn = () => {
+      if (!portrait || !sourcesAdded) return;
+      const at = el.currentTime;
+      el.querySelectorAll('source').forEach((s) => s.remove());
+      sourcesAdded = false;
+      setShown(false);
+      sync();
+      el.addEventListener(
+        'loadedmetadata',
+        () => {
+          el.currentTime = at;
+        },
+        { once: true },
+      );
+    };
+
     const onPlaying = () => {
       setShown(true);
       setState('playing');
@@ -141,6 +167,7 @@ export function VideoBackground({ video, pauseKey = HERO_PAUSE_KEY, tone = 'dark
     window.addEventListener('load', onLoad);
     document.addEventListener('visibilitychange', sync);
     reduce.addEventListener('change', sync);
+    upright.addEventListener('change', onTurn);
     conn?.addEventListener?.('change', sync);
     io.observe(media);
     setReady(true);
@@ -151,14 +178,15 @@ export function VideoBackground({ video, pauseKey = HERO_PAUSE_KEY, tone = 'dark
       window.removeEventListener('load', onLoad);
       document.removeEventListener('visibilitychange', sync);
       reduce.removeEventListener('change', sync);
+      upright.removeEventListener('change', onTurn);
       conn?.removeEventListener?.('change', sync);
       io.disconnect();
       el.pause();
     };
-  }, [video, pauseKey]);
+  }, [video, portrait, pauseKey]);
 
   // The button controls all hero motion, so it is offered whenever motion is allowed,
-  // including Save-Data and slow connections (the badge still turns there).
+  // including Save-Data and slow connections (the grain still moves there).
   const showButton = ready && reason !== 'reduced-motion';
 
   return (
@@ -171,7 +199,15 @@ export function VideoBackground({ video, pauseKey = HERO_PAUSE_KEY, tone = 'dark
         data-video-shown={shown ? '' : undefined}
         data-tone={tone}
       >
-        <Picture image={video.poster} alt="" sizes="100vw" priority className={styles.poster} />
+        <Picture
+          image={video.poster}
+          portrait={portrait?.poster}
+          portraitMedia={PORTRAIT_QUERY}
+          alt=""
+          sizes="100vw"
+          priority
+          className={styles.poster}
+        />
         <video
           ref={videoRef}
           className={styles.video}

@@ -9,18 +9,49 @@ interface Props {
   /** Above the fold: load eagerly with high priority (the LCP image). */
   priority?: boolean;
   className?: string;
+  /** Art direction: this image instead while `portraitMedia` matches (the 9:16 hero, D88). */
+  portrait?: ManifestEntry;
+  portraitMedia?: string;
 }
 
 /**
  * <picture> with AVIF and WebP srcsets from the image manifest, intrinsic width and
  * height (no layout shift) and a blurred placeholder behind it (ARCHITECTURE §4.1).
  */
-export function Picture({ image, alt, sizes, priority = false, className }: Props) {
+export function Picture({
+  image,
+  alt,
+  sizes,
+  priority = false,
+  className,
+  portrait,
+  portraitMedia,
+}: Props) {
   const srcset = (list: ManifestEntry['sources']['webp']) =>
     list.map((s) => `${s.src} ${s.width}w`).join(', ');
   const fallback = image.sources.webp.at(-1)!;
   return (
     <picture className={[styles.picture, className].filter(Boolean).join(' ')}>
+      {portrait && portraitMedia ? (
+        <>
+          <source
+            type="image/avif"
+            media={portraitMedia}
+            srcSet={srcset(portrait.sources.avif)}
+            sizes={sizes}
+            width={portrait.width}
+            height={portrait.height}
+          />
+          <source
+            type="image/webp"
+            media={portraitMedia}
+            srcSet={srcset(portrait.sources.webp)}
+            sizes={sizes}
+            width={portrait.width}
+            height={portrait.height}
+          />
+        </>
+      ) : null}
       <source type="image/avif" srcSet={srcset(image.sources.avif)} sizes={sizes} />
       <source type="image/webp" srcSet={srcset(image.sources.webp)} sizes={sizes} />
       <img

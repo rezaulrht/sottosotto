@@ -126,7 +126,7 @@ SottoSotto-Code/
 
 | Page | Section (PAGES.md) | Component | Effects |
 |---|---|---|---|
-| Home | 1 Hero | `HomeHero` (VideoBackground, headline, `RotatingBadge`, HoursChip) | Intro timeline, badge rotation |
+| Home | 1 Hero | `HomeHero` (VideoBackground, headline, BookButton, HoursChip; no badge, D89) | Intro timeline |
 | | 2 Philosophy | `Philosophy` | Word reveal tied to scroll |
 | | 3 Venue teaser | `StairDescent` (teaser variant) | Pinned stair descent (desktop) |
 | | 4 Featured menu | `FeaturedDishes` | Dim → lit on hover, focus or centre of screen |
@@ -286,7 +286,7 @@ Bookings are taken by the restaurant's Hospres account. We only link to it.
 
 | Part | Detail |
 |---|---|
-| Entry points | `BookButton` and `RotatingBadge` are plain links to `site.json` `booking.url` with `target="_blank"` and `rel="noopener noreferrer"`, plus a screen-reader "(opens in a new tab)". They work without JS. `data-booking` marks them for press styles and tests |
+| Entry points | `BookButton` links are plain links to `site.json` `booking.url` with `target="_blank"` and `rel="noopener noreferrer"`, plus a screen-reader "(opens in a new tab)". They work without JS. `data-booking` marks them for press styles and tests |
 | Mobile menu | `MobileNav` (client) takes the button as a `book` prop from the server `Header`, so `site.json` stays out of the client bundle; following it closes the menu |
 | `/book/` | For direct visits and shared links: the booking note, a "Book online" button to Hospres, the phone and the email |
 | Why not an iframe | CSP `frame-src 'none'`; the Hospres `session` cookie has no `SameSite`, so Chrome and Safari may drop it in a cross-site frame; the Hospres page is fixed-width |

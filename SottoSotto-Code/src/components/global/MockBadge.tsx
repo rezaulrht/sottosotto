@@ -18,7 +18,7 @@ export function showMockBadge(): boolean {
 export function MockBadge() {
   if (!showMockBadge() || flags.length === 0) return null;
   return (
-    <details className={styles.badge}>
+    <details className={styles.badge} data-mock-badge="">
       <summary className={styles.summary}>
         Mock data · {flags.length} values
         <span className="sr-only"> (show list)</span>

@@ -292,6 +292,8 @@
     "heroVideo": {
       "src": "hero",
       "poster": "hero",
+      "portrait": "hero-portrait",
+      "_portraitNote": "Phones held upright (D88): the same film cut to 9:16 from the 4K original, each clip framed on its subject. ORIENT=portrait npm run video:hero-cut, then CLIP_NAME=hero-portrait ORIENT=portrait SIZES=1280 HERO_SRC=.cache/video/hero-cut-portrait.mp4 CLIP_FPS=48 MAX_MP4_MB=6 VP9_CRF=44 npm run video.",
       "_note": "Key in src/content/video-manifest.json. The client's full restaurant film as a 39.8 s loop, black dips replaced by crossfades, 48 fps (D85): npm run video:hero-cut, then HERO_SRC=.cache/video/hero-cut.mp4 CLIP_FPS=48 MAX_MP4_MB=12 VP9_CRF=44 npm run video."
     },
     "bookingVideo": {

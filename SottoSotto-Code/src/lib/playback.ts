@@ -24,6 +24,12 @@ export function posterReason(env: PlaybackEnv): PosterReason | null {
 /** Phones and small windows get the 720p files; larger screens the biggest available. */
 export const SMALL_SCREEN_MAX = 1023;
 
+/**
+ * Phones held upright get the hero's own 9:16 cut and poster (D88). Same breakpoint as the
+ * other phone layouts (47.99em); a phone turned sideways goes back to the landscape cut.
+ */
+export const PORTRAIT_QUERY = '(orientation: portrait) and (max-width: 47.99em)';
+
 export function pickHeight(available: number[], viewportWidth: number): number {
   const sorted = [...available].sort((a, b) => b - a);
   if (!sorted.length) throw new Error('No video sources');

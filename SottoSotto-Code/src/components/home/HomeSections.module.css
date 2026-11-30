@@ -73,6 +73,19 @@
 .philosophyPhoto img {
   object-fit: cover;
 }
+.philosophyWhere {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 47.99em) {
+  .philosophyWhere {
+    display: block;
+    max-width: 52ch;
+    margin-bottom: var(--space-5);
+    font-size: var(--step-lead);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+}
 .philosophyBody {
   display: grid;
   align-content: start;

@@ -80,7 +80,8 @@
 .toggle {
   position: absolute;
   z-index: 2;
-  left: var(--margin);
+  /* Bottom right (D90), so the hero's words can sit low on the left. */
+  right: var(--margin);
   bottom: var(--space-5);
   display: grid;
   place-items: center;
@@ -92,6 +93,10 @@
   background: rgb(18 17 16 / 0.6);
   color: var(--bone-100);
   transition: border-color var(--dur-micro) var(--ease-out);
+}
+/* Staging and review builds: the mock-data badge holds the bottom-right corner. */
+:global(body:has([data-mock-badge])) .toggle {
+  bottom: calc(var(--space-5) + 3rem);
 }
 .toggle:hover {
   border-color: var(--color-accent);

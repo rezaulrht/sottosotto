@@ -5,7 +5,15 @@
   align-items: end;
   min-height: 100svh;
   overflow: hidden;
-  padding-block: calc(var(--header-h) + var(--space-8)) calc(var(--space-9) + var(--space-5));
+  /* The words sit low on the left, where the pause button used to be (D90); the button is
+     bottom right. Phones keep clear of the Sections pill at the foot of the screen. */
+  padding-block: calc(var(--header-h) + var(--space-8))
+    calc(var(--space-8) + var(--space-4) + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 48em) {
+  .hero {
+    padding-bottom: var(--space-7);
+  }
 }
 
 .content {
@@ -44,6 +52,28 @@
   gap: var(--space-4) var(--space-5);
   margin-top: var(--space-4);
 }
+/* Phones held upright (D91, the same rule as the 9:16 film, D88): the film comes first. Only
+   the name, the tagline and today's hours sit over it; the Roman Baths line opens the
+   Philosophy section instead, and booking is the header's button. */
+@media (orientation: portrait) and (max-width: 47.99em) {
+  .content {
+    gap: var(--space-3);
+  }
+  .name {
+    font-size: 3.25rem;
+  }
+  .tagline {
+    font-size: 1rem;
+  }
+  .intro,
+  .menuLink {
+    display: none;
+  }
+  .actions {
+    margin-top: var(--space-2);
+  }
+}
+
 /* Phones: always stacked, so the font swap cannot rewrap the row (CLS). */
 @media (max-width: 39.99em) {
   .actions {
@@ -52,29 +82,9 @@
   }
 }
 
-/* Phones: badge top right under the header. Desktop: bottom right. */
-.badge {
-  position: absolute;
-  z-index: 1;
-  top: calc(var(--header-h) + var(--space-5));
-  right: var(--margin);
-}
-@media (max-width: 47.99em) {
-  .badge > * {
-    width: 6rem;
-  }
-}
-@media (min-width: 64em) {
-  .badge {
-    top: auto;
-    bottom: calc(var(--space-9) + var(--space-5));
-  }
-}
-
 /* Intro: the text rises in once. CSS only, so it also runs without JS; off under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .content > *,
-  .badge {
+  .content > * {
     animation: rise var(--dur-slow) var(--ease-out) both;
   }
   .content > :nth-child(2) {
@@ -85,9 +95,6 @@
   }
   .content > :nth-child(4) {
     animation-delay: 360ms;
-  }
-  .badge {
-    animation-delay: 500ms;
   }
 }
 

@@ -178,6 +178,8 @@ export const siteSchema = z.strictObject({
       mock: z.boolean().optional(),
       src: nonEmpty.nullable(),
       poster: nonEmpty.nullable(),
+      /** The 9:16 cut for phones held upright (D88): a video-manifest key. */
+      portrait: nonEmpty.nullable().optional(),
     }),
     bookingVideo: z.strictObject({
       mock: z.boolean().optional(),

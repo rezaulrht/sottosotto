@@ -40,6 +40,8 @@ export function Philosophy() {
     <section className={styles.philosophy} aria-labelledby="home-philosophy">
       <div className={`container ${styles.philosophyGrid}`}>
         <div className={styles.philosophyAside}>
+          {/* Phones held upright only (D91): the hero's Roman Baths line, moved here. */}
+          <p className={styles.philosophyWhere}>{copy.homeIntro}</p>
           <h2 id="home-philosophy" className={styles.philosophyHeading} data-effect="reveal-lines">
             {copy.philosophyHeading}
           </h2>

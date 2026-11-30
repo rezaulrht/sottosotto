@@ -28,6 +28,16 @@ WORK=.cache/video
 NAME="${CLIP_NAME:-hero}"
 HERO_SRC="${CLIP_SRC:-${HERO_SRC:-}}"
 MAX_MP4_BYTES=$((${MAX_MP4_MB:-4} * 1024 * 1024))
+# ORIENT=portrait keeps a 9:16 source upright (720 × 1280 master, D88); SIZES lists the
+# encoded heights, largest first (the size cap applies to the first).
+ORIENT="${ORIENT:-landscape}"
+if [[ "$ORIENT" == portrait ]]; then
+  MASTER_SIZE=720:1280
+  SIZES=(${SIZES:-1280})
+else
+  MASTER_SIZE=1920:1080
+  SIZES=(${SIZES:-1080 720})
+fi
 
 command -v "$FFMPEG" >/dev/null || {
   echo "✗ ffmpeg not found. Install it (apt install ffmpeg) or set FFMPEG=/path/to/ffmpeg." >&2
@@ -63,7 +73,7 @@ zoom_expr() {
 if [[ -n "${HERO_SRC:-}" ]]; then
   echo "→ Source clip: $HERO_SRC"
   "$FFMPEG" -y -loglevel error -i "$HERO_SRC" -an \
-    -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=$FPS" \
+    -vf "scale=$MASTER_SIZE:force_original_aspect_ratio=increase,crop=$MASTER_SIZE,fps=$FPS" \
     -c:v libx264 -crf 12 -preset veryfast -pix_fmt yuv420p "$WORK/master.mp4"
 else
   echo "→ Placeholder loop from ${#SHOTS[@]} dish photos"
@@ -108,10 +118,10 @@ vp9() { # $1 height, $2 out
     -c:v libvpx-vp9 -crf "${VP9_CRF:-38}" -b:v 0 -row-mt 1 -deadline good -cpu-used 2 -pix_fmt yuv420p \
     -g $((FPS * 2)) "$2"
 }
-x264 1080 "$OUT/$NAME-1080.mp4"
-x264 720 "$OUT/$NAME-720.mp4"
-vp9 1080 "$OUT/$NAME-1080.webm"
-vp9 720 "$OUT/$NAME-720.webm"
+for h in "${SIZES[@]}"; do
+  x264 "$h" "$OUT/$NAME-$h.mp4"
+  vp9 "$h" "$OUT/$NAME-$h.webm"
+done
 
 echo "→ Poster (frame at ${POSTER_AT:-0} s)"
 "$FFMPEG" -y -loglevel error -ss "${POSTER_AT:-0}" -i "$WORK/master.mp4" -frames:v 1 "$WORK/$NAME-poster.png"
@@ -121,9 +131,9 @@ bytes() { stat -c %s "$1" 2>/dev/null || stat -f %z "$1"; }
 for f in "$OUT"/"$NAME"-*.mp4 "$OUT"/"$NAME"-*.webm; do
   printf '  %-28s %6d KB\n' "$f" $(($(bytes "$f") / 1024))
 done
-size=$(bytes "$OUT/$NAME-1080.mp4")
+size=$(bytes "$OUT/$NAME-${SIZES[0]}.mp4")
 if ((size > MAX_MP4_BYTES)); then
-  echo "✗ $NAME-1080.mp4 is over ${MAX_MP4_MB:-4} MB ($((size / 1024)) KB). Raise the CRF or shorten the loop." >&2
+  echo "✗ $NAME-${SIZES[0]}.mp4 is over ${MAX_MP4_MB:-4} MB ($((size / 1024)) KB). Raise the CRF or shorten the loop." >&2
   exit 1
 fi
 echo "✓ $NAME video done"

@@ -116,5 +116,48 @@
         "height": 720
       }
     ]
+  },
+  "hero-portrait": {
+    "poster": {
+      "source": "hero-portrait-video",
+      "sourceHash": "bfbaf76f013e9a1ecc07e2707f2619ae716843815849fffd90069d2c30eac21c",
+      "width": 720,
+      "height": 1280,
+      "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBgCdASoYACsAPu1mqlCppSOisBVYATAdiWIArAAuVuZa9TWSx48ZdDmnjKl8Fb2KPn4HE23i0UFg6GcAAP7x1Yj9/6o1C77IVP4ZHpQ9zw0zjvT7sysmQM1D9GvzrxI5zYh2GJzRwMsQnzFUN3NR3J2TBVif84bG98bnXJfXWwkMZR1QO0wzA4OPKREX3OnUhWOQB2YtcvbmE0PRw2W5EMUFYxlWAAA=",
+      "sources": {
+        "avif": [
+          {
+            "width": 640,
+            "src": "/video/hero-portrait-poster-640.avif"
+          },
+          {
+            "width": 720,
+            "src": "/video/hero-portrait-poster-720.avif"
+          }
+        ],
+        "webp": [
+          {
+            "width": 640,
+            "src": "/video/hero-portrait-poster-640.webp"
+          },
+          {
+            "width": 720,
+            "src": "/video/hero-portrait-poster-720.webp"
+          }
+        ]
+      }
+    },
+    "webm": [
+      {
+        "src": "/video/hero-portrait-1280.webm",
+        "height": 1280
+      }
+    ],
+    "mp4": [
+      {
+        "src": "/video/hero-portrait-1280.mp4",
+        "height": 1280
+      }
+    ]
   }
 }
