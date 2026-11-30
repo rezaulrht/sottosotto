@@ -21,6 +21,26 @@ async function scrollBy(page: Page, dy: number) {
   }
 }
 
+/**
+ * Waits until the page has stopped scrolling. On desktop Lenis eases towards its target, so
+ * after several wheel turns on a slow machine it can still have a long way to go; a scroll up
+ * issued then only shortens the trip down, and the header rightly stays tucked.
+ */
+async function settle(page: Page) {
+  let last = -1;
+  await expect
+    .poll(
+      async () => {
+        const y = await page.evaluate(() => window.scrollY);
+        const still = Math.abs(y - last) < 1;
+        last = y;
+        return still;
+      },
+      { intervals: [150], timeout: 10_000 },
+    )
+    .toBe(true);
+}
+
 test('reading down tucks the header away; the first scroll up brings it back', async ({ page }) => {
   await page.goto('/privacy/');
   await page.waitForLoadState('networkidle');
@@ -39,6 +59,7 @@ test('reading down tucks the header away; the first scroll up brings it back', a
   await expect
     .poll(() => header(page).evaluate((el) => el.getBoundingClientRect().bottom))
     .toBeLessThanOrEqual(1);
+  await settle(page);
   await scrollBy(page, -200);
   await expect(header(page)).not.toHaveAttribute('data-tucked', '');
   // Near the top it always stays.
