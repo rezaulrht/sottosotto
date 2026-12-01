@@ -134,3 +134,14 @@
     display: none;
   }
 }
+
+/* Phones (D113): the header's Book a Table is smaller, so it sits beside the logo instead
+   of outweighing it. Still well above the 24 px touch-target minimum. */
+@media (max-width: 47.99em) {
+  .end .book {
+    min-height: 38px;
+    padding: 0 var(--space-3);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+}

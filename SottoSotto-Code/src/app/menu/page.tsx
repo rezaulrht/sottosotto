@@ -127,11 +127,13 @@ function MenuCover() {
     return image ? [{ image, move }] : [];
   });
   return (
-    <header className={styles.cover}>
+    <header className={styles.cover} aria-labelledby="menu-title">
       {film ? <MenuFilm video={film} stills={stills} /> : null}
       <div className={`container ${styles.coverInner}`}>
         <p className={`label ${styles.coverEyebrow}`}>{site.copy.philosophyHeading}</p>
-        <h1 className={styles.coverTitle}>Menu</h1>
+        <h1 id="menu-title" className={styles.coverTitle}>
+          Menu
+        </h1>
         <div className={styles.coverRule} aria-hidden="true">
           <span />
           <i>✦</i>
@@ -358,7 +360,11 @@ export default function MenuPage() {
       <DishPreview dishes={viewerDishes} />
       <SectionIndex
         label="Menu courses"
-        sections={menuSections(menu.sections, desserts.sections, wine.groups, wine.drinks)}
+        sections={[
+          // The opening first, as on Home (D114), then every course and drinks group.
+          { id: 'menu-title', label: 'Welcome', group: 'top' },
+          ...menuSections(menu.sections, desserts.sections, wine.groups, wine.drinks),
+        ]}
       />
     </div>
   );

@@ -6,8 +6,9 @@ import wine from '../../data/wine.json' with { type: 'json' };
 
 /* Section navigation (D86): the floating section index and the Find Us tabs. */
 
+/** The opening ("Welcome", D114) plus every course and drinks group. */
 const MENU_GROUPS =
-  menu.sections.length + desserts.sections.length + wine.groups.length + wine.drinks.length;
+  1 + menu.sections.length + desserts.sections.length + wine.groups.length + wine.drinks.length;
 
 /** Open the phone sheet when the dock is not shown (the phone project). */
 async function reveal(page: Page, nav: ReturnType<Page['getByRole']>) {
@@ -46,10 +47,16 @@ test('Menu: one index entry per course and drinks group', async ({ page }) => {
   await page.goto('/menu/');
   const nav = page.getByRole('navigation', { name: 'Menu courses' });
   await expect(nav.locator('a')).toHaveCount(MENU_GROUPS);
+  await expect(nav.locator('a').first()).toHaveText('Welcome');
   await reveal(page, nav);
   await nav.getByRole('link', { name: 'Red', exact: true }).click();
   await expect(page).toHaveURL(/#wine-red$/);
   await expect(page.locator('#wine-red')).toBeInViewport();
+  // And back to the top.
+  await reveal(page, nav);
+  await nav.getByRole('link', { name: 'Welcome' }).click();
+  // A long glide (from the wine list to the top): give it time under a busy run.
+  await expect(page.locator('#menu-title')).toBeInViewport({ timeout: 10_000 });
 });
 
 test('Venue: the index reaches the rooms, clear of the header', async ({ page }) => {

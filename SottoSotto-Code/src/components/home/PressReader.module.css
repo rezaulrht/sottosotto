@@ -100,8 +100,27 @@
     height: 100dvh;
     max-height: 100dvh;
   }
+  /* Phones (D113): every page fits the same box, the room left between the header and the
+     buttons, so turning pages never changes their size. The headline keeps two lines'
+     room, so that box does not move either; the page is the largest that fits it. */
+  .inner {
+    height: 100%;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .headline {
+    display: -webkit-box;
+    min-height: calc(2 * 1.15em);
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .stage {
+    min-height: 0;
+    container-type: size;
+  }
   .page {
-    max-height: calc(100dvh - 13rem);
+    width: min(100cqw, 100cqh * var(--ratio));
+    max-height: none;
   }
 }
 :global(html[data-press-reader-open]) {

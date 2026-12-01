@@ -39,7 +39,7 @@ export function Header() {
             />
           </Link>
           <div className={styles.end}>
-            <BookButton />
+            <BookButton className={styles.book} />
           </div>
         </div>
       </header>

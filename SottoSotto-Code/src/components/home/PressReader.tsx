@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import styles from './PressReader.module.css';
 
 export interface ReaderItem {
@@ -92,7 +92,12 @@ export function PressReader({ items }: { items: ReaderItem[] }) {
         <div className={styles.stage}>
           <div
             className={styles.page}
-            style={{ aspectRatio: `${item.width} / ${item.height}` }}
+            style={
+              {
+                aspectRatio: `${item.width} / ${item.height}`,
+                '--ratio': item.width / item.height,
+              } as CSSProperties
+            }
             key={item.id}
           >
             <picture>
