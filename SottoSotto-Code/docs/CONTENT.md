@@ -94,7 +94,7 @@ This text describes the street, not the restaurant. It must not be reworded to i
 | Tabs | Menu · Dessert · Wine | New |
 | Dishes | `data/menu.json`: client's Food Menu November 26 wording and prices (D17) | Keep |
 | Desserts, cheese | `data/desserts.json`: unchanged from the website PDF (D18) | Keep (prices to confirm, Q27) |
-| Wines | `data/wine.json` `groups`: Wine Menu October 26, full tasting notes | Keep |
+| Wines | `data/wine.json` `groups`: Wine Menu November 26 (D99), full tasting notes | Keep |
 | Bar menu | `data/wine.json` `drinks`: cocktails, beer, soft drinks, spirits, coffee, liqueurs (D19) | Keep (typo fixes to confirm, Q36) |
 | Allergy note | Guests are asked to tell staff about any allergies or intolerances in advance. *(paraphrase, held in `data/allergens.json`)* | Hold (Q12: exact wording) |
 | Sourcing note | Fresh local ingredients; Italian products imported from Italy. *(paraphrase)* | Hold (Q12: exact wording) |

@@ -105,7 +105,7 @@ Budgets are in `DESIGN_SYSTEM.md` section 5: hero video about 3–4 MB (1080p, M
 | Document | Format received | Stored in repo |
 |---|---|---|
 | Food Menu November 26 | Transcribed in the project brief | No (Q37) |
-| Wine Menu October 26 | Transcribed in the project brief | No (Q37) |
+| Wine Menu November 26 (replaces October 26, D99) | Transcribed in `data/wine.json` | No (Q37) |
 | Bar menu | Transcribed in the project brief | No (Q37) |
 | Allergy Form April 2026 | Transcribed in the project brief | No (Q37) |
 | Bar Allergy Form | Transcribed in the project brief | No (Q37) |
