@@ -48,8 +48,9 @@ test('parking rows: real names and addresses, measured walks, a credited photo e
     if (p.address) await expect(card).toContainText(p.address);
     await expect(card).toContainText(`${p.walkingMinutes.value} min walk`);
   }
+  // The cricket club's own address now (D118), no longer missing.
   const cricket = cards.filter({ hasText: 'Bath Cricket Club' });
-  await expect(cricket.locator('p')).not.toContainText([/Bath BA/]);
+  await expect(cricket).toContainText('Bath BA2 4EX');
   // Walking times are measured now (D80), so none is flagged mock.
   const flags = report().flags.map((f) => `${f.path}:${f.reasons.join(',')}`);
   for (const i of site.parking.keys()) {
@@ -87,17 +88,13 @@ test('getting here: the three walks drawn on the map, each way lights its route'
   await expect.poll(() => opacity('train')).toBe('1');
 });
 
-test('"Send your CV" opens a mail to careers@ (to confirm)', async ({ page }) => {
+test('"Send your CV" opens a mail to careers@ (confirmed, D118)', async ({ page }) => {
   await page.goto('/find-us/');
   await expect(page.getByRole('link', { name: 'Send your CV' })).toHaveAttribute(
     'href',
     `mailto:${site.contact.careersEmail}`,
   );
-  expect(report().flags).toContainEqual({
-    file: 'site.json',
-    path: 'contact',
-    reasons: ['toConfirm'],
-  });
+  expect(report().flags.map((f: { path: string }) => f.path)).not.toContain('contact');
 });
 
 const stage = (page: import('@playwright/test').Page) => page.locator('[data-find-stage]');

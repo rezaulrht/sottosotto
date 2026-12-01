@@ -32,8 +32,8 @@ describe('press.json', () => {
     ]);
   });
 
-  it('flags every page toConfirm; awards are FOUR Bath and InBath only', () => {
-    expect(press.items.every((p) => p.toConfirm)).toBe(true);
+  it('pages are confirmed (D118); awards are FOUR Bath and InBath only', () => {
+    expect(press.items.some((p) => p.toConfirm)).toBe(false);
     expect(press.items.filter((p) => p.award).map((p) => p.id)).toEqual([
       'four-bath-2012',
       'inbath-awards',
@@ -88,10 +88,8 @@ describe('press.json', () => {
     expect(press.items.slice(0, 3).every((p) => p.national)).toBe(true);
   });
 
-  it('the content report flags every page', () => {
-    const flags = flagsInFile('press.json', raw);
-    expect(flags).toHaveLength(press.items.length);
-    expect(flags.every((f) => f.reasons.includes('toConfirm'))).toBe(true);
+  it('the content report flags no page (all confirmed, D118)', () => {
+    expect(flagsInFile('press.json', raw)).toEqual([]);
   });
 
   it('image jobs include one press job per page', () => {

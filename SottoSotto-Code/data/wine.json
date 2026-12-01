@@ -515,15 +515,15 @@
       "name": "Sparkling cocktails",
       "uniformPrice": 12.5,
       "note": null,
-      "_allergenNote": "Not on the client's bar allergy form. Allergens below are the team's estimate from the listed ingredients and standard serves (allergenSource: estimated). Client to confirm (OPEN_QUESTIONS Q29).",
+      "_allergenNote": "Not on the client's bar allergy form. The team's estimates for Bellini, Hugo Spritz and Aperol Spritz were removed on the user's call (D118): these three carry no allergen data (null), never shown as none.",
       "items": [
         {
           "id": "bellini",
           "name": "Bellini",
           "description": "Prosecco, peach purée",
           "price": 12.5,
-          "allergens": [],
-          "allergenSource": "estimated",
+          "allergens": null,
+          "allergenSource": null,
           "_estimateReason": "Prosecco and peach purée: no client category applies."
         },
         {
@@ -531,13 +531,8 @@
           "name": "Hugo Spritz",
           "description": "Vodka, elderflower, Prosecco",
           "price": 12.5,
-          "allergens": [
-            {
-              "name": "Citrus",
-              "canBeOmitted": true
-            }
-          ],
-          "allergenSource": "estimated",
+          "allergens": null,
+          "allergenSource": null,
           "_estimateReason": "Usually served with a lime garnish, which can be left out."
         },
         {
@@ -545,13 +540,8 @@
           "name": "Aperol Spritz",
           "description": "Aperol, Prosecco and soda",
           "price": 12.5,
-          "allergens": [
-            {
-              "name": "Citrus",
-              "canBeOmitted": false
-            }
-          ],
-          "allergenSource": "estimated",
+          "allergens": null,
+          "allergenSource": null,
           "_estimateReason": "Aperol contains bitter orange; usually also served with an orange slice."
         }
       ]

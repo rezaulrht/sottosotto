@@ -4,38 +4,31 @@
   "pages": {
     "home": {
       "title": "Sotto Sotto · Italian Restaurant in Bath",
-      "description": "Sotto Sotto is an Italian restaurant on North Parade in Bath. It is a very small restaurant and booking is strongly recommended.",
-      "mock": true
+      "description": "Sotto Sotto is an Italian restaurant on North Parade in Bath. It is a very small restaurant and booking is strongly recommended."
     },
     "menu": {
       "title": "Menu",
-      "description": "Food, desserts, wine and bar menu at Sotto Sotto, Italian restaurant in Bath.",
-      "mock": true
+      "description": "Food, desserts, wine and bar menu at Sotto Sotto, Italian restaurant in Bath."
     },
     "venue": {
       "title": "The Venue",
-      "description": "Sotto Sotto, an Italian restaurant on North Parade in Bath.",
-      "mock": true
+      "description": "Sotto Sotto, an Italian restaurant on North Parade in Bath."
     },
     "findUs": {
       "title": "Find Us",
-      "description": "Address, phone, email and nearby parking for Sotto Sotto, Italian restaurant in Bath.",
-      "mock": true
+      "description": "Address, phone, email and nearby parking for Sotto Sotto, Italian restaurant in Bath."
     },
     "book": {
       "title": "Book a Table",
-      "description": "Book a table at Sotto Sotto, a small Italian restaurant in Bath.",
-      "mock": true
+      "description": "Book a table at Sotto Sotto, a small Italian restaurant in Bath."
     },
     "privacy": {
       "title": "Privacy Policy",
-      "description": "Sotto Sotto privacy policy.",
-      "mock": true
+      "description": "Sotto Sotto privacy policy."
     },
     "notFound": {
       "title": "Page not found",
-      "description": "This page does not exist.",
-      "mock": true
+      "description": "This page does not exist."
     }
   }
 }

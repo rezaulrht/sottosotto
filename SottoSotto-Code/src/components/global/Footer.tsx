@@ -20,7 +20,8 @@ import styles from './Footer.module.css';
 /** The socials the footer knows, with their marks (D117: Twitter is now X). */
 const SOCIAL: Record<string, { name: string; Icon: typeof FacebookLogoIcon }> = {
   facebook: { name: 'Facebook', Icon: FacebookLogoIcon },
-  x: { name: 'X', Icon: XLogoIcon },
+  // "X/Twitter": the new name for those who know it, the old one for those who don't.
+  x: { name: 'X/Twitter', Icon: XLogoIcon },
 };
 
 export function Footer() {

@@ -15,7 +15,6 @@
       ],
       "award": false,
       "readable": true,
-      "toConfirm": true,
       "national": "The Daily Telegraph"
     },
     {
@@ -32,7 +31,6 @@
       ],
       "award": false,
       "readable": true,
-      "toConfirm": true,
       "national": "The Week"
     },
     {
@@ -49,7 +47,6 @@
       ],
       "award": false,
       "readable": true,
-      "toConfirm": true,
       "national": "The Sun on Sunday"
     },
     {
@@ -65,8 +62,7 @@
         0.17
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "western-daily-press-2012",
@@ -81,8 +77,7 @@
         0.125
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "bath-life-review",
@@ -97,8 +92,7 @@
         0.095
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "four-bath-2012",
@@ -113,8 +107,7 @@
         0.08
       ],
       "award": true,
-      "readable": false,
-      "toConfirm": true
+      "readable": false
     },
     {
       "id": "inbath-awards",
@@ -129,8 +122,7 @@
         0.17
       ],
       "award": true,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "bath-life-food-of-love",
@@ -145,8 +137,7 @@
         0.225
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "beautiful-bath",
@@ -161,8 +152,7 @@
         0.17
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "bath-dining-guide",
@@ -177,8 +167,7 @@
         0.26
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "bath-magazine-2012",
@@ -193,8 +182,7 @@
         0.09
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "crumbs-review",
@@ -209,8 +197,7 @@
         0.16
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "four-bath-food-glorious-food",
@@ -225,8 +212,7 @@
         0.04
       ],
       "award": true,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "inbath-food-and-drink",
@@ -241,8 +227,7 @@
         0.29
       ],
       "award": true,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     },
     {
       "id": "dk-eyewitness-great-britain",
@@ -257,8 +242,7 @@
         0.13
       ],
       "award": false,
-      "readable": true,
-      "toConfirm": true
+      "readable": true
     }
   ]
 }

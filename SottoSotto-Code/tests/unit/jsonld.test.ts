@@ -34,12 +34,12 @@ describe('JSON-LD Restaurant (D43)', () => {
     expect(leaked).toEqual([]);
   });
 
-  it('includes the confirmed address and pin (D81); leaves out flagged telephone and social', () => {
+  it('includes the confirmed address, pin and telephone (D81, D118); leaves out flagged social', () => {
     expect(ld).toMatchObject({
       address: { streetAddress: '12a North Parade', postalCode: 'BA2 4AL', addressCountry: 'GB' },
       geo: { latitude: site.geo.lat, longitude: site.geo.lng },
     });
-    expect(ld).not.toHaveProperty('telephone');
+    expect(ld).toHaveProperty('telephone', site.contact.phoneE164);
     expect(ld).not.toHaveProperty('sameAs');
   });
 

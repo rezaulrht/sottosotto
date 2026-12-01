@@ -37,8 +37,7 @@
       "settings": "Cookie settings"
     },
     "press": {
-      "toConfirm": true,
-      "_note": "The client's own words from their newspaper film (Sotto_Sotto_Newspaper_Film_Reimagined.html, 2026-11-18): eyebrow from its intertitle, heading from its printing-press sheet; intro, outro and tagline are its title cards and callout line, word for word; the eyebrow also heads the paper reel. Client to confirm (Q53).",
+      "_note": "The client's own words from their newspaper film (Sotto_Sotto_Newspaper_Film_Reimagined.html, 2026-11-18): eyebrow from its intertitle, heading from its printing-press sheet; intro, outro and tagline are its title cards and callout line, word for word; the eyebrow also heads the paper reel. Confirmed by the user, 2026-12-01 (D118).",
       "eyebrow": "A story told by the press",
       "heading": "Sotto Sotto in the news",
       "intro": {
@@ -114,24 +113,22 @@
         "from": "12-25",
         "to": "12-25",
         "recurring": "yearly",
-        "confirmed": false,
-        "mock": true
+        "confirmed": true
       },
       {
         "label": "January break",
         "from": "01-01",
         "to": "01-14",
         "recurring": "yearly",
-        "confirmed": false,
-        "mock": true
+        "confirmed": true
       }
     ],
     "closedNote": {
       "text": "We are closed on Mondays and Sundays, Christmas Day & from 1st - 14th January",
-      "confirmed": false,
-      "_note": "Word for word from the current site's footer (targets/sottosotto-site/index.html line 766), shown wherever hours are (D117, user). The holiday part waits on the client like the closures (Q14)."
+      "confirmed": true,
+      "_note": "Word for word from the current site's footer (targets/sottosotto-site/index.html line 766); confirmed by the user, 2026-12-01 (D118). Shown on Find Us, Book and Home's booking band."
     },
-    "_closuresNote": "MOCK placeholders from the current site's footer (\"closed ... Christmas Day & from 1st - 14th January\"). Holiday closures still to come from the client (OPEN_QUESTIONS Q14).",
+    "_closuresNote": "From the current site's footer (\"closed ... Christmas Day & from 1st - 14th January\"); confirmed by the user, 2026-12-01 (D118).",
     "_timesNote": "Unknown whether 14:00 and 22:00 are last orders or closing times. See OPEN_QUESTIONS Q13."
   },
   "contact": {
@@ -142,8 +139,7 @@
     "email": "info@sottosotto.co.uk",
     "emailLabel": "Enquiries only",
     "careersEmail": "careers@sottosotto.co.uk",
-    "toConfirm": true,
-    "_note": "Placeholders from the current site's index.html, to confirm with the client (decision D24)."
+    "_note": "From the current site's index.html; confirmed by the user, 2026-12-01 (D118)."
   },
   "address": {
     "line1": "12a North Parade",
@@ -204,8 +200,8 @@
     },
     {
       "name": "Bath Cricket Club Public Car Park",
-      "address": null,
-      "addressMissing": true,
+      "address": "North Parade Bridge Road, Bath BA2 4EX",
+      "_addressNote": "From Bath Cricket Club's own FAQ (bathcricket.com/q-a); the same postcode on its car park page and on JustPark. Added on the user's call, 2026-12-01 (D118), answering Q30.",
       "note": null,
       "walkingMinutes": {
         "value": 5,
@@ -257,24 +253,9 @@
     }
   ],
   "booking": {
-    "_note": "Book a Table opens the restaurant's Hospres booking page in a new tab (D84, replaces D59's in-house screens). Account YO7Z73, seen on the current site (investigations/sottosotto/ledger.md). A plain link, not an iframe. The in-house screens (src/booking/) are parked; rules and availability below feed only them.",
+    "_note": "Book a Table opens the restaurant's Hospres booking page in a new tab (D84). Account YO7Z73, seen on the current site. A plain link, not an iframe. The parked in-house booking screens and their rules were removed (D119).",
     "url": "https://app.hospres.com/YO7Z73/reserve",
-    "page": "/book/",
-    "maxPartySize": 5,
-    "_maxPartySizeSource": "The current Hospres widget states the restaurant cannot accommodate parties larger than 5.",
-    "rules": {
-      "mock": true,
-      "slotMinutes": 15,
-      "lastSeatingMinutesBeforeClose": 60,
-      "bookingWindowDays": 60,
-      "minNoticeMinutes": 120,
-      "_note": "MOCK booking rules until the client confirms them (OPEN_QUESTIONS Q50). Last seating depends on Q13 (are 14:00 and 22:00 closing or last orders?)."
-    },
-    "availability": {
-      "mock": true,
-      "source": "generated",
-      "_note": "MOCK: no booking backend yet (D59, Q8). Availability is generated in the browser and nothing is booked."
-    }
+    "page": "/book/"
   },
   "analytics": {
     "ga4MeasurementId": "G-2TMCMCTHRD",
@@ -286,13 +267,6 @@
     "_note": "Policy text is in docs/CONTENT.md and is used exactly as on the current site, with no changes (decision D25)."
   },
   "_parkingNote": "Names and addresses from the client (2026-11-14). Walking times are MOCK team estimates (OPEN_QUESTIONS Q30). The Bath Cricket Club address was not provided; show the card without an address until it is.",
-  "brand": {
-    "mock": true,
-    "logo": null,
-    "colours": null,
-    "fonts": null,
-    "_note": "MOCK. No logo files or brand colours/fonts from the client yet. Use the placeholders proposed in docs/DESIGN_SYSTEM.md (OPEN_QUESTIONS Q9, Q31)."
-  },
   "media": {
     "heroVideo": {
       "src": "hero",
@@ -305,12 +279,6 @@
       "src": "dishes",
       "poster": "dishes",
       "_note": "The dish-photo loop that was the first hero (D51), restored from git for the Menu page's opening (D106): 22.5 s, five of the client's dish photos with slow push-ins, pans and crossfades. 720p only; it is shown faint."
-    },
-    "bookingVideo": {
-      "mock": true,
-      "src": null,
-      "poster": null,
-      "_note": "Optional. Placeholder until supplied."
     },
     "findUsVideo": {
       "mock": false,

@@ -154,27 +154,12 @@ export const siteSchema = z.strictObject({
   booking: z.strictObject({
     url: httpsUrl,
     page: z.literal('/book/'),
-    maxPartySize: z.number().int().min(1).max(20),
-    rules: z.strictObject({
-      ...flagged,
-      slotMinutes: z.number().int().min(5).max(60),
-      lastSeatingMinutesBeforeClose: z.number().int().min(0).max(180),
-      bookingWindowDays: z.number().int().min(1).max(365),
-      minNoticeMinutes: z.number().int().min(0).max(2880),
-    }),
-    availability: z.strictObject({ ...flagged, source: z.literal('generated') }),
   }),
   analytics: z.strictObject({
     ga4MeasurementId: z.string().regex(/^G-[A-Z0-9]+$/),
     requiresConsent: z.literal(true),
   }),
   legal: z.strictObject({ privacyPolicyLastUpdated: nonEmpty }),
-  brand: z.strictObject({
-    mock: z.boolean().optional(),
-    logo: nonEmpty.nullable(),
-    colours: z.unknown().nullable(),
-    fonts: z.unknown().nullable(),
-  }),
   media: z.strictObject({
     heroVideo: z.strictObject({
       mock: z.boolean().optional(),
@@ -182,11 +167,6 @@ export const siteSchema = z.strictObject({
       poster: nonEmpty.nullable(),
       /** The 9:16 cut for phones held upright (D88): a video-manifest key. */
       portrait: nonEmpty.nullable().optional(),
-    }),
-    bookingVideo: z.strictObject({
-      mock: z.boolean().optional(),
-      src: nonEmpty.nullable(),
-      poster: nonEmpty.nullable(),
     }),
     /** Behind the Menu page's opening (D106): the dish-photo loop that was the first hero (D51). */
     menuVideo: z.strictObject({
@@ -479,7 +459,8 @@ export const pressItemSchema = z.strictObject({
   readable: z.boolean(),
   /** A national paper (D93): its name as the strip above the film shows it. */
   national: nonEmpty.optional(),
-  toConfirm: z.literal(true),
+  /** Every page was to confirm with the client (Q53); confirmed by the user (D118). */
+  toConfirm: z.boolean().optional(),
 });
 
 export const pressSchema = z.strictObject({
