@@ -203,3 +203,15 @@ html.lenis {
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+
+/* Photos fade in over their blurred placeholder once loaded (D108). Only once the page's JS
+   is watching (html[data-photo-fade]), so without JS every photo shows as it loads; never
+   the high-priority hero image (LCP). Opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-photo-fade] img[data-photo-fade] {
+    transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html[data-photo-fade] img[data-photo-fade]:not([data-loaded]):not([fetchpriority='high']) {
+    opacity: 0;
+  }
+}

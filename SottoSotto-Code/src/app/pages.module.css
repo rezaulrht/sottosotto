@@ -98,13 +98,18 @@
 }
 
 /* Menu */
-.tabs {
+/* The tab bar stays pinned under the header (D108): sticky on the <nav>, whose parent is the
+   whole menu (on the list it had no room to stick, inside a nav as tall as itself). */
+.tabsNav {
   position: sticky;
   top: var(--header-h-compact);
   z-index: 10;
+  margin-bottom: var(--space-7);
+}
+.tabs {
+  position: relative;
   display: flex;
   gap: var(--space-5);
-  margin-bottom: var(--space-7);
   padding: var(--space-2) 0;
   border-bottom: 1px solid var(--color-border);
   background: color-mix(in srgb, var(--ink-900) 92%, transparent);
@@ -126,27 +131,33 @@
 .tabs a {
   position: relative;
 }
-.tabs a::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0.55rem;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 320ms var(--ease-out);
-}
 .tabs a[aria-current] {
   color: var(--color-accent);
 }
-.tabs a[aria-current]::after {
-  transform: scaleX(1);
+/* One gold underline slides to the current tab (D108): a 1px-wide bar scaled to the tab's
+   width and moved with transform, ease-in-out as it travels. */
+.tabIndicator {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--space-2) + 0.55rem);
+  width: 1px;
+  height: 1px;
+  background: var(--color-accent);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 340ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 200ms var(--ease-out);
+}
+.tabIndicator[data-on] {
+  opacity: 1;
 }
 /* When the header tucks away (D79) the tabs ride up with it instead of leaving a gap. */
-.tabs {
+.tabsNav {
   transition: transform 380ms var(--ease-out);
 }
-:global(html:has(header[data-tucked])) .tabs {
+:global(html:has(header[data-tucked])) .tabsNav {
   transform: translateY(calc(-1 * var(--header-h-compact)));
   transition-duration: 260ms;
 }
@@ -473,11 +484,12 @@
   }
 }
 
-/* Each dish comes up out of the dark as it reaches the screen (CSS scroll timeline only:
+/* Each dish, wine and bar row (D108) comes up out of the dark as it reaches the screen (CSS scroll timeline only:
    nothing to re-measure, so jumps to /menu/#wine stay put, D79). */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .dishRow {
+    .dishRow,
+    .splitRows > .row {
       animation: dish-surfaces linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
@@ -529,6 +541,51 @@
 }
 
 /* Booking page */
+/* Book page (D108): the heading, the note, the button and the other ways in arrive in turn;
+   the button catches the light once. On load only; static with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .bookIn > * {
+    animation: book-rise 700ms var(--ease-out) both;
+  }
+  .bookIn > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .bookIn > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .bookIn > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+  .bookSheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .bookSheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgb(255 246 224 / 0.55) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: book-sheen 1100ms cubic-bezier(0.65, 0, 0.35, 1) 900ms both;
+    pointer-events: none;
+  }
+}
+@keyframes book-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@keyframes book-sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
 .bookPanel {
   max-width: 40rem;
   margin-top: var(--space-7);

@@ -38,6 +38,8 @@ export function CookieBanner({
   const focusOnOpen = useRef(false);
   const ref = useRef<HTMLElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
+  /** The exit fade in progress; a reopen cancels it so it cannot close the new banner. */
+  const leaving = useRef<Animation | null>(null);
 
   useEffect(() => {
     const check = () => {
@@ -53,6 +55,9 @@ export function CookieBanner({
       returnTo.current =
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
       focusOnOpen.current = true;
+      const exit = leaving.current;
+      leaving.current = null;
+      exit?.cancel();
       setOpen(true);
       // Already open: still move focus to it.
       ref.current?.focus();
@@ -75,7 +80,24 @@ export function CookieBanner({
     writeConsent(storage(), analytics);
     if (analytics) loadAnalytics(measurementId);
     else stopAnalytics(measurementId);
-    setOpen(false);
+    // Leaves quicker than it came (D108): 180 ms down and out, then unmounts.
+    const el = ref.current;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el && !still && typeof el.animate === 'function') {
+      const exit = el.animate(
+        [
+          { opacity: 1, transform: 'none' },
+          { opacity: 0, transform: 'translateY(0.5rem)' },
+        ],
+        { duration: 180, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' },
+      );
+      leaving.current = exit;
+      exit.onfinish = () => {
+        if (leaving.current !== exit) return;
+        leaving.current = null;
+        setOpen(false);
+      };
+    } else setOpen(false);
     returnTo.current?.focus();
     returnTo.current = null;
   };

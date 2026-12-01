@@ -255,6 +255,8 @@ export default function MenuPage() {
           <SectionTabs
             label="Menu sections"
             className={styles.tabs}
+            navClassName={styles.tabsNav}
+            indicatorClassName={styles.tabIndicator}
             tabs={[
               { id: 'menu', label: 'Menu' },
               { id: 'dessert', label: 'Dessert' },

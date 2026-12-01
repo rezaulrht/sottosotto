@@ -19,8 +19,14 @@
     transform 380ms var(--ease-out);
   border-bottom: 1px solid transparent;
 }
+/* Scrolled: the bar shrinks to the compact height by sliding up (transform, not height:
+   no relayout while scrolling, D108); its contents slide down by half to stay centred. */
+.header[data-scrolled] {
+  transform: translateY(calc(var(--header-h-compact) - var(--header-h)));
+}
 /* Reading down the page: the header steps out of the way; any scroll up brings it back. */
-.header[data-tucked] {
+.header[data-tucked],
+.header[data-scrolled][data-tucked] {
   transform: translateY(-100%);
   transition-duration: var(--dur-base), var(--dur-base), 260ms;
 }
@@ -43,10 +49,12 @@
   height: var(--header-h);
   margin-inline: auto;
   padding-inline: var(--margin);
-  transition: height var(--dur-base) var(--ease-in-out);
 }
-.header[data-scrolled] .bar {
-  height: var(--header-h-compact);
+.bar > * {
+  transition: transform 380ms var(--ease-out);
+}
+.header[data-scrolled] .bar > * {
+  transform: translateY(calc((var(--header-h) - var(--header-h-compact)) / 2));
 }
 
 .start {

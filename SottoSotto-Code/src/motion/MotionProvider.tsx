@@ -3,7 +3,7 @@
 import type Lenis from 'lenis';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { enterPage, watchRises } from './arrive';
+import { enterPage, watchPhotos, watchRises } from './arrive';
 import { MOTION_QUERIES } from './conditions';
 import { setLenis } from './scroll-to';
 
@@ -34,6 +34,9 @@ export function MotionProvider() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const firstRouteRef = useRef(true);
+
+  // Photos fade in over their placeholders (D108): one watcher for the whole visit.
+  useEffect(() => watchPhotos(), []);
 
   useEffect(() => {
     const desktop = window.matchMedia(MOTION_QUERIES.desktop);

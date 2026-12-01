@@ -31,7 +31,11 @@ export function Picture({
     list.map((s) => `${s.src} ${s.width}w`).join(', ');
   const fallback = image.sources.webp.at(-1)!;
   return (
-    <picture className={[styles.picture, className].filter(Boolean).join(' ')}>
+    // The blurred placeholder sits on the <picture>, so the photo can fade in over it (D108).
+    <picture
+      className={[styles.picture, className].filter(Boolean).join(' ')}
+      style={{ backgroundImage: `url("${image.lqip}")` }}
+    >
       {portrait && portraitMedia ? (
         <>
           <source
@@ -62,8 +66,8 @@ export function Picture({
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         fetchPriority={priority ? 'high' : 'auto'}
-        style={{ backgroundImage: `url("${image.lqip}")` }}
         className={styles.img}
+        data-photo-fade=""
       />
     </picture>
   );

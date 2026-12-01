@@ -1,12 +1,12 @@
 .picture {
   display: block;
   overflow: hidden;
-  background: var(--ink-800);
+  background-color: var(--ink-800);
+  background-size: cover;
+  background-position: center;
 }
 
 .img {
   width: 100%;
   height: auto;
-  background-size: cover;
-  background-position: center;
 }

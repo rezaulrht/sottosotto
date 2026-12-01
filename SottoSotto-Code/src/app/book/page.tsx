@@ -12,11 +12,11 @@ export const metadata = pageMetadata('book', '/book/');
 export default function BookPage() {
   const { contact, copy } = site;
   return (
-    <div className={`container ${styles.page}`}>
+    <div className={`container ${styles.page} ${styles.bookIn}`}>
       <h1 className={styles.title}>Book a Table</h1>
       <p className={styles.lead}>{copy.bookingNote}</p>
       <p>
-        <BookButton label="Book online" />
+        <BookButton label="Book online" className={styles.bookSheen} />
       </p>
       <p className={styles.lead}>
         Or call us on <a href={`tel:${contact.phoneE164}`}>{contact.phone}</a>, or email{' '}

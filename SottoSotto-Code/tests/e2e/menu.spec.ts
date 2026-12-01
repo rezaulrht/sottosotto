@@ -159,9 +159,14 @@ test('laptop: two columns; hovering a dish shows its card over the other column 
   await expect
     .poll(async () => (await card.boundingBox())!.x + (await card.boundingBox())!.width)
     .toBeLessThanOrEqual(b!.x);
-  const box = (await card.boundingBox())!;
-  expect(box.y).toBeGreaterThanOrEqual(0);
-  expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  // Kept on screen once it has settled (it glides between dishes).
+  const vh = page.viewportSize()!.height;
+  await expect
+    .poll(async () => {
+      const b = (await card.boundingBox())!;
+      return b.y >= 0 && b.y + b.height <= vh;
+    })
+    .toBe(true);
   await expect(second.getByRole('button', { name: /See the dish/ })).toBeHidden();
 
   // Away from the dishes, it fades.

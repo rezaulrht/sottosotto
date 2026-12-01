@@ -66,3 +66,30 @@ export function watchRises(): () => void {
     }
   };
 }
+
+/**
+ * Photos fade in once loaded (D108). Marks every finished photo `data-loaded`, listens for
+ * the rest (load does not bubble: captured on the document), then lets the CSS hide the
+ * unfinished ones. A failed photo counts as finished, so nothing stays invisible.
+ */
+export function watchPhotos(): () => void {
+  const mark = (e: Event) => {
+    const t = e.target;
+    if (t instanceof HTMLImageElement && t.hasAttribute('data-photo-fade')) {
+      t.setAttribute('data-loaded', '');
+    }
+  };
+  document.addEventListener('load', mark, true);
+  document.addEventListener('error', mark, true);
+  const sweep = () =>
+    document.querySelectorAll<HTMLImageElement>('img[data-photo-fade]').forEach((img) => {
+      if (img.complete) img.setAttribute('data-loaded', '');
+    });
+  sweep();
+  document.documentElement.setAttribute('data-photo-fade', '');
+  return () => {
+    document.removeEventListener('load', mark, true);
+    document.removeEventListener('error', mark, true);
+    document.documentElement.removeAttribute('data-photo-fade');
+  };
+}

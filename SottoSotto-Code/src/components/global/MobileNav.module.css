@@ -47,8 +47,27 @@
 .dialog::backdrop {
   background: var(--ink-950);
 }
+/* Opened on most phone visits (D108): quick. The sheet fades in 240 ms, the links rise in
+   40 ms apart; nothing waits on the motion. */
 .dialog[open] {
-  animation: fade var(--dur-base) var(--ease-out);
+  animation: fade 240ms var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] .list > li {
+    animation: link-rise 320ms var(--ease-out) both;
+  }
+  .dialog[open] .list > li:nth-child(2) {
+    animation-delay: 40ms;
+  }
+  .dialog[open] .list > li:nth-child(3) {
+    animation-delay: 80ms;
+  }
+  .dialog[open] .list > li:nth-child(4) {
+    animation-delay: 120ms;
+  }
+  .dialog[open] .list > li:nth-child(5) {
+    animation-delay: 160ms;
+  }
 }
 
 .inner {
@@ -92,5 +111,11 @@
 @keyframes fade {
   from {
     opacity: 0;
+  }
+}
+@keyframes link-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
   }
 }
