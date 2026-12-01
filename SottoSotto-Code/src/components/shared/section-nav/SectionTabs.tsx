@@ -10,7 +10,8 @@ import { useActiveSection } from './useActiveSection';
  * (`/menu/#dessert`). With JS they glide there (Lenis-aware, clear of the header and any
  * pinned bar) and the section in view is marked `aria-current="location"` (D86).
  * The list is marked `data-sticky-offset` so jumps leave room for it while it is pinned.
- * One underline slides to the current tab (D108), moved with transform; it jumps into place
+ * One indicator slides to the current tab (D108, D115): moved with transform, sized to the
+ * tab (a pill keeps its rounded ends that way); it jumps into place
  * the first time and when it reappears.
  */
 export function SectionTabs({
@@ -48,14 +49,19 @@ export function SectionTabs({
       }
       const l = link.getBoundingClientRect();
       const r = list.getBoundingClientRect();
-      const t = `translateX(${l.left - r.left}px) scaleX(${l.width})`;
+      const t = `translateX(${l.left - r.left}px)`;
+      const w = `${l.width}px`;
       if (!shownRef.current) {
         bar.style.transition = 'none';
         bar.style.transform = t;
+        bar.style.width = w;
         void bar.offsetWidth;
         bar.style.removeProperty('transition');
         shownRef.current = true;
-      } else bar.style.transform = t;
+      } else {
+        bar.style.transform = t;
+        bar.style.width = w; // a pill: sized, not scaled, so its rounded ends keep their shape
+      }
       bar.setAttribute('data-on', '');
     };
     place();
