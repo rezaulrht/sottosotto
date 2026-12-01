@@ -19,7 +19,9 @@ const ANNOUNCE_MS = 1600;
  *   desktop (hover)  — a column of ticks; under the pointer the ticks swell and their
  *                      names show, neighbours partly (magnification, no layout)
  *   tablet (touch)   — the same dock; a first tap opens every name, a second picks one
- *   phone            — a "Sections" button with the current section; it opens the list
+ *   phone            — a "Sections" pill: a ring that fills as the page is read, the
+ *                      section's number and rolling name; it opens the list as a sheet
+ *                      that rises out of it, numbered, the current one by a flame (D112)
  * The section in view is marked (aria-current) and its name shows briefly when it changes.
  * Magnification writes one CSS variable per item in a rAF while hovered; nothing runs
  * while the page is still. Reduced motion: no transitions.
@@ -165,13 +167,30 @@ export function SectionIndex({
         aria-controls={listId}
         onClick={onToggle}
       >
+        {/* Phones (D112): a ring that fills as the page is read, the section's number in it. */}
+        <span className={styles.ring} aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <circle className={styles.ringTrack} cx="16" cy="16" r="14" />
+            <circle className={styles.ringFill} cx="16" cy="16" r="14" pathLength="100" />
+          </svg>
+          <span key={active ?? 'none'} className={styles.ringNum}>
+            {String(Math.max(ids.indexOf(active ?? ''), 0) + 1).padStart(2, '0')}
+          </span>
+        </span>
+        <span className={styles.toggleText}>
+          <span className={`label ${styles.toggleLabel}`}>Sections</span>
+          {current ? (
+            // Keyed: a new section's name rolls up into place.
+            <span key={current.id} className={styles.toggleCurrent}>
+              {current.label}
+            </span>
+          ) : null}
+        </span>
         <span className={styles.toggleIcon} aria-hidden="true">
           <span />
           <span />
           <span />
         </span>
-        <span className="label">Sections</span>
-        {current ? <span className={styles.toggleCurrent}>{current.label}</span> : null}
       </button>
       <ol
         ref={listRef}
@@ -182,13 +201,20 @@ export function SectionIndex({
         {sections.map((s, i) => {
           const groupStart = i > 0 && s.group !== sections[i - 1]!.group;
           return (
-            <li key={s.id} className={styles.item} data-group-start={groupStart ? '' : undefined}>
+            <li
+              key={s.id}
+              className={styles.item}
+              data-group-start={groupStart ? '' : undefined}
+              style={{ '--i': i } as CSSProperties}
+            >
               <a
                 href={`#${s.id}`}
                 className={styles.link}
                 aria-current={active === s.id ? 'location' : undefined}
                 onClick={(e) => onPick(e, s.id)}
               >
+                {/* Its number is drawn by a CSS counter: no text in the link's name. */}
+                <span className={styles.num} aria-hidden="true" />
                 <span className={styles.name}>{s.label}</span>
                 <span className={styles.tick} aria-hidden="true" />
               </a>
