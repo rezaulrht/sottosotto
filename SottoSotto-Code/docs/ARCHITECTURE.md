@@ -368,10 +368,11 @@ One source, `config/headers.ts`, emitted after the build by `scripts/emit-header
 - `scripts/content-report.ts` walks every raw JSON file and lists each JSON path with `mock: true`, `toConfirm: true`, `needsVerification: true`, `allergenSource: "estimated"`, `addressMissing: true` or `confirmed: false`. It writes `content-report.json` and prints a table. The report doubles as the client chase list.
 - `npm run build` runs it first. In production it exits non-zero while the list is not empty. The only override is `ALLOW_MOCK_IN_PRODUCTION=yes-i-know`, which prints the list in the build log, keeps the badge visible and adds `noindex`. It is for emergencies, not for launch.
 - Rendering rules, enforced in components and unit tests:
-  - `allergens: null` → render nothing.
-  - `allergens: []` with `allergenSource: "client"` → "None of our listed allergens" (wording Q35).
-  - `allergenSource: "estimated"` → render nothing, in every environment.
-  - `allergenVariants` → one labelled line per variant.
+  - Allergens show only as red lines for what the guest picks (D100).
+  - `allergens: null` → never a line; food says "please ask staff" while anything is picked; the Wine tab says it once.
+  - `allergens: []` with `allergenSource: "client"` → no line.
+  - `allergenSource: "estimated"` → treated as no data, in every environment.
+  - `allergenVariants` → each line names its variant.
   - Mock values never appear in JSON-LD (§10.1).
 
 ### 11.3 Checks

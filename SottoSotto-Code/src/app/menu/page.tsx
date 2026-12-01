@@ -1,12 +1,14 @@
-import type { CSSProperties } from 'react';
-import { AllergenToggle } from '@/components/menu/AllergenToggle';
+import { AllergenEcho, AllergenPicker } from '@/components/menu/AllergenPicker';
+import { AllergenLines } from '@/components/menu/AllergenLines';
 import { CandleLight } from '@/components/menu/CandleLight';
-import { DishCard, NONE_TEXT } from '@/components/menu/DishCard';
+import { DishPreview } from '@/components/menu/DishPreview';
+import { MenuFilm, type Still } from '@/components/menu/MenuFilm';
+import { DishViewer, type ViewerDish } from '@/components/menu/DishViewer';
 import { SectionIndex } from '@/components/shared/section-nav/SectionIndex';
 import { SectionTabs } from '@/components/shared/section-nav/SectionTabs';
-import { allergens, desserts, menu, pageMetadata, wine } from '@/content';
-import type { DishSection, DrinkSection } from '@/content/schemas';
-import { allergenSets, type AllergenItem } from '@/lib/allergens';
+import { Picture } from '@/components/shared/Picture';
+import { allergens, desserts, imageFor, menu, pageMetadata, site, videoFor, wine } from '@/content';
+import type { Dish, DishSection, DrinkSection } from '@/content/schemas';
 import { formatPrice } from '@/lib/prices';
 import { menuSections } from '@/lib/sections';
 import styles from '../pages.module.css';
@@ -14,28 +16,15 @@ import styles from '../pages.module.css';
 export const metadata = pageMetadata('menu', '/menu/');
 
 /*
- * Menu with the candle (ARCHITECTURE §7.5, PAGES.md Menu). Every dish, side, wine and bar
- * row is a candle item: lit under the pointer (laptop), in the middle of the screen
- * (phone) or on focus; all lit under reduced motion and without JS.
- * Allergens: every dish, side and drink with the client's data shows the toggle; `null` and
- * `estimated` (Q29: Bellini, Hugo Spritz, Aperol Spritz) render nothing. Wines carry no
- * allergen data.
+ * Menu (PAGES.md Menu, D100: the client's brief of 2026-12-01). A text menu in the printed
+ * menu's order and words. Every dish, side, wine and bar row is a candle item (ARCHITECTURE
+ * §7.5): lit under the pointer (laptop), in the middle of the screen (phone) or on focus.
+ * Laptops (D102): dishes in two columns; hovering one shows its photo in a card over the
+ * other column (DishPreview). Touch screens (D101): "See the dish" opens the viewer.
+ * Allergens: the guest picks theirs once (AllergenPicker); every item with the client's data
+ * that contains one gets a red line. No data and the team's estimates (Q29) never show as
+ * "none": food says "please ask staff", the Wine tab says it once for all its drinks.
  */
-
-const ALLERGEN_LABELS = {
-  contains: allergens.key.contains.label,
-  canBeOmitted: allergens.key.canBeOmitted.label,
-};
-
-/** The allergen toggle for a side or drink row: client data only; nothing for null or estimated. */
-function RowAllergens({ item }: { item: AllergenItem }) {
-  const sets = allergenSets(item, allergens.categories);
-  return sets ? (
-    <div className={styles.rowDetail}>
-      <AllergenToggle sets={sets} labels={ALLERGEN_LABELS} noneText={NONE_TEXT} />
-    </div>
-  ) : null;
-}
 
 function TagMarks({ tags }: { tags: Array<'v' | 'n'> }) {
   if (!tags.length) return null;
@@ -51,17 +40,110 @@ function TagMarks({ tags }: { tags: Array<'v' | 'n'> }) {
   );
 }
 
-/** Shown once per section: the (v)/(n) legend (food only) and the allergen key. */
-function Legend({ tags = true }: { tags?: boolean }) {
+/** Shown once per food section: the (v)/(n) legend. */
+function Legend() {
   return (
     <p className={styles.placeholderNote}>
-      {tags ? (
-        <>
-          (v) {menu.tagLegend.v} · (n) {menu.tagLegend.n} ·{' '}
-        </>
-      ) : null}
-      Allergens: {ALLERGEN_LABELS.contains}, {ALLERGEN_LABELS.canBeOmitted.toLowerCase()}
+      (v) {menu.tagLegend.v} · (n) {menu.tagLegend.n}
     </p>
+  );
+}
+
+const CATEGORIES = [...allergens.categories];
+
+function DishRow({ dish }: { dish: Dish }) {
+  const image = dish.image ? imageFor(dish.id) : undefined;
+  return (
+    <li
+      id={dish.id}
+      className={`${styles.row} ${styles.dishRow}`}
+      data-candle-item=""
+      data-item={dish.id}
+      data-photo={image ? '' : undefined}
+    >
+      <h4 className={styles.dishName}>
+        {dish.name}
+        <TagMarks tags={dish.tags} />
+      </h4>
+      <span className={styles.price}>{formatPrice(dish.price)}</span>
+      {dish.description ? <p className={styles.rowDetail}>{dish.description}</p> : null}
+      <AllergenLines item={dish} />
+      {image ? (
+        // Touch screens have no hover: the photo opens from here (D101).
+        <button
+          type="button"
+          className={styles.viewDish}
+          data-view-dish={dish.id}
+          aria-haspopup="dialog"
+        >
+          <span className={styles.viewThumb} aria-hidden="true">
+            <Picture image={image} alt="" sizes="2.75rem" />
+          </span>
+          See the dish<span className="sr-only">: {dish.name}</span>
+        </button>
+      ) : null}
+    </li>
+  );
+}
+
+/** Every dish with a photo, in menu order, for the touch-screen viewer. */
+const viewerDishes: ViewerDish[] = [...menu.sections, ...desserts.sections].flatMap((section) =>
+  section.items.flatMap((dish) => {
+    const image = dish.image ? imageFor(dish.id) : undefined;
+    return image
+      ? [
+          {
+            id: dish.id,
+            name: dish.name,
+            course: section.nameEn,
+            description: dish.description,
+            price: formatPrice(dish.price),
+            image,
+          },
+        ]
+      : [];
+  }),
+);
+
+/**
+ * The page's opening (D105, the "Cover" prototype): centred like the front of a printed
+ * menu. The Home philosophy heading, "Menu", and the client's line on simplicity between two
+ * gold hairlines that draw out from a star. Behind it the dish-photo loop (D106) plays
+ * slowly, barely there: near dark in the middle, a little stronger toward the sides.
+ */
+/** The dish loop's five shots (D51), for the laptop slideshow (D107): photo and camera move. */
+const FILM_SHOTS: Array<[string, Still['move']]> = [
+  ['cicchetti-della-casa', 'in'],
+  ['fettucce-alla-crema-di-zucca', 'right'],
+  ['linguine-con-gamberi', 'out'],
+  ['filetto-di-manzo-in-crosta-di-pistacchi', 'left'],
+  ['tiramisu', 'in'],
+];
+
+function MenuCover() {
+  const film = videoFor(site.media.menuVideo.src);
+  const stills = FILM_SHOTS.flatMap(([key, move]) => {
+    const image = imageFor(key);
+    return image ? [{ image, move }] : [];
+  });
+  return (
+    <header className={styles.cover}>
+      {film ? <MenuFilm video={film} stills={stills} /> : null}
+      <div className={`container ${styles.coverInner}`}>
+        <p className={`label ${styles.coverEyebrow}`}>{site.copy.philosophyHeading}</p>
+        <h1 className={styles.coverTitle}>Menu</h1>
+        <div className={styles.coverRule} aria-hidden="true">
+          <span />
+          <i>✦</i>
+          <span />
+        </div>
+        <p className={styles.coverLine}>{site.copy.philosophyShort}</p>
+        <div className={`${styles.coverRule} ${styles.coverRuleEnd}`} aria-hidden="true">
+          <span />
+          <span />
+        </div>
+      </div>
+    </header>
   );
 }
 
@@ -72,40 +154,36 @@ function DishGroups({ sections }: { sections: DishSection[] }) {
         {section.nameIt}
         <small>{section.nameEn}</small>
       </h3>
-      {section.textOnly ? (
-        <ul className={styles.rows}>
-          {section.items.map((dish) => (
-            <li
-              key={dish.id}
-              id={dish.id}
-              className={styles.row}
-              data-candle-item=""
-              data-item={dish.id}
-            >
-              <span>
-                {dish.name}
-                <TagMarks tags={dish.tags} />
-              </span>
-              <span className={styles.price}>{formatPrice(dish.price)}</span>
-              {dish.description ? (
-                <span className={styles.rowDetail}>{dish.description}</span>
-              ) : null}
-              <RowAllergens item={dish} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <ul className={styles.dishGrid}>
-          {section.items.map((dish, i) => (
-            // Each card rises in as it is reached, a beat after its row neighbour (D82).
-            <li key={dish.id} data-rise="" style={{ '--rise-i': i % 3 } as CSSProperties}>
-              <DishCard dish={dish} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className={`${styles.rows} ${styles.dishRows}`}>
+        {section.items.map((dish) => (
+          <DishRow key={dish.id} dish={dish} />
+        ))}
+      </ul>
     </section>
   ));
+}
+
+/**
+ * The price column labels over a list. On laptops the list runs in two columns (D103), so
+ * the labels are shown over each; the second copy is hidden below that width.
+ */
+function ColumnHeads({ labels }: { labels: string[] }) {
+  const head = (extra = '') => (
+    <div className={`${styles.row} ${extra}`}>
+      <span />
+      <span className={`${styles.rowPrices} ${styles.muted}`}>
+        {labels.map((l) => (
+          <span key={l}>{l}</span>
+        ))}
+      </span>
+    </div>
+  );
+  return (
+    <div className={styles.colHeads} aria-hidden="true">
+      {head()}
+      {head(styles.colHeadSecond)}
+    </div>
+  );
 }
 
 function DrinkRows({ section }: { section: DrinkSection }) {
@@ -113,18 +191,11 @@ function DrinkRows({ section }: { section: DrinkSection }) {
     const groups = section.groups ?? [{ name: null, items: section.items ?? [] }];
     return (
       <>
-        <div className={styles.row} aria-hidden="true">
-          <span />
-          <span className={`${styles.rowPrices} ${styles.muted}`}>
-            {section.priceColumns.map((c) => (
-              <span key={c.id}>{c.label}</span>
-            ))}
-          </span>
-        </div>
+        <ColumnHeads labels={section.priceColumns.map((c) => c.label)} />
         {groups.map((group, gi) => (
           <div key={group.name ?? gi}>
             {group.name ? <h4 className={`label ${styles.subgroup}`}>{group.name}</h4> : null}
-            <ul className={styles.rows}>
+            <ul className={`${styles.rows} ${styles.splitRows}`}>
               {group.items.map((item) => (
                 <li key={item.id} className={styles.row} data-candle-item="" data-item={item.id}>
                   <span>
@@ -142,7 +213,7 @@ function DrinkRows({ section }: { section: DrinkSection }) {
                       );
                     })}
                   </span>
-                  <RowAllergens item={item} />
+                  <AllergenLines item={item} askStaff={false} />
                 </li>
               ))}
             </ul>
@@ -152,7 +223,7 @@ function DrinkRows({ section }: { section: DrinkSection }) {
     );
   }
   return (
-    <ul className={styles.rows}>
+    <ul className={`${styles.rows} ${styles.splitRows}`}>
       {section.items.map((item) => {
         const detail = [item.description, item.details, item.abv ? `${item.abv}%` : null]
           .filter(Boolean)
@@ -166,7 +237,7 @@ function DrinkRows({ section }: { section: DrinkSection }) {
               <span />
             )}
             {detail ? <span className={styles.rowDetail}>{detail}</span> : null}
-            <RowAllergens item={item} />
+            <AllergenLines item={item} askStaff={false} />
           </li>
         );
       })}
@@ -176,31 +247,40 @@ function DrinkRows({ section }: { section: DrinkSection }) {
 
 export default function MenuPage() {
   return (
-    <div className={styles.dimmed}>
-      <div className={`container ${styles.page}`}>
-        <h1 className={styles.title}>Menu</h1>
+    <div className={styles.dimmed} data-allergen-scope="" data-meets-footer="">
+      {/* The candle burns from the opening down (D105). */}
+      <CandleLight>
+        <MenuCover />
+        <div className={`container ${styles.menuBody}`}>
+          <SectionTabs
+            label="Menu sections"
+            className={styles.tabs}
+            tabs={[
+              { id: 'menu', label: 'Menu' },
+              { id: 'dessert', label: 'Dessert' },
+              { id: wine.tab.id, label: wine.tab.label },
+            ]}
+          />
 
-        <SectionTabs
-          label="Menu sections"
-          className={styles.tabs}
-          tabs={[
-            { id: 'menu', label: 'Menu' },
-            { id: 'dessert', label: 'Dessert' },
-            { id: wine.tab.id, label: wine.tab.label },
-          ]}
-        />
-
-        <CandleLight>
           <section id="menu" className={styles.menuSection} aria-labelledby="menu-heading">
-            <h2 id="menu-heading">Menu</h2>
+            {/* The page title above already says "Menu"; the tab's heading is for screen readers. */}
+            <h2 id="menu-heading" className="sr-only">
+              Menu
+            </h2>
             <p className={styles.muted}>{allergens.generalNote}</p>
+            <AllergenPicker categories={CATEGORIES} copy={allergens.picker} />
             <Legend />
+            <p className={styles.photoHint} aria-hidden="true">
+              <span data-hint="pointer">Move the candle over a dish to see it.</span>
+              <span data-hint="centre">Tap “See the dish” for its photo.</span>
+            </p>
             <DishGroups sections={menu.sections} />
           </section>
 
           <section id="dessert" className={styles.menuSection} aria-labelledby="dessert-heading">
             <h2 id="dessert-heading">Dessert</h2>
             <p className={styles.muted}>{allergens.generalNote}</p>
+            <AllergenEcho categories={CATEGORIES} copy={allergens.picker} />
             <Legend />
             <DishGroups sections={desserts.sections} />
           </section>
@@ -208,7 +288,11 @@ export default function MenuPage() {
           <section id={wine.tab.id} className={styles.menuSection} aria-labelledby="wine-heading">
             <h2 id="wine-heading">{wine.tab.label}</h2>
             <p className={styles.muted}>{allergens.generalNote}</p>
-            <Legend tags={false} />
+            <AllergenEcho
+              categories={CATEGORIES}
+              copy={allergens.picker}
+              note={allergens.picker.drinksNote}
+            />
             <p className={styles.placeholderNote}>
               {wine.notes.glassSizes} {wine.notes.smallGlass} {wine.notes.vat}
             </p>
@@ -218,14 +302,8 @@ export default function MenuPage() {
                 <h3 id={`wine-${group.id}`} className={styles.groupTitle}>
                   {group.name}
                 </h3>
-                <div className={styles.row} aria-hidden="true">
-                  <span />
-                  <span className={`${styles.rowPrices} ${styles.muted}`}>
-                    <span>{group.glassMl} ml</span>
-                    <span>Bottle</span>
-                  </span>
-                </div>
-                <ul className={styles.rows}>
+                <ColumnHeads labels={[`${group.glassMl} ml`, 'Bottle']} />
+                <ul className={`${styles.rows} ${styles.splitRows}`}>
                   {group.wines.map((w) => (
                     <li key={w.id} className={styles.row} data-candle-item="" data-item={w.id}>
                       <span>
@@ -272,8 +350,10 @@ export default function MenuPage() {
               </section>
             ))}
           </section>
-        </CandleLight>
-      </div>
+        </div>
+      </CandleLight>
+      <DishViewer dishes={viewerDishes} />
+      <DishPreview dishes={viewerDishes} />
       <SectionIndex
         label="Menu courses"
         sections={menuSections(menu.sections, desserts.sections, wine.groups, wine.drinks)}

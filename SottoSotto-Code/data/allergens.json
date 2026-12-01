@@ -28,9 +28,13 @@
     "canBeOmitted": {
       "mark": "x*",
       "label": "Can be made without"
+    },
+    "cannotBeOmitted": {
+      "mark": "x",
+      "label": "Cannot be made without"
     }
   },
-  "_keyNote": "Client's wording for x* is: the dish CAN be done without it. The two labels above are a proposal for the site's wording.",
+  "_keyNote": "Client's wording for x* is: the dish CAN be done without it; an item marked x cannot be made without it (the client's example: the beef ragù). The three labels above are the site's wording (D100).",
   "generalNote": "Guests are asked to tell staff about any allergies or intolerances in advance.",
   "_generalNoteStatus": "Wording from the Update 1 brief. Exact menu wording still pending (OPEN_QUESTIONS Q12).",
   "itemSchema": {
@@ -38,5 +42,15 @@
     "allergenSource": "\"client\" = from the client's form. \"estimated\" = filled in by the team, not yet confirmed (OPEN_QUESTIONS Q29). null = no data.",
     "allergenVariants": "Used instead of allergens when one menu item has more than one allergen set (Gelato / Sorbetto). Array of {label, allergens}.",
     "display": "No data (null) must never be shown as 'no allergens'. Show nothing for the item and rely on the general note."
-  }
+  },
+  "picker": {
+    "heading": "Allergens",
+    "explainer": "Tap any that affect you. Every dish that contains them is marked in red, and the menu stays complete.",
+    "clear": "Clear",
+    "noData": "No allergen information for this item. Please ask staff.",
+    "drinksNote": "Our wine list and most bar drinks carry no allergen information. Please ask staff.",
+    "echo": "Marked in red:",
+    "change": "Change"
+  },
+  "_pickerStatus": "Our wording for the allergen picker (D100), not the client's. To confirm with the client (Q58)."
 }

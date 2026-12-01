@@ -4,7 +4,7 @@ Nothing here may be guessed. When a question is answered, update the data or doc
 
 **Blocks launch** = cannot go live without it. **Blocks build** = that part cannot be finished without it.
 
-Last updated 2026-11-14 (Update 1). Answered and removed: Q8, Q50 and Q51 (booking: Book a Table opens the restaurant's Hospres page, D84), Q6 (venue photos: the client sent 32 new photos on 2026-11-19, D76), Q19 (signature dishes: Home shows the menu's courses instead, D68), Q25 (Hospres in a sheet: no longer needed, D59), Q2 (parking list: replaced by Q30), Q17 (privacy policy: used as is, D25), Q20 (architecture approved), Q26 (placeholder video, D50), Q43 (static map, D42), Q44 (Next.js, D30), Q46 (tools approved), Q49 (branching, D49).
+Last updated 2026-11-14 (Update 1). Answered and removed: Q35 (an item with none of the client's allergens simply gets no red line, D100), Q8, Q50 and Q51 (booking: Book a Table opens the restaurant's Hospres page, D84), Q6 (venue photos: the client sent 32 new photos on 2026-11-19, D76), Q19 (signature dishes: Home shows the menu's courses instead, D68), Q25 (Hospres in a sheet: no longer needed, D59), Q2 (parking list: replaced by Q30), Q17 (privacy policy: used as is, D25), Q20 (architecture approved), Q26 (placeholder video, D50), Q43 (static map, D42), Q44 (Next.js, D30), Q46 (tools approved), Q49 (branching, D49).
 
 ## Client: facts
 
@@ -29,8 +29,8 @@ Last updated 2026-11-14 (Update 1). Answered and removed: Q8, Q50 and Q51 (booki
 | Q36 | Please confirm our spelling corrections to the bar menu: Carla Blanca → Carta Blanca, Capirinha → Caipirinha, greenage → greengage, crips → crisp, standard mix → standard mixer. | Published names | No |
 | Q38 | The allergen list differs from the UK's 14 regulated allergens: it has no Sulphites (present in wine and Prosecco), Lupin or Peanuts, uses "Nuts" for all nuts, and "Lactose" rather than "Milk". D20 stands; we ask the client to confirm they are happy with that wording on the public site, ideally with their food-safety adviser. | Guests with a milk-protein, peanut or sulphite allergy may read the labels as complete | Launch |
 | Q39 | A few allergy-form entries to double-check: Linguine con gamberi lists Crustaceans as "can be made without" in a prawn dish; Risotto con zucchine e salmone lists Crustaceans and Molluscs (not in the description). Is there a "may contain" / cross-contamination note to add? | Accuracy of safety information | Launch |
-| Q35 | Wording for an item the form lists with no allergens (e.g. Patate arrosto, Sorbetto, White Garden). Proposal: "None of our listed allergens". | Must not read as "allergen-free" | Build |
 | Q40 | Bar menu gaps: price of the Vodka and Gin Martini; which juices are offered; ABV of Jack Daniel's (not given). Spellings kept as supplied: "Kahlua" (cocktails) and "Kahlúa" (liqueurs), "Jose Cuervo" and "José Cuervo", "Ciroc". Should these be made consistent? | Bar menu completeness | No |
+| Q58 | Wording of the new allergen picker on the Menu page (D100): "Tap any that affect you. Every dish that contains them is marked in red, and the menu stays complete.", the red lines "Contains Nuts · can be made without" / "… · cannot be made without", "No allergen information for this item. Please ask staff." and, on the Wine tab, "Our wine list and most bar drinks carry no allergen information. Please ask staff." Please approve or edit. | Safety wording on the public site | Launch |
 | Q32 | Should the Wine tab be renamed "Drinks" now that it holds the bar menu? Client's choice, later. Only the label changes. | Menu tab bar | No |
 
 ## Client: content and assets

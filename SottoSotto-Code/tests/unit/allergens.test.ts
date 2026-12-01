@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import allergenData from '../../data/allergens.json';
-import { allergenSets, isEmptySet, type AllergenItem } from '@/lib/allergens';
+import {
+  allergenNotes,
+  allergenSets,
+  allergenSlug,
+  isEmptySet,
+  type AllergenItem,
+} from '@/lib/allergens';
 
 const categories = allergenData.categories;
 
@@ -60,5 +66,60 @@ describe('allergenSets (PAGES.md Allergens, D20, D21)', () => {
     ];
     allergenSets({ allergenSource: 'client', allergens }, categories);
     expect(allergens.map((a) => a.name)).toEqual(['Lactose', 'Gluten']);
+  });
+});
+
+describe('allergenNotes (D100)', () => {
+  const labels = {
+    contains: 'Contains',
+    canBeOmitted: 'Can be made without',
+    cannotBeOmitted: 'Cannot be made without',
+  };
+
+  it('one red line per allergen, saying whether the kitchen can leave it out', () => {
+    const item: AllergenItem = {
+      allergenSource: 'client',
+      allergens: [
+        { name: 'Nuts', canBeOmitted: true },
+        { name: 'Garlic/Onion', canBeOmitted: false },
+      ],
+    };
+    expect(allergenNotes(item, categories, labels)).toEqual([
+      {
+        name: 'Garlic/Onion',
+        slug: 'garlic-onion',
+        text: 'Contains Garlic/Onion · cannot be made without',
+      },
+      { name: 'Nuts', slug: 'nuts', text: 'Contains Nuts · can be made without' },
+    ]);
+  });
+
+  it('names the variant', () => {
+    const item: AllergenItem = {
+      allergenSource: 'client',
+      allergens: null,
+      allergenVariants: [
+        { label: 'Gelato', allergens: [{ name: 'Lactose', canBeOmitted: false }] },
+        { label: 'Sorbetto', allergens: [] },
+      ],
+    };
+    expect(allergenNotes(item, categories, labels)?.map((n) => n.text)).toEqual([
+      'Gelato: contains Lactose · cannot be made without',
+    ]);
+  });
+
+  it('no data and estimates give null, so the page says "ask staff", never "none"', () => {
+    expect(allergenNotes({ allergenSource: null, allergens: null }, categories, labels)).toBeNull();
+    expect(
+      allergenNotes(
+        { allergenSource: 'estimated', allergens: [{ name: 'Citrus', canBeOmitted: false }] },
+        categories,
+        labels,
+      ),
+    ).toBeNull();
+  });
+
+  it('every category has a distinct slug', () => {
+    expect(new Set(categories.map(allergenSlug)).size).toBe(categories.length);
   });
 });

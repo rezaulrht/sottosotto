@@ -1,11 +1,5 @@
 import { HomeHero } from '@/components/home/HomeHero';
-import {
-  BookingBand,
-  MenuCourses,
-  Philosophy,
-  VenueDescent,
-  WineList,
-} from '@/components/home/HomeSections';
+import { BookingBand, MenuCourses, VenueDescent, WineList } from '@/components/home/HomeSections';
 import { PressSection } from '@/components/home/PressSection';
 import { SectionIndex } from '@/components/shared/section-nav/SectionIndex';
 import { pageMetadata, site } from '@/content';
@@ -25,7 +19,7 @@ function openDaysSummary(): string {
     .join(', ');
 }
 
-/** Home (PAGES.md: hero, philosophy, venue, press, menu, wine, booking; the footer comes from the layout). */
+/** Home (PAGES.md: hero, venue, press, menu, wine, booking; the footer comes from the layout). */
 export default function HomePage() {
   return (
     <MotionScope>
@@ -38,7 +32,6 @@ export default function HomePage() {
       {/* First, not last: the booking band must stay the page's last child (it meets the footer). */}
       <SectionIndex sections={homeSections} />
       <HomeHero hoursSummary={openDaysSummary()} />
-      <Philosophy />
       <VenueDescent />
       <PressSection />
       <MenuCourses />

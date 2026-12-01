@@ -108,9 +108,7 @@ test.describe('home hero', () => {
       'href',
       '/menu/',
     );
-    // Not repeated in Philosophy on a laptop.
-    await expect(page.locator('main p', { hasText: site.copy.homeIntro })).toHaveCount(2);
-    await expect(page.locator('main p:visible', { hasText: site.copy.homeIntro })).toHaveCount(1);
+    await expect(page.locator('main p', { hasText: site.copy.homeIntro })).toHaveCount(1);
   });
 
   test('phone held upright: only name, tagline and hours over the film (D91)', async ({
@@ -124,12 +122,6 @@ test.describe('home hero', () => {
     await expect(hero.getByText(site.tagline)).toBeVisible();
     await expect(hero.getByText(site.copy.homeIntro)).toBeHidden();
     await expect(hero.getByRole('link', { name: 'See the menu' })).toBeHidden();
-    // The Roman Baths line opens Philosophy instead.
-    const where = page
-      .locator('section[aria-labelledby="home-philosophy"] p', { hasText: site.copy.homeIntro })
-      .first();
-    await where.scrollIntoViewIfNeeded();
-    await expect(where).toBeVisible();
   });
 
   test('phone turned sideways: the laptop hero again (D91)', async ({ page, isMobile }) => {
@@ -230,11 +222,15 @@ test.describe('menu page candle', () => {
     await expect(tiramisu).not.toHaveAttribute('data-lit');
   });
 
-  test('dishes, sides and drinks with client data have allergen toggles', async ({ page }) => {
+  test('dishes, sides and drinks with client data carry allergen lines (D100)', async ({
+    page,
+  }) => {
     await page.goto('/menu/');
-    await expect(page.locator('#menu details, #dessert details')).not.toHaveCount(0);
-    // 13 bar items carry the client's allergen data; estimated and missing data show nothing.
-    await expect(page.locator('#wine details')).toHaveCount(13);
+    await expect(page.locator('#menu [data-allergen], #dessert [data-allergen]')).not.toHaveCount(
+      0,
+    );
+    // 12 bar items carry the client's allergens (White Garden lists none); estimates show nothing.
+    await expect(page.locator('#wine li:has(> ul [data-allergen])')).toHaveCount(12);
     await expect(page.locator('main')).not.toContainText('allergen-free');
   });
 
@@ -242,7 +238,15 @@ test.describe('menu page candle', () => {
     test.skip(!isMobile, 'Touch only');
     await page.goto('/menu/');
     const item = page.locator('#dessert [data-candle-item]').nth(1);
-    await item.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    // Exactly to the middle: scrollIntoView would honour the rows' scroll-margin (for links
+    // from Home) and stop short of the centre.
+    await item.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      window.scrollTo({
+        top: scrollY + r.top + r.height / 2 - innerHeight / 2,
+        behavior: 'instant',
+      });
+    });
     await expect(item).toHaveAttribute('data-lit', '');
   });
 });

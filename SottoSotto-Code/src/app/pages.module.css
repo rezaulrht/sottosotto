@@ -3,7 +3,12 @@
 /* Menu page tone: dimmed, not black (PAGES.md Menu). Full width over the concrete wall.
    A little darker than the other pages' dim (D86), so the candle's light on the wall reads. */
 .dimmed {
-  background: rgb(12 11 10 / 0.78);
+  /* The dimmed wall runs into the footer, its foot fading to the footer's colour (D104). */
+  background: linear-gradient(
+    to bottom,
+    rgb(12 11 10 / 0.78) calc(100% - min(20rem, 40svh)),
+    var(--color-surface)
+  );
   /* The dishes' pools of light reach past the cards; never into a sideways scroll. */
   overflow-x: clip;
 }
@@ -352,13 +357,138 @@
   margin-top: var(--space-1);
 }
 
-/* ---- Menu candle: dish grid and text rows (ARCHITECTURE §7.5) */
-.dishGrid {
-  display: grid;
-  gap: var(--space-8) var(--space-7);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  padding: 0;
-  list-style: none;
+/* ---- Menu: text rows under the candle (ARCHITECTURE §7.5, D100) */
+
+/* Dishes read like the printed menu: name and price on one line, the description under it. */
+.dishRow {
+  /* Linked from Home (/menu/#dish-id): land below the sticky header and tabs. */
+  scroll-margin-top: calc(var(--header-h-compact) + 5rem);
+}
+.dishName {
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-weight: 400;
+  line-height: 1.3;
+}
+.dishRow .price {
+  font-size: var(--step-lead);
+  line-height: 1.3;
+}
+/* The description runs the full width of its column, up to the price's edge (D103). */
+.dishRow .rowDetail {
+  font-size: var(--step-body);
+}
+
+.photoHint {
+  display: none;
+  margin-top: var(--space-2);
+  font-size: var(--step-small);
+  font-style: italic;
+  color: var(--color-text-dim);
+}
+.photoHint [data-hint] {
+  display: none;
+}
+:global([data-candle-mode='pointer']) .photoHint,
+:global([data-candle-mode='centre']) .photoHint {
+  display: block;
+}
+:global([data-candle-mode='pointer']) .photoHint [data-hint='pointer'],
+:global([data-candle-mode='centre']) .photoHint [data-hint='centre'] {
+  display: inline;
+}
+
+/*
+ * Touch screens and small windows (D101): no floating photo; a "See the dish" button with
+ * the dish's thumbnail opens the viewer instead. Laptops with a mouse keep the candle photo.
+ */
+.viewDish {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  margin-top: var(--space-1);
+  padding: 0.25rem 1rem 0.25rem 0.25rem;
+  border: 1px solid rgb(242 201 133 / 0.28);
+  border-radius: 999px;
+  background: rgb(12 11 10 / 0.45);
+  font-family: var(--font-label);
+  font-size: var(--step-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: lowercase;
+  color: var(--bone-100);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+.viewDish:active {
+  transform: scale(0.97);
+}
+.viewThumb {
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: clip;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(242 201 133 / 0.35);
+}
+.viewThumb :is(picture, img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The lit row's button glows with the candle. */
+:global([data-candle-ready]) .dishRow[data-lit] .viewDish {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 24px -6px rgb(242 201 133 / 0.45);
+}
+@media (min-width: 64em) and (pointer: fine) {
+  .viewDish {
+    display: none;
+  }
+}
+/*
+ * Laptops and wide screens (D102): each course in two columns, so the whole menu takes
+ * about half the scrolling. Read left to right, row by row, in the printed menu's order.
+ */
+.colHeadSecond {
+  display: none;
+}
+@media (min-width: 64em) {
+  .dishRows,
+  .splitRows,
+  .colHeads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(3rem, 6vw, 7rem);
+  }
+  .dishRows,
+  .splitRows {
+    align-items: stretch;
+  }
+  .colHeadSecond {
+    display: grid;
+  }
+}
+
+/* Each dish comes up out of the dark as it reaches the screen (CSS scroll timeline only:
+   nothing to re-measure, so jumps to /menu/#wine stay put, D79). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dishRow {
+      animation: dish-surfaces linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes dish-surfaces {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
 }
 
 /* Rows (sides, wines, bar) dim to bone-500 and light up like the dishes; text colour only, never opacity. */
@@ -456,5 +586,117 @@
     opacity: 1;
     clip-path: inset(0 0 -0.2em 0);
     transform: none;
+  }
+}
+
+/* ---- Menu opening (D105, the "Cover" prototype): centred like the front of a printed menu,
+   over the slowed hero film (MenuFilm). On load only, CSS only (D79); static with reduced motion. */
+.cover {
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--header-h) + var(--space-8));
+  padding-bottom: var(--space-8);
+}
+.coverInner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+.coverEyebrow {
+  color: var(--color-accent);
+}
+.coverTitle {
+  font-size: var(--step-display);
+  line-height: var(--leading-display);
+  font-weight: 300;
+  text-shadow: 0 2px 30px rgb(12 11 10 / 0.8);
+}
+.coverRule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: min(100%, 40rem);
+  color: var(--color-accent);
+}
+.coverRule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to left, var(--color-accent), transparent);
+}
+.coverRule span:last-child {
+  background: linear-gradient(to right, var(--color-accent), transparent);
+}
+.coverRule i {
+  font-style: normal;
+  font-size: 0.75rem;
+}
+.coverRuleEnd {
+  width: min(100%, 24rem);
+  opacity: 0.55;
+}
+.coverLine {
+  max-width: 44rem;
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--bone-100);
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgb(12 11 10 / 0.9);
+}
+/* The page under the opening: no top padding of its own. */
+.menuBody {
+  padding-top: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coverEyebrow {
+    animation: intro-fade 700ms var(--ease-out) both;
+  }
+  .coverTitle {
+    animation: intro-rise 900ms var(--ease-out) 80ms both;
+  }
+  /* The hairlines draw out from the star, then the line surfaces between them. */
+  .coverRule span:first-child {
+    transform-origin: right;
+    animation: rule-out 900ms var(--ease-out) 350ms both;
+  }
+  .coverRule span:last-child {
+    transform-origin: left;
+    animation: rule-out 900ms var(--ease-out) 350ms both;
+  }
+  .coverRule i {
+    animation: intro-fade 500ms var(--ease-out) 300ms both;
+  }
+  .coverLine {
+    animation: intro-surface 1000ms var(--ease-out) 650ms both;
+  }
+  .coverRuleEnd span:first-child,
+  .coverRuleEnd span:last-child {
+    animation-delay: 900ms;
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+    filter: blur(6px);
+  }
+}
+@keyframes intro-surface {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+@keyframes rule-out {
+  from {
+    transform: scaleX(0);
   }
 }

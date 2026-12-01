@@ -17,6 +17,7 @@ export const colors = {
   'amber-500': '#e3a54b',
   'amber-300': '#f2c985',
   'amber-700': '#8a5a1c',
+  'alert-300': '#ef7b6a',
 } as const;
 
 export type ColorToken = keyof typeof colors;
@@ -49,6 +50,10 @@ export const breakpoints = {
  * Checked by scripts/check-contrast.ts.
  */
 export const bodyTextPairs: ReadonlyArray<[ColorToken, ColorToken]> = [
+  ['alert-300', 'ink-950'],
+  ['alert-300', 'ink-900'],
+  ['alert-300', 'ink-800'],
+  ['alert-300', 'ink-700'],
   ['bone-100', 'ink-950'],
   ['bone-100', 'ink-900'],
   ['bone-100', 'ink-800'],

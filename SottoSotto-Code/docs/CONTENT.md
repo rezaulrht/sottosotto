@@ -41,8 +41,8 @@ All copy for the new site. Source for existing copy: `~/byteSpate/targets/sottos
 | Intro quote [219] | "Situated just a few steps away from the Roman Baths, the casual warmth of Sotto Sotto invites you to have a fun dining experience." | Keep (placement proposed in `PAGES.md`) |
 | Philosophy heading [359] | Our Food Is Our Culture | Keep |
 | Philosophy para 1 [360] | The main characteristic of our cuisine is simplicity. We rely on the quality of our ingredients rather than on elaborate preparation. | Fix: source reads "is it's simplicity"; footer wording used |
-| Philosophy para 2 [362] | We also like to offer traditional Italian dishes with a contemporary twist because we strongly believe in those 'Sapori' (flavours). | Keep |
-| Philosophy para 3 [364] | With our finest ingredients coming from Italy, and all of our fresh vegetables, seafood and meats sourced locally, we are able to ensure that you get the best quality dining that will exceed your expectations. | Keep |
+| Philosophy para 2 (not shown since D103) [362] | We also like to offer traditional Italian dishes with a contemporary twist because we strongly believe in those 'Sapori' (flavours). | Keep |
+| Philosophy para 3 (not shown since D103) [364] | With our finest ingredients coming from Italy, and all of our fresh vegetables, seafood and meats sourced locally, we are able to ensure that you get the best quality dining that will exceed your expectations. | Keep |
 | Hero badge | Book a table | New |
 | Venue teaser link | Step inside | New |
 | Wine strip title | From the cellar | New |
@@ -99,8 +99,12 @@ This text describes the street, not the restaurant. It must not be reworded to i
 | Allergy note | Guests are asked to tell staff about any allergies or intolerances in advance. *(paraphrase, held in `data/allergens.json`)* | Hold (Q12: exact wording) |
 | Sourcing note | Fresh local ingredients; Italian products imported from Italy. *(paraphrase)* | Hold (Q12: exact wording) |
 | Legend | (v) vegetarian · (n) contains nuts or traces of nuts | Keep |
-| Allergen key | Contains · Can be made without *(proposed labels for the client's x and x\*)* | New |
-| Allergen: none listed | None of our listed allergens *(proposed)* | New (Q35) |
+| Allergen picker (D100) | Allergens · Tap any that affect you. Every dish that contains them is marked in red, and the menu stays complete. · Clear · Marked in red: … · Change *(ours, in `allergens.json` `picker`)* | New (Q58) |
+| Allergen red lines (D100) | Contains Nuts · can be made without (client's x\*) · Contains Garlic/Onion · cannot be made without (client's x) · Gelato: contains Lactose · … | New (Q58) |
+| Allergen: no data (D100) | No allergen information for this item. Please ask staff. · Wine tab: Our wine list and most bar drinks carry no allergen information. Please ask staff. | New (Q58) |
+| Photo hint (D100, D101) | Move the candle over a dish to see it. · Touch: Tap “See the dish” for its photo. | New |
+| Dish viewer (D101) | See the dish · Previous dish · Next dish · Close | New |
+| Menu opening (D101) | Our Food Is Our Culture · Menu · *(the philosophy line from `copy.philosophyShort`)* | Keep (client's words) |
 | Wine notes | Glass prices are for 175 ml (wine) or 125 ml (sparkling). Wines by the glass are also available in 125 ml. All prices include VAT. | Keep |
 | Bar notes | Vodka and Gin Martini are available. · More cocktails are available upon request. · Choice of standard mixer add 50p | Keep |
 | PDF links [367–369] | Menu, Dessert, Wine List | Remove (D15) |

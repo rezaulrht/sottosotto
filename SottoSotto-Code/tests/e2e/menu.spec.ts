@@ -1,8 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import allergenData from '../../data/allergens.json' with { type: 'json' };
 import desserts from '../../data/desserts.json' with { type: 'json' };
 import menu from '../../data/menu.json' with { type: 'json' };
+import site from '../../data/site.json' with { type: 'json' };
 import wine from '../../data/wine.json' with { type: 'json' };
 
 /* M4 Menu page (BUILD_PLAN M4 "done when"). */
@@ -53,65 +54,167 @@ test.describe('tabs', () => {
   }
 });
 
-test.describe('allergens', () => {
-  const toggle = (id: string) => `[data-item="${id}"] details`;
+test.describe('allergens (D100)', () => {
+  const pick = (page: Page, name: string) =>
+    page.locator('#allergens').getByRole('button', { name, exact: true }).click();
+  const lines = (page: Page, id: string) =>
+    page.locator(
+      `[data-item="${id}"] [data-allergen]:visible, [data-item="${id}"] [data-allergen-nodata]:visible`,
+    );
 
-  test('no data shows nothing, never "none"', async ({ page }) => {
+  test('nothing picked: no allergen lines anywhere', async ({ page }) => {
     await page.goto('/menu/');
-    await expect(page.locator(toggle('formaggi-con-marmellata-di-cipolle'))).toHaveCount(0);
+    await expect(page.locator('#allergens')).toBeVisible();
+    await expect(page.locator('[data-allergen]:visible')).toHaveCount(0);
+    await expect(page.locator('[data-allergen-nodata]:visible')).toHaveCount(0);
   });
 
-  test('an empty client list shows the agreed wording (Q35 proposal)', async ({ page }) => {
+  test('a pick marks the dishes in red, with whether they can be made without; nothing is hidden', async ({
+    page,
+  }) => {
     await page.goto('/menu/');
-    for (const id of ['patate-arrosto-al-rosmarino', 'white-garden']) {
-      const details = page.locator(toggle(id));
-      await details.locator('summary').click();
-      await expect(details).toContainText('None of our listed allergens');
-    }
+    const items = await page.locator('[data-candle-item]').count();
+    await pick(page, 'Nuts');
+    await pick(page, 'Garlic/Onion');
+    await expect(page.locator('#allergens').getByRole('button', { name: 'Nuts' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(lines(page, 'portobello-alla-griglia-con-caprino')).toHaveText([
+      'Contains Garlic/Onion · cannot be made without',
+      'Contains Nuts · can be made without',
+    ]);
+    await expect(page.locator('[data-candle-item]')).toHaveCount(items);
+    await expect(page.locator('#allergens [role="status"]')).toContainText('marked in red');
+    // Dessert and Wine repeat what is picked.
+    await expect(page.locator('#dessert')).toContainText('Marked in red: Garlic/Onion, Nuts');
+    await pick(page, 'Clear');
+    await expect(page.locator('[data-allergen]:visible')).toHaveCount(0);
   });
 
-  test('Gelato / Sorbetto shows two labelled sets', async ({ page }) => {
+  test('no data says "please ask staff", never "none" (cheese board; Wine tab once)', async ({
+    page,
+  }) => {
     await page.goto('/menu/');
-    const details = page.locator(toggle('gelato-sorbetto'));
-    await details.locator('summary').click();
-    await expect(details.getByText('Gelato', { exact: true })).toBeVisible();
-    await expect(details.getByText('Sorbetto', { exact: true })).toBeVisible();
-    await expect(details).toContainText('Lactose');
+    await pick(page, 'Lactose');
+    await expect(lines(page, 'formaggi-con-marmellata-di-cipolle')).toHaveText([
+      allergenData.picker.noData,
+    ]);
+    await expect(page.locator(`#${wine.tab.id}`)).toContainText(allergenData.picker.drinksNote);
   });
 
-  test('the three estimated cocktails show nothing (Q29)', async ({ page }) => {
+  test('Gelato / Sorbetto: the line names the variant', async ({ page }) => {
     await page.goto('/menu/');
+    await pick(page, 'Lactose');
+    await expect(lines(page, 'gelato-sorbetto')).toHaveText([
+      'Gelato: contains Lactose · cannot be made without',
+    ]);
+  });
+
+  test('the three estimated cocktails never show a line (Q29)', async ({ page }) => {
+    await page.goto('/menu/');
+    await pick(page, 'Citrus');
+    await expect(lines(page, 'cosmopolitan')).toHaveCount(1); // client data does
     for (const id of ['bellini', 'hugo-spritz', 'aperol-spritz']) {
       await expect(page.locator(`[data-item="${id}"]`)).toHaveCount(1);
-      await expect(page.locator(toggle(id))).toHaveCount(0);
+      await expect(page.locator(`[data-item="${id}"] [data-allergen]`)).toHaveCount(0);
     }
   });
 
-  test('the general note and the key appear once per section', async ({ page }) => {
+  test('the general note appears once per section', async ({ page }) => {
     await page.goto('/menu/');
     for (const id of ['menu', 'dessert', wine.tab.id]) {
       const section = page.locator(`#${id}`);
       await expect(section.getByText(allergenData.generalNote, { exact: true })).toHaveCount(1);
-      await expect(section.getByText(/Allergens: Contains, can be made without/)).toHaveCount(1);
     }
   });
 });
 
+test('opens on the line from Home, word by word', async ({ page }) => {
+  await page.goto('/menu/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Menu' })).toBeVisible();
+  await expect(
+    page.locator('header').filter({ hasText: site.copy.philosophyHeading }),
+  ).toContainText(site.copy.philosophyShort);
+});
+
+test('laptop: two columns; hovering a dish shows its card over the other column (D102)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Fine pointer only');
+  await page.goto('/menu/');
+  await expect(page.locator('[data-candle-ready]')).toHaveCount(1);
+  const first = page.locator('#bruschetta-ai-gamberoni');
+  const second = page.locator('#portobello-alla-griglia-con-caprino');
+  const [a, b] = [await first.boundingBox(), await second.boundingBox()];
+  expect(Math.round(a!.y)).toBe(Math.round(b!.y)); // side by side
+  expect(b!.x).toBeGreaterThan(a!.x + a!.width);
+
+  await second.locator('h4').hover();
+  await expect(second).toHaveAttribute('data-lit', '');
+  const card = page.locator('[data-dish-preview][data-open]');
+  await expect(card).toContainText('Portobello alla griglia con caprino');
+  // Over the left column, kept on screen.
+  await expect
+    .poll(async () => (await card.boundingBox())!.x + (await card.boundingBox())!.width)
+    .toBeLessThanOrEqual(b!.x);
+  const box = (await card.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  await expect(second.getByRole('button', { name: /See the dish/ })).toBeHidden();
+
+  // Away from the dishes, it fades.
+  await page.locator('#allergens').hover();
+  await expect(card).toHaveCount(0);
+});
+
+test('phone: "See the dish" opens the viewer; next, allergens, close (D101)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Touch only');
+  await page.goto('/menu/');
+  await page.locator('#allergens').getByRole('button', { name: 'Nuts', exact: true }).click();
+  const dish = page.locator('#portobello-alla-griglia-con-caprino');
+  await dish.getByRole('button', { name: /See the dish/ }).click();
+  const viewer = page.getByRole('dialog', { name: 'Portobello alla griglia con caprino' });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole('img')).toBeVisible();
+  await expect(viewer).toContainText('Contains Nuts · can be made without');
+  await viewer.getByRole('button', { name: 'Next dish' }).click();
+  await expect(
+    page.getByRole('dialog', { name: 'Calamaretti fritti ai sette sapori' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveAttribute('data-viewer-open');
+});
+
 test('wine price columns line up; "bottle only" where there is no glass price', async ({
   page,
+  isMobile,
 }) => {
   await page.goto(`/menu/#${wine.tab.id}`);
   const rows = page.locator(`[aria-labelledby="wine-${wine.groups[0]!.id}"] li[data-item]`);
+  // On laptops the list runs in two columns (D103): the prices line up within each column.
   const edges = await rows.evaluateAll((lis) =>
     lis.map((li) => {
       const [glass, bottle] = li.querySelectorAll<HTMLElement>(':scope > span:nth-child(2) > span');
-      return [glass!.getBoundingClientRect().right, bottle!.getBoundingClientRect().right];
+      return [
+        Math.round(li.getBoundingClientRect().left),
+        glass!.getBoundingClientRect().right,
+        bottle!.getBoundingClientRect().right,
+      ];
     }),
   );
-  const glassEdges = new Set(edges.map(([g]) => Math.round(g!)));
-  const bottleEdges = new Set(edges.map(([, b]) => Math.round(b!)));
-  expect(glassEdges.size).toBe(1);
-  expect(bottleEdges.size).toBe(1);
+  const columns = new Map<number, Array<number[]>>();
+  for (const e of edges) columns.set(e[0]!, [...(columns.get(e[0]!) ?? []), e]);
+  expect(columns.size).toBe(isMobile ? 1 : 2);
+  for (const col of columns.values()) {
+    expect(new Set(col.map((e) => Math.round(e[1]!))).size).toBe(1);
+    expect(new Set(col.map((e) => Math.round(e[2]!))).size).toBe(1);
+  }
   const wines = (wine.groups as Array<{ wines: Array<{ glass: number | null }> }>).flatMap(
     (g) => g.wines,
   );
@@ -130,13 +233,6 @@ test('keyboard scrolling lights the row in the middle of the screen', async ({
   await page.keyboard.press('PageDown');
   await expect(page.locator('[data-candle-input="keyboard"]')).toHaveCount(1);
   await expect(page.locator(`#${wine.tab.id} [data-candle-item][data-lit]`).first()).toBeVisible();
-  // Focus on an allergen toggle lights its dish too.
-  const summary = page.locator('[data-item="bruschetta-ai-gamberoni"] summary');
-  await summary.focus();
-  await expect(page.locator('[data-item="bruschetta-ai-gamberoni"]')).toHaveAttribute(
-    'data-focus',
-    '',
-  );
 });
 
 test('axe: no accessibility violations on the menu (lit and dim states)', async ({ page }) => {

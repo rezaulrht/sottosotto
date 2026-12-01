@@ -158,17 +158,53 @@ function pointerMode(
 
 function centreMode(root: HTMLElement): () => void {
   const items = Array.from(root.querySelectorAll<HTMLElement>(ITEM));
+  // Only one item is lit: of those in the middle band, the one nearest the middle of the
+  // screen. Two lit at once would show two dish photos on top of each other (D100).
+  const inBand = new Set<HTMLElement>();
+  let lit: HTMLElement | null = null;
+  const pick = () => {
+    const mid = window.innerHeight / 2;
+    let best: HTMLElement | null = null;
+    let bestDist = Infinity;
+    for (const el of inBand) {
+      const r = el.getBoundingClientRect();
+      const dist = Math.abs(r.top + r.height / 2 - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = el;
+      }
+    }
+    if (best === lit) return;
+    lit?.removeAttribute('data-lit');
+    lit = best;
+    lit?.setAttribute('data-lit', '');
+  };
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        (entry.target as HTMLElement).toggleAttribute('data-lit', entry.isIntersecting);
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) inBand.add(el);
+        else inBand.delete(el);
       }
+      pick();
     },
     { rootMargin: '-45% 0px -45% 0px' },
   );
+  // While two items share the band, the nearer one can change without an observer entry.
+  let queued = false;
+  const onScroll = () => {
+    if (inBand.size < 2 || queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      pick();
+    });
+  };
   items.forEach((el) => io.observe(el));
+  window.addEventListener('scroll', onScroll, { passive: true });
   return () => {
     io.disconnect();
+    window.removeEventListener('scroll', onScroll);
     items.forEach((el) => el.removeAttribute('data-lit'));
   };
 }
@@ -261,29 +297,108 @@ export function CandleLight({ children }: { children: ReactNode }) {
       <div ref={flameRef} className={styles.cursor} aria-hidden="true" data-hidden="">
         <div className={styles.glow} />
         <div className={styles.glowHot} />
-        <svg className={styles.candle} viewBox="0 0 16 46">
+        {/* A candle that has burned a while (D105): a melted crater round the wick, an
+            uneven rim, wax running down its sides in drips with rounded ends, and a small
+            pool of set wax at its foot. */}
+        <svg className={styles.candle} viewBox="0 0 20 50">
           <defs>
             <linearGradient id="candle-wax" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#b9b3a8" />
-              <stop offset="0.35" stopColor="#ede8df" />
-              <stop offset="0.7" stopColor="#d9d2c4" />
-              <stop offset="1" stopColor="#8c877e" />
+              <stop offset="0" stopColor="#a9a397" />
+              <stop offset="0.3" stopColor="#ede8df" />
+              <stop offset="0.68" stopColor="#d9d2c4" />
+              <stop offset="1" stopColor="#837e75" />
             </linearGradient>
             <linearGradient id="candle-warm" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#f2c985" stopOpacity="0.55" />
-              <stop offset="0.45" stopColor="#f2c985" stopOpacity="0" />
+              <stop offset="0" stopColor="#f2c985" stopOpacity="0.6" />
+              <stop offset="0.4" stopColor="#f2c985" stopOpacity="0" />
             </linearGradient>
+            <linearGradient id="candle-drip" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#d3cbbd" />
+              <stop offset="0.45" stopColor="#f7f2e9" />
+              <stop offset="1" stopColor="#c9c1b3" />
+            </linearGradient>
+            <radialGradient id="candle-pool" cx="50%" cy="40%" r="60%">
+              <stop offset="0" stopColor="#fff3da" />
+              <stop offset="0.6" stopColor="#f4e2c0" />
+              <stop offset="1" stopColor="#d8cbb4" />
+            </radialGradient>
           </defs>
-          {/* Wax pillar with a soft top, warmed by the flame, and one drip. */}
-          <path d="M2 8.5Q2 6 8 6Q14 6 14 8.5V44Q14 46 8 46Q2 46 2 44Z" fill="url(#candle-wax)" />
-          <path d="M2 8.5Q2 6 8 6Q14 6 14 8.5V44Q14 46 8 46Q2 46 2 44Z" fill="url(#candle-warm)" />
+          {/* Set wax at the foot */}
           <path
-            d="M11.2 7.2Q12.4 7.6 12.3 10.5Q12.2 14 11.3 14.2Q10.4 14 10.5 11Z"
-            fill="#ede8df"
+            d="M1.2 47.2C1.2 45.8 4 45.4 10 45.4C16 45.4 18.8 45.8 18.8 47.2C18.8 48.6 15.6 49 10 49C4.4 49 1.2 48.6 1.2 47.2Z"
+            fill="#cfc7b8"
           />
-          <ellipse cx="8" cy="8.2" rx="5.2" ry="1.6" fill="#f5efe4" />
-          {/* Wick */}
-          <path d="M8 8.2V3.5" stroke="#262422" strokeWidth="1.1" strokeLinecap="round" />
+          <path
+            d="M2.6 46.6Q10 45.6 17.4 46.6"
+            stroke="#f3eee5"
+            strokeWidth="0.5"
+            fill="none"
+            opacity="0.7"
+          />
+          {/* Body with an uneven, melted rim */}
+          <path
+            d="M3 12.5C3 10.6 3.9 9.6 5.2 9.9C6.4 10.2 7.2 11.4 8.6 11.6C10 11.8 11.2 11.1 12.4 10.5C14 9.7 17 9.8 17 12V45.6Q17 47.4 10 47.4Q3 47.4 3 45.6Z"
+            fill="url(#candle-wax)"
+          />
+          <path
+            d="M3 12.5C3 10.6 3.9 9.6 5.2 9.9C6.4 10.2 7.2 11.4 8.6 11.6C10 11.8 11.2 11.1 12.4 10.5C14 9.7 17 9.8 17 12V45.6Q17 47.4 10 47.4Q3 47.4 3 45.6Z"
+            fill="url(#candle-warm)"
+          />
+          {/* The melt pool, lit from above, and the shadow under its lip */}
+          <ellipse cx="10" cy="11.6" rx="5.4" ry="1.25" fill="url(#candle-pool)" />
+          <path
+            d="M4.8 11.9Q10 13.6 15.2 11.9"
+            stroke="#8c877e"
+            strokeWidth="0.6"
+            fill="none"
+            opacity="0.35"
+          />
+          {/* Drips: a long one down the left, two down the front, one over the right edge */}
+          <path
+            d="M3 12.4C2.9 11.1 3.6 10.2 4.8 10.1C5.4 11.4 5.1 14.8 4.9 19C4.8 23.6 5 27.4 4.2 29.4C3.5 30.8 2.6 30.2 2.6 28.6C2.6 25 2.9 18 3 12.4Z"
+            fill="url(#candle-drip)"
+            stroke="#8c877e"
+            strokeOpacity="0.45"
+            strokeWidth="0.35"
+          />
+          <path
+            d="M8.2 11.6C9 11.9 9.9 11.9 10.6 11.6C10.8 13.4 10.6 15.8 9.9 16.6C9.2 17.2 8.5 16.6 8.5 15.6C8.4 14.2 8.4 12.8 8.2 11.6Z"
+            fill="url(#candle-drip)"
+            stroke="#8c877e"
+            strokeOpacity="0.45"
+            strokeWidth="0.35"
+          />
+          <path
+            d="M11.9 10.8C12.4 12.8 12.6 17 12.4 20.8C12.3 22.6 11.4 22.9 11.1 21.6C10.9 19.6 11.4 14.4 11.9 10.8Z"
+            fill="url(#candle-drip)"
+            stroke="#8c877e"
+            strokeOpacity="0.45"
+            strokeWidth="0.35"
+          />
+          <path
+            d="M13.6 10.3C14.8 9.9 16.2 10 17.3 11.2C17.6 12.6 17.4 16 17.4 19.6C17.4 22.4 16.2 22.8 15.6 21.6C15.1 20.4 15.4 17 14.9 14.6C14.6 13 13.9 12.2 13.6 10.3Z"
+            fill="url(#candle-drip)"
+            stroke="#8c877e"
+            strokeOpacity="0.45"
+            strokeWidth="0.35"
+          />
+          <path
+            d="M3.7 12.2C3.8 17 3.7 23.5 3.5 27.6M16.4 12C16.5 15 16.5 18.4 16.3 21"
+            stroke="#fffaf2"
+            strokeWidth="0.45"
+            strokeLinecap="round"
+            fill="none"
+            opacity="0.75"
+          />
+          {/* Wick, bent and charred, with an ember at its tip */}
+          <path
+            d="M10 11.4Q9.6 8.2 10.4 5.2"
+            stroke="#262422"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <circle cx="10.4" cy="5.2" r="0.7" fill="#9a4a18" />
         </svg>
         <div className={styles.flameWrap}>
           <svg className={styles.flame} viewBox="0 0 20 32">

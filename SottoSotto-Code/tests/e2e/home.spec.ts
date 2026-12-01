@@ -6,14 +6,7 @@ import site from '../../data/site.json' with { type: 'json' };
  * phones, no hidden content without JS, resize and back/forward without breakage.
  */
 
-const SECTIONS = [
-  'Our Food Is Our Culture',
-  'Venue',
-  'Sotto Sotto in the news',
-  'Menu',
-  'Wine list',
-  'Reserve your table',
-];
+const SECTIONS = ['Venue', 'Sotto Sotto in the news', 'Menu', 'Wine list', 'Reserve your table'];
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -32,7 +25,8 @@ test.describe('without JavaScript', () => {
     for (const name of SECTIONS) {
       await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
     }
-    await expect(page.getByText(site.copy.philosophyFull[2]!)).toBeVisible();
+    // The philosophy section moved off Home (D103).
+    await expect(page.getByText(site.copy.philosophyFull[2]!)).toHaveCount(0);
     await expect(page.locator('[data-step]')).toHaveCount(4);
     await expect(page.locator('[data-pinned]')).toHaveCount(0);
     for (const link of await page.locator('main a[data-booking]').all()) {
@@ -54,8 +48,8 @@ test.describe('reduced motion', () => {
     await page.goto('/');
     await expect(mode(page)).toHaveAttribute('data-motion-mode', 'reduced');
     await expect(page.locator('[data-pinned]')).toHaveCount(0);
-    await expect(page.locator('#home-philosophy')).toHaveText('Our Food Is Our Culture');
-    await expect(page.locator('#home-philosophy > *')).toHaveCount(0);
+    await expect(page.locator('#home-venue')).toHaveText('Venue');
+    await expect(page.locator('#home-venue > *')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 });

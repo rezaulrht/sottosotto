@@ -1,0 +1,153 @@
+/*
+ * Allergen picker and the red lines under items (D100). Red is never the only signal: every
+ * line says "Contains …" in words, and a picked chip is filled and ticked.
+ */
+
+/* ---- Picker */
+.picker {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-5) 0;
+  border-block: 1px solid var(--color-border);
+  scroll-margin-top: calc(var(--header-h-compact) + 4rem);
+}
+.pickerHead {
+  display: grid;
+  gap: var(--space-2);
+}
+.heading {
+  color: var(--color-accent);
+}
+.explainer {
+  max-width: 80ch;
+  font-size: var(--step-small);
+  color: var(--bone-300);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip,
+.clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  font: inherit;
+  font-size: var(--step-small);
+  line-height: 1.2;
+  border: 1px solid var(--concrete-400);
+  border-radius: 2px;
+  background: rgb(12 11 10 / 0.5);
+  color: var(--bone-100);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+.chip:hover {
+  border-color: var(--bone-300);
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--alert-300);
+  background: rgb(239 123 106 / 0.16);
+}
+/* A tick in front of a picked chip, so the state never rests on colour alone. */
+.chip[aria-pressed='true']::before {
+  content: '';
+  width: 0.35em;
+  height: 0.65em;
+  border-right: 2px solid var(--alert-300);
+  border-bottom: 2px solid var(--alert-300);
+  transform: translateY(-0.1em) rotate(45deg);
+}
+.clear {
+  border-style: dashed;
+  background: transparent;
+  color: var(--bone-300);
+}
+.clear:hover {
+  color: var(--bone-100);
+}
+
+.status {
+  min-height: 1lh;
+  font-size: var(--step-small);
+  color: var(--alert-300);
+}
+
+/* ---- Echo at the top of Dessert and Wine */
+.echo {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  font-size: var(--step-small);
+  color: var(--bone-300);
+}
+.echoLabel {
+  color: var(--alert-300);
+}
+.echo a {
+  color: var(--bone-100);
+}
+.echoNote {
+  color: var(--alert-300);
+}
+
+/* ---- Red lines under an item */
+.lines {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lines li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: var(--step-small);
+  /* Safety information: never dimmed by the candle. */
+  color: var(--alert-300);
+}
+.lines li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--alert-300);
+}
+.lines li[hidden] {
+  display: none;
+}
+.noData {
+  display: none;
+  grid-column: 1 / -1;
+  font-size: var(--step-small);
+  color: var(--alert-300);
+}
+:global([data-allergen-any]) .noData {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lines li:not([hidden]),
+  :global([data-allergen-any]) .noData {
+    animation: line-in 260ms var(--ease-out);
+  }
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25em);
+  }
+}

@@ -21,7 +21,6 @@ test('Home: the index lists the page sections and jumps to one', async ({ page }
   // Raw links: on phones the list is hidden until the Sections button opens it.
   await expect(nav.locator('a')).toHaveText([
     'Welcome',
-    'Our food',
     'Venue',
     'Press',
     'Menu',
@@ -37,12 +36,10 @@ test('Home: the index lists the page sections and jumps to one', async ({ page }
   await expect(nav.locator('a[href="#home-wine"]')).toHaveAttribute('aria-current', 'location');
   // And back up the page.
   await reveal(page, nav);
-  await nav.getByRole('link', { name: 'Our food' }).click();
-  await expect(page.locator('#home-philosophy')).toBeInViewport();
-  await expect(nav.locator('a[href="#home-philosophy"]')).toHaveAttribute(
-    'aria-current',
-    'location',
-  );
+  // (Menu, not Venue: Venue's pinned stairs make the glide's end vary under load.)
+  await nav.getByRole('link', { name: 'Menu' }).click();
+  await expect(page.locator('#home-menu')).toBeInViewport();
+  await expect(nav.locator('a[href="#home-menu"]')).toHaveAttribute('aria-current', 'location');
 });
 
 test('Menu: one index entry per course and drinks group', async ({ page }) => {

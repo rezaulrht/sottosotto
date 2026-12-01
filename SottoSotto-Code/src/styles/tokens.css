@@ -19,6 +19,8 @@
   --amber-500: #e3a54b;
   --amber-300: #f2c985;
   --amber-700: #8a5a1c;
+  /* Allergen marks on the menu (D100): a warm red that passes AA on every dark surface. */
+  --alert-300: #ef7b6a;
 
   /* Roles */
   --color-bg: var(--ink-900);

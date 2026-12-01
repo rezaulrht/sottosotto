@@ -14,7 +14,6 @@ export interface SectionLink {
 /** Home (PAGES.md order). */
 export const homeSections: SectionLink[] = [
   { id: 'home-title', label: 'Welcome' },
-  { id: 'home-philosophy', label: 'Our food' },
   { id: 'home-venue', label: 'Venue' },
   { id: 'home-press', label: 'Press' },
   { id: 'home-menu', label: 'Menu' },

@@ -186,6 +186,11 @@ export const siteSchema = z.strictObject({
       src: nonEmpty.nullable(),
       poster: nonEmpty.nullable(),
     }),
+    /** Behind the Menu page's opening (D106): the dish-photo loop that was the first hero (D51). */
+    menuVideo: z.strictObject({
+      src: nonEmpty,
+      poster: nonEmpty,
+    }),
     findUsVideo: z.strictObject({
       mock: z.boolean().optional(),
       src: nonEmpty.nullable(),
@@ -203,8 +208,18 @@ export const allergensSchema = z.strictObject({
   key: z.strictObject({
     contains: z.strictObject({ mark: nonEmpty, label: nonEmpty }),
     canBeOmitted: z.strictObject({ mark: nonEmpty, label: nonEmpty }),
+    cannotBeOmitted: z.strictObject({ mark: nonEmpty, label: nonEmpty }),
   }),
   generalNote: nonEmpty,
+  picker: z.strictObject({
+    heading: nonEmpty,
+    explainer: nonEmpty,
+    clear: nonEmpty,
+    noData: nonEmpty,
+    drinksNote: nonEmpty,
+    echo: nonEmpty,
+    change: nonEmpty,
+  }),
   itemSchema: z.record(z.string(), z.string()),
 });
 

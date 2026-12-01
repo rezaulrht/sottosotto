@@ -1,0 +1,295 @@
+/*
+ * Dish viewer (D101). Phones: a sheet that rises from the bottom edge, photo first.
+ * Tablets: a card in the middle of the screen. Transform and opacity only; the open and
+ * close transitions use @starting-style and allow-discrete (instant where unsupported).
+ */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  overflow: hidden;
+}
+.dialog[open] {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+}
+.dialog::backdrop {
+  background: rgb(12 11 10 / 0.74);
+  backdrop-filter: blur(6px);
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-height: 94svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ink-900);
+  border-top: 1px solid rgb(242 201 133 / 0.22);
+  box-shadow: 0 -24px 60px -20px rgb(0 0 0 / 0.9);
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  touch-action: pan-y;
+}
+.sheet[data-dragging] {
+  transition: none !important;
+}
+
+/* The grip says "this can be pulled down". */
+.grip {
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  z-index: 2;
+  width: 2.5rem;
+  height: 4px;
+  margin-left: -1.25rem;
+  border-radius: 2px;
+  background: rgb(237 232 223 / 0.55);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-height: 58svh;
+  width: 100%;
+  overflow: clip;
+}
+.photo :is(picture, img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The photo's foot runs into the sheet. */
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(to top, var(--ink-900), transparent);
+  pointer-events: none;
+}
+
+.text {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  margin-top: calc(-1 * var(--space-7));
+  padding: 0 var(--margin);
+}
+.course {
+  color: var(--color-accent);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+.name {
+  font-size: var(--step-h3);
+  line-height: var(--leading-h3);
+}
+.price {
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-accent);
+}
+.description {
+  color: var(--bone-300);
+}
+.lines {
+  display: grid;
+  gap: 0.15rem;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-small);
+  color: var(--alert-300);
+}
+.lines li::before {
+  content: '● ';
+  font-size: 0.6em;
+  vertical-align: 0.2em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--margin) 0;
+  border-top: 1px solid var(--color-border);
+}
+.count {
+  font-family: var(--font-label);
+  font-size: var(--step-label);
+  letter-spacing: var(--tracking-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-500);
+}
+.step,
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--concrete-400);
+  border-radius: 50%;
+  background: rgb(12 11 10 / 0.6);
+  color: var(--bone-100);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.step:active,
+.close:active {
+  transform: scale(0.94);
+}
+.close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 2;
+  backdrop-filter: blur(4px);
+}
+/* An × drawn with two hairlines. */
+.close span,
+.close span::before {
+  display: block;
+  width: 1rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.close span::before {
+  content: '';
+  transform: rotate(90deg);
+}
+
+/* Tablets: a card in the middle of the screen. */
+@media (min-width: 48em) {
+  .dialog[open] {
+    align-items: center;
+  }
+  .sheet {
+    width: min(36rem, calc(100% - 2 * var(--margin)));
+    max-height: 90svh;
+    border: 1px solid rgb(242 201 133 / 0.22);
+    border-radius: 2px;
+  }
+  .grip {
+    display: none;
+  }
+}
+
+/* ---- Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .dialog,
+  .dialog::backdrop {
+    transition:
+      display 420ms allow-discrete,
+      overlay 420ms allow-discrete,
+      opacity 420ms var(--ease-out);
+    opacity: 0;
+  }
+  .dialog[open],
+  .dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* The sheet rises from the bottom edge (the card on tablets settles up and in). */
+  .sheet {
+    transition: transform 520ms var(--ease-out);
+    transform: translateY(100%);
+  }
+  .dialog[open] .sheet {
+    transform: none;
+  }
+  @starting-style {
+    .dialog[open] .sheet {
+      transform: translateY(100%);
+    }
+  }
+  @media (min-width: 48em) {
+    .sheet {
+      transform: translateY(2rem) scale(0.96);
+    }
+    @starting-style {
+      .dialog[open] .sheet {
+        transform: translateY(2rem) scale(0.96);
+      }
+    }
+  }
+
+  /* Each dish arrives: the photo settles from a slight zoom, the words rise in turn;
+     from the side it was swiped from. */
+  .slide .photo :is(picture) {
+    animation: plate 900ms var(--ease-out) both;
+  }
+  .slide .text > * {
+    animation: rise 560ms var(--ease-out) both;
+  }
+  .slide .text > :nth-child(1) {
+    animation-delay: 120ms;
+  }
+  .slide .text > :nth-child(2) {
+    animation-delay: 180ms;
+  }
+  .slide .text > :nth-child(3) {
+    animation-delay: 240ms;
+  }
+  .slide .text > :nth-child(4) {
+    animation-delay: 300ms;
+  }
+  .slide[data-dir='next'] {
+    animation: from-right 460ms var(--ease-out) both;
+  }
+  .slide[data-dir='prev'] {
+    animation: from-left 460ms var(--ease-out) both;
+  }
+}
+@keyframes plate {
+  from {
+    transform: scale(1.1);
+    opacity: 0.3;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+@keyframes from-right {
+  from {
+    transform: translateX(2.5rem);
+    opacity: 0;
+  }
+}
+@keyframes from-left {
+  from {
+    transform: translateX(-2.5rem);
+    opacity: 0;
+  }
+}
+
+/* The page stays still behind the viewer. */
+:global(html[data-viewer-open]) {
+  overflow: hidden;
+}

@@ -4,7 +4,7 @@
 
 The site cannot go live until both lists are empty: the production build refuses to run while any value below is flagged. Staging shows the same count in the corner badge (**40** values today).
 
-## 1. Questions that block launch (24)
+## 1. Questions that block launch (25)
 
 | # | Question |
 |---|---|
@@ -32,6 +32,7 @@ The site cannot go live until both lists are empty: the production build refuses
 | Q54 | The press pages look digitally restored, and the FOUR Bath page's small text is garbled. Can you send the original scans or photos of the cuttings? |
 | Q56 | The hero film opens on two guests reading the menu board (from behind). Have they agreed to appear on the website? |
 | Q57 | Above the press film we now name the national papers that featured you: "The Daily Telegraph · The Week · The Sun on Sunday" (D93). Are you happy for these names to be shown together like this? |
+| Q58 | Wording of the new allergen picker on the Menu page (D100): "Tap any that affect you. Every dish that contains them is marked in red, and the menu stays complete.", the red lines "Contains Nuts · can be made without" / "… · cannot be made without", "No allergen information for this item. Please ask staff." and, on the Wine tab, "Our wine list and most bar drinks carry no allergen information. Please ask staff." Please approve or edit. |
 
 ## 2. Content to replace or confirm (40)
 

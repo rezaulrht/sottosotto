@@ -13,61 +13,6 @@ import type { ManifestEntry } from '@/content/schemas';
 import styles from './HomeSections.module.css';
 import { WineRack, type RackGroup } from './WineRack';
 
-/* ---- 2. Philosophy: an editorial spread (heading and photo, then the words) */
-
-/** A dish photo beside the philosophy text: local seafood, Italian pasta. */
-const PHILOSOPHY_IMAGE = 'linguine-con-gamberi';
-
-/** Sets the Italian word in the copy ('Sapori') apart, without changing the text. */
-function withSapori(text: string) {
-  const parts = text.split(/('Sapori')/);
-  return parts.map((part, i) =>
-    part === "'Sapori'" ? (
-      <em key={i} className={styles.sapori}>
-        {part}
-      </em>
-    ) : (
-      part
-    ),
-  );
-}
-
-export function Philosophy() {
-  const { copy } = site;
-  const [lead, ...rest] = copy.philosophyFull;
-  const image = imageFor(PHILOSOPHY_IMAGE);
-  return (
-    <section className={styles.philosophy} aria-labelledby="home-philosophy">
-      <div className={`container ${styles.philosophyGrid}`}>
-        <div className={styles.philosophyAside}>
-          {/* Phones held upright only (D91): the hero's Roman Baths line, moved here. */}
-          <p className={styles.philosophyWhere}>{copy.homeIntro}</p>
-          <h2 id="home-philosophy" className={styles.philosophyHeading} data-effect="reveal-lines">
-            {copy.philosophyHeading}
-          </h2>
-          {image ? (
-            <div className={styles.philosophyPhoto} data-effect="image-unmask">
-              <Picture image={image} alt="" sizes="(min-width: 64em) 36vw, 100vw" />
-            </div>
-          ) : null}
-        </div>
-        <div className={styles.philosophyBody}>
-          <p className={styles.philosophyLead}>{lead}</p>
-          <div className={styles.philosophyRest}>
-            {rest.map((p) => (
-              <p key={p}>{withSapori(p)}</p>
-            ))}
-          </div>
-          <div className={styles.bookingLead}>
-            <p>{copy.bookingNote}</p>
-            <BookButton variant="outline" />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---- 3. Venue teaser: the stair descent (shared with the Venue page) */
 
 export function VenueDescent() {

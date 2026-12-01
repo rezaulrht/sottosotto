@@ -30,7 +30,7 @@ Route names are a proposal. Copy for every section is in `CONTENT.md`; business 
 | # | Section | Spec | Content source |
 |---|---|---|---|
 | 1 | Hero | Full-screen muted looping video, dark overlay (about 50–60% opacity), faint grain on top. Short headline with the name and "Italian Restaurant in Bath". Slowly rotating circular "Book a table" badge with the logo's grapes at its centre, opening the modal. Today's hours beside the Book button as a typographic block (D82). Poster image loads first and replaces the video on slow connections or reduced motion. | `site.json` name, tagline, hours. Video and poster: placeholder. |
-| 2 | Philosophy | Editorial spread (D68): the heading and a dish photo on one side; the first paragraph set as a statement with an amber rule, the other two as reading text, with 'Sapori' set in italic amber. "Booking is strongly recommended" leads into a booking button. | `site.json` `copy.philosophyFull`, `copy.bookingNote` |
+| 2 | ~~Philosophy~~ | Removed from Home (D103). Its heading and first line open the Menu page (D101); paragraphs 2 and 3 are kept in `site.json` but not shown. | — |
 | 3 | Venue teaser | Pinned section. Venue photos slide past step by step as you scroll, getting darker and warmer, like descending the stairs. Ends with a "Step inside" link to Venue. Phones (D68): heading and link first, then the photos as a sideways swipe row. | `venue.json` `descent` (client photos, D76) |
 | 4 | Press | The client's newspaper film (D73): each of the 9 pages flies in, zooms, and an amber square rings its Sotto Sotto part under a big headline; "Read this page" opens the reader. One screen tall; reduced motion: still pages. | `press.json` (toConfirm), `site.json` `copy.press` |
 | 4b | Menu | A strip of four course panels with photos, each opening its part of the Menu page; the open panel lists its first dishes and dish count; "See the full menu" (D74). Phones: a swipe row. | `menu.json`, `desserts.json`, image manifest |
@@ -74,16 +74,19 @@ The page reads like a slow walk through the space.
 | Behaviour | Spec |
 |---|---|
 | Page tone | Dimmed, not black: about 25–35% brightness, so everything stays readable. |
-| Candle cursor (desktop) | The pointer becomes a small candle flame with a warm glow. Hovering a dish plays a small spark animation, the dish brightens to full, and a soft pool of light spreads around it. Everything else stays dim. |
-| Touch devices | The dish in the middle of the screen lights up as you scroll. |
+| Opening (D105) | Centred like a printed menu's cover: eyebrow "Our Food Is Our Culture", a large "Menu", the client's simplicity line between gold hairlines drawing out from a ✦. Behind it the dish-photo loop (D106), slowed (0.6×) and faint, dark in the middle, stronger at the sides; no pause button. The candle starts here. Static with reduced motion (poster only). |
+| Text first (D100) | The menu reads like the printed one: same order and words, name and price on one line, the description under it. No photo grid. |
+| Laptop layout (D102, D103) | Each course, and every wine and bar list, in two columns, row by row in menu order; price labels over each column. Descriptions run the full width of their column. Dishes surface as they reach the screen. |
+| Candle cursor (desktop) | The pointer becomes a small candle flame with a warm glow. Hovering a dish plays a small spark animation, the dish brightens to full, and a card (photo, course, name, price, description, picked allergen lines) appears over the other column, level with it; it glides to the next dish and fades when the pointer leaves the dishes. No click. Hint: "Move the candle over a dish to see it." |
+| Touch devices (D101) | The one dish nearest the middle of the screen lights up as you scroll. Each dish with a photo has a "See the dish" button (thumbnail and words) that opens a viewer: a sheet from the bottom on phones, a card on tablets, with the photo, course, name, price, description and picked allergen lines; swipe or arrows for the next dish, swipe down, × or a tap outside to close. |
 | Keyboard | Dishes light up on focus. |
-| Reduced motion | Dishes at full brightness, no flicker. |
+| Reduced motion | Dishes at full brightness, no flicker; with a mouse, a dish shows its photo on hover, without movement. |
 | Sections | Three, with a sticky tab bar: Menu · Dessert · Wine. Tabs scroll to sections and update the URL (e.g. `/menu#dessert`) so links can be shared. |
 | Wine tab label | Read from `wine.json` `tab.label` (currently "Wine"). Renaming it to "Drinks" changes only that label; the id and the `#wine` hash stay the same (D19). |
 
 | Section | Layout | Data |
 |---|---|---|
-| Menu | Each item: photo, Italian name, English description, price, markers (v) vegetarian and (n) contains nuts, allergens. Grouped by the menu's own sections: A per cominciare, I farinacei, Le specialità, I contorni. Side dishes are text-only for now. | `menu.json` |
+| Menu | Each item: Italian name, English description, price, markers (v) vegetarian and (n) contains nuts; its photo shows under the candle. Grouped by the menu's own sections: A per cominciare, I farinacei, Le specialità, I contorni. Side dishes are text-only for now. | `menu.json` |
 | Dessert | Same item layout. Groups: Peccati di gola, Formaggi. | `desserts.json` |
 | Wine: wine list | Text only, typographic. Grouped by type (White & Rosé, Red, Prosecco & Champagne). Producer, region, vintage where given, tasting note, glass and bottle prices in aligned columns; "bottle only" where there is no glass price. Rows light up under the candle too. Optional filter by type. | `wine.json` `groups` |
 | Wine: bar menu | Follows the wine list on the same tab, same typographic treatment, text only. Sections in order: Martinis, Longs, Shorts, Sparkling cocktails, Beer & cider, Mineral water & juices, Spirits, Coffee & tea, Special coffees, Liqueurs. Prosecco & Champagne is not repeated. | `wine.json` `drinks` |
@@ -99,20 +102,20 @@ The page reads like a slow walk through the space.
 
 If the optional type filter is built, it covers the bar sections too (e.g. Wine · Cocktails · Beer & soft drinks · Spirits & liqueurs · Coffee). Grouping is a proposal.
 
-**Allergens (D20, D21)**
+**Allergens (D20, D21, D100)**
 
 | Rule | Spec |
 |---|---|
-| Categories and key | Read from `allergens.json`. Use the client's 14 categories exactly, in their order. Never add, rename or infer. |
-| Item display | Quiet, not competing with the candle effect: a small "Allergens" toggle under the description that expands to small labels. Labels stay readable when the item is dim (secondary text colour, never dimmed below AA). |
-| Two kinds of label | "Contains" (client's x) and "Can be made without" (client's x\*). Shown with a mark or a separate line, not by colour alone. |
-| Key | Shown once per section, next to the (v)/(n) legend. |
-| `allergens: []` from the client | Proposal: "None of our listed allergens". Wording to be agreed (Q35). |
-| No data (`allergens: null`) | Show nothing. Never show "none" or "allergen-free". |
-| Variants | Gelato / Sorbetto shows two sets inside the one item: "Gelato: Lactose" and "Sorbetto: none of our listed allergens". |
-| Estimated (`allergenSource: "estimated"`) | Bellini, Hugo Spritz, Aperol Spritz. Proposal: do not publish until the client confirms; until then, show nothing (Q29). |
-| General note | "Guests are asked to tell staff about any allergies or intolerances in advance." Shown once at the top of the Menu, Dessert and Wine sections, and near every allergen key. Exact wording pending (Q12). |
-| Touch and keyboard | The toggle is a real button, at least 44 px tall, reachable by keyboard, and opening it lights the item. |
+| Categories | Read from `allergens.json`. Use the client's 14 categories exactly, in their order. Never add, rename or infer. |
+| Picker | Under the general note at the top of Menu: "Allergens", one line on how it works, and a button per category. Pick one or several; "Clear" resets. Nothing picked by default. The choice is kept for the visit (sessionStorage). Dessert and Wine repeat it ("Marked in red: Nuts · Change"). |
+| Red lines | With nothing picked, no allergen text shows on any item. For each picked allergen an item contains, a red line under its description: "Contains Nuts · can be made without" (client's x\*) or "Contains Garlic/Onion · cannot be made without" (client's x). Words, not colour alone. Nothing is hidden or filtered. |
+| `allergens: []` from the client | No line (the item has none of the client's allergens). |
+| No data (`allergens: null`) | Food (the cheese board): "No allergen information for this item. Please ask staff." while anything is picked. Never "none" or "allergen-free". |
+| Wine tab | Wines and most bar drinks have no data: one line at the top of the tab while anything is picked, "Our wine list and most bar drinks carry no allergen information. Please ask staff." Drinks on the client's bar form get red lines like food. |
+| Variants | Gelato / Sorbetto: the line names the variant, "Gelato: contains Lactose · cannot be made without". |
+| Estimated (`allergenSource: "estimated"`) | Bellini, Hugo Spritz, Aperol Spritz: treated as no data, never shown (Q29). |
+| General note | "Guests are asked to tell staff about any allergies or intolerances in advance." Shown once at the top of the Menu, Dessert and Wine sections. Exact wording pending (Q12). |
+| Touch and keyboard | Real buttons (`aria-pressed`), 40 px tall, a tick on picked ones; a status line says how many items are marked. |
 
 - Legend for (v) and (n) is shown once per section.
 - Wine notes (glass sizes, VAT) are shown with the wine list.
