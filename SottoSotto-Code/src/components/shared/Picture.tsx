@@ -34,7 +34,14 @@ export function Picture({
     // The blurred placeholder sits on the <picture>, so the photo can fade in over it (D108).
     <picture
       className={[styles.picture, className].filter(Boolean).join(' ')}
-      style={{ backgroundImage: `url("${image.lqip}")` }}
+      // Inline, all four: a class's `background` shorthand (the hero poster's) would reset
+      // the size and repeat and tile the 24 px placeholder across the screen.
+      style={{
+        backgroundImage: `url("${image.lqip}")`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+      }}
     >
       {portrait && portraitMedia ? (
         <>

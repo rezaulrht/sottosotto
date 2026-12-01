@@ -244,6 +244,17 @@
         gap: var(--space-5);
       }
     }
+    /* Tablets and laptops (D111): the line and door centre in the stone below the strip of
+       street overhead (its last 20%), and the door is capped by height, so its arch never
+       rises into the street or its credit on a short screen. */
+    @media (min-width: 48em) {
+      .stairsStage {
+        padding-top: calc(20svh + var(--space-5));
+      }
+      .stairsDoor {
+        width: min(26vw, 24rem, 44svh);
+      }
+    }
     /* The door rises from below and comes up to full size as the last line lands. */
     .stairsDoor {
       animation: door-rises linear both;
