@@ -327,6 +327,16 @@
      covers the top of the footer. clip (not hidden) so the stone can still stick. */
   overflow: clip;
 }
+/* The stone fades into the footer's colour at the foot of the page (D98). */
+.vault::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: min(28rem, 60svh);
+  background: linear-gradient(to bottom, transparent, var(--color-surface) 92%);
+  pointer-events: none;
+}
 .vaultStone {
   position: sticky;
   top: 0;

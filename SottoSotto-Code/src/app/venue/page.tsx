@@ -205,7 +205,8 @@ export default function VenuePage() {
       </div>
 
       {/* 4. The vault: the stone wall stays behind everything below. */}
-      <div className={styles.vault}>
+      {/* Meets the footer (D98): no gap, and the stone fades into it. */}
+      <div className={styles.vault} data-meets-footer="">
         {stone ? (
           <div className={styles.vaultStone} aria-hidden="true">
             <Picture image={stone} alt="" sizes="100vw" />
