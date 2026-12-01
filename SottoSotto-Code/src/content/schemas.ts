@@ -104,6 +104,8 @@ export const siteSchema = z.strictObject({
         ...flagged,
       }),
     ),
+    /** The current site's line on closed days, shown wherever hours are (D117). */
+    closedNote: z.strictObject({ text: nonEmpty, ...flagged }),
   }),
   contact: z.strictObject({
     phone: nonEmpty,

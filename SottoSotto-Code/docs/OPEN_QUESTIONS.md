@@ -10,10 +10,10 @@ Last updated 2026-11-14 (Update 1). Answered and removed: Q35 (an item with none
 
 | # | Question | Why it matters | Blocks |
 |---|---|---|---|
-| Q1 | Are the phone number (01225 330236) and the info@ and careers@ emails current? They are placeholders from the current site. (Address is 12 North Parade, Bath BA2 4AL on the client's instruction, D95; map pin from D81.) | Footer, Find Us, map, careers, search listings | Launch |
+| Q1 | Are the phone number (01225 330236) and the info@ and careers@ emails current? They are placeholders from the current site. (Address is 12a North Parade, Bath BA2 4AL on the client's instruction, D95; map pin from D81.) | Footer, Find Us, map, careers, search listings | Launch |
 | Q13 | Are 14:00 and 22:00 last orders or closing times? The old meta text said "last orders 2pm and 10pm" with closing at 2.30 and 10.30. | Wording of hours and the "Open today" chip | Launch |
 | Q14 | Holiday closures. The Christmas Day and 1–14 January closures are mock placeholders from the old footer. What are the real ones (bank holidays too)? | Hours chip must not say "Open today" on a closed day | Launch |
-| Q10 | Which social accounts are current? Facebook and Twitter links are mock (from the old site, not checked). Is there an Instagram account to link (link only, no feed)? | Footer links | Launch |
+| Q10 | Which social accounts are current? Facebook and X (formerly Twitter, D117) links are mock (from the old site, not checked). Is there an Instagram account to link (link only, no feed)? | Footer links | Launch |
 | Q12 | Exact wording of the allergy note and the sourcing note on the printed menu. We hold paraphrases only. | Menu, Dessert and Wine sections | Launch |
 | Q15 | What is the 125 ml price for still wines by the glass? The list says 125 ml is available but gives no price. | Wine list | No (can show the note only) |
 | Q27 | Are the dessert and cheese prices still right? They come from the old website PDF; they are not on the November 2026 menu. | Prices shown on the Dessert section | Launch |

@@ -1,4 +1,4 @@
-import { AllergenEcho, AllergenPicker } from '@/components/menu/AllergenPicker';
+import { AllergenEcho, AllergenPicker, AllergenSummary } from '@/components/menu/AllergenPicker';
 import { AllergenLines } from '@/components/menu/AllergenLines';
 import { CandleLight } from '@/components/menu/CandleLight';
 import { DishPreview } from '@/components/menu/DishPreview';
@@ -264,7 +264,9 @@ export default function MenuPage() {
               { id: 'dessert', label: 'Dessert' },
               { id: wine.tab.id, label: wine.tab.label },
             ]}
-          />
+          >
+            <AllergenSummary categories={CATEGORIES} copy={allergens.picker} />
+          </SectionTabs>
 
           <section id="menu" className={styles.menuSection} aria-labelledby="menu-heading">
             {/* The page title above already says "Menu"; the tab's heading is for screen readers. */}

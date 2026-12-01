@@ -1,13 +1,28 @@
 import Link from 'next/link';
 import { site } from '@/content';
 import { CookieSettingsButton } from '@/consent/CookieSettingsButton';
-import { capitalise, weeklySummary } from '@/lib/hours';
+import {
+  ClockIcon,
+  EnvelopeSimpleIcon,
+  FacebookLogoIcon,
+  MapPinIcon,
+  XLogoIcon,
+} from '@phosphor-icons/react/dist/ssr';
+import { weeklySummary } from '@/lib/hours';
+import { OpenNow } from './OpenNow';
 import styles from './Footer.module.css';
 
 /**
- * Philosophy line, hours, address, phone, info@, privacy, social (D10).
+ * Philosophy line, hours, address, phone, info@, privacy, social (D10). Today's state
+ * under the hours; links draw a gold underline (D116); icons for the socials (D117).
  * No careers link (D2). Every value comes from site.json.
  */
+/** The socials the footer knows, with their marks (D117: Twitter is now X). */
+const SOCIAL: Record<string, { name: string; Icon: typeof FacebookLogoIcon }> = {
+  facebook: { name: 'Facebook', Icon: FacebookLogoIcon },
+  x: { name: 'X', Icon: XLogoIcon },
+};
+
 export function Footer() {
   const { address, contact, copy, hours, social } = site;
   return (
@@ -24,6 +39,7 @@ export function Footer() {
 
         <section aria-labelledby="footer-hours">
           <h2 id="footer-hours" className={`label ${styles.heading}`}>
+            <ClockIcon className={styles.headingIcon} weight="light" aria-hidden="true" />
             Hours
           </h2>
           <dl className={styles.hours}>
@@ -34,10 +50,12 @@ export function Footer() {
               </div>
             ))}
           </dl>
+          <OpenNow hours={hours} />
         </section>
 
         <section aria-labelledby="footer-visit">
           <h2 id="footer-visit" className={`label ${styles.heading}`}>
+            <MapPinIcon className={styles.headingIcon} weight="light" aria-hidden="true" />
             Visit
           </h2>
           <address className={styles.address}>
@@ -49,6 +67,7 @@ export function Footer() {
 
         <section aria-labelledby="footer-contact">
           <h2 id="footer-contact" className={`label ${styles.heading}`}>
+            <EnvelopeSimpleIcon className={styles.headingIcon} weight="light" aria-hidden="true" />
             Contact
           </h2>
           <ul className={styles.list}>
@@ -65,13 +84,25 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <ul className={styles.inline}>
-            {social.map((s) => (
-              <li key={s.platform}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer">
-                  {capitalise(s.platform)}
-                </a>
-              </li>
-            ))}
+            {social.map((s) => {
+              const brand = SOCIAL[s.platform];
+              if (!brand) return null;
+              const { Icon, name } = brand;
+              return (
+                <li key={s.platform}>
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.social}
+                  >
+                    <Icon className={styles.socialIcon} weight="regular" aria-hidden="true" />
+                    {name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <ul className={styles.inline}>
             <li>

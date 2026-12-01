@@ -6,6 +6,7 @@ import { VideoBackground } from '@/components/home/VideoBackground';
 import { pageMetadata, site, videoFor } from '@/content';
 import mapData from '@/content/map.json';
 import { isProduction } from '@/lib/env';
+import { ClosedNote } from '@/components/global/ClosedNote';
 import { directionsUrl } from '@/lib/prices';
 import { MotionScope } from '@/motion/MotionScope';
 import { walksMap } from '@/lib/walks';
@@ -78,9 +79,10 @@ export default function FindUsPage() {
               <address>
                 {address.line1}, {address.city} {address.postcode}
               </address>
+              <ClosedNote />
               <a
                 href={directionsUrl(geo.lat, geo.lng)}
-                className={outlineButton}
+                className={`${outlineButton} ${landing.directions}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

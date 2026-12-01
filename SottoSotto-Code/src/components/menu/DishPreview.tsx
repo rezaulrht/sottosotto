@@ -87,16 +87,22 @@ export function DishPreview({ dishes }: { dishes: ViewerDish[] }) {
       let hide = 0;
       let queued = false;
 
-      const point = (target: Element | null) => {
+      const close = () => {
+        window.clearTimeout(hide);
+        rowRef.current = null;
+        shownRef.current = false;
+        setOpen(false);
+      };
+
+      /** `now`: close at once (no grace for crossing a gap between dishes). */
+      const point = (target: Element | null, now = false) => {
         const row = target?.closest<HTMLElement>(ROW) ?? null;
         if (row === rowRef.current) return;
         if (!row) {
+          if (!rowRef.current) return;
           window.clearTimeout(hide);
-          hide = window.setTimeout(() => {
-            rowRef.current = null;
-            shownRef.current = false;
-            setOpen(false);
-          }, HIDE_DELAY);
+          if (now) close();
+          else hide = window.setTimeout(close, HIDE_DELAY);
           return;
         }
         window.clearTimeout(hide);
@@ -119,28 +125,48 @@ export function DishPreview({ dishes }: { dishes: ViewerDish[] }) {
         py = e.clientY;
         point(e.target as Element);
       };
-      const onLeave = () => point(null);
-      // The card is fixed: when the page scrolls under a still pointer, follow what is there now.
+      // The pointer left the page (to the scrollbar, the browser's edge, another window):
+      // nothing is under it any more, and no moves will come to say so (D117).
+      const onOut = (e: MouseEvent) => {
+        if (e.relatedTarget) return;
+        px = -1;
+        point(null, true);
+      };
+      const onBlur = () => {
+        px = -1;
+        point(null, true);
+      };
+      // A press anywhere but on a dish closes it too.
+      const onDown = (e: PointerEvent) => {
+        if (!(e.target as Element | null)?.closest(ROW)) point(null, true);
+      };
+      // The card is fixed: when the page scrolls under a still pointer, follow what is there
+      // now, at once (a fast scroll must not leave a dish's card behind, D117).
       const onScroll = () => {
-        if (px < 0 || queued) return;
+        if (queued) return;
         queued = true;
         requestAnimationFrame(() => {
           queued = false;
-          point(document.elementFromPoint(px, py));
+          if (px < 0) {
+            point(null, true);
+            return;
+          }
+          point(document.elementFromPoint(px, py), true);
           if (rowRef.current) place();
         });
       };
       document.addEventListener('pointermove', onMove, { passive: true });
-      document.documentElement.addEventListener('pointerleave', onLeave);
+      document.addEventListener('mouseout', onOut);
+      document.addEventListener('pointerdown', onDown, true);
+      window.addEventListener('blur', onBlur);
       window.addEventListener('scroll', onScroll, { passive: true });
       return () => {
-        window.clearTimeout(hide);
         document.removeEventListener('pointermove', onMove);
-        document.documentElement.removeEventListener('pointerleave', onLeave);
+        document.removeEventListener('mouseout', onOut);
+        document.removeEventListener('pointerdown', onDown, true);
+        window.removeEventListener('blur', onBlur);
         window.removeEventListener('scroll', onScroll);
-        rowRef.current = null;
-        shownRef.current = false;
-        setOpen(false);
+        close();
       };
     };
 

@@ -49,7 +49,9 @@ export function CookieBanner({
     };
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const handle = idle(check);
+    // Within 2 s even on a busy page (D117): a page that is never idle must not hold back
+    // the banner, or analytics a visitor has already accepted.
+    const handle = idle(check, { timeout: 2000 });
 
     const reopen = () => {
       returnTo.current =

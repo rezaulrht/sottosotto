@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, type MouseEvent } from 'react';
+import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import type { SectionLink } from '@/lib/sections';
 import { scrollToSection } from '@/motion/scroll-to';
 import { useActiveSection } from './useActiveSection';
@@ -20,6 +20,7 @@ export function SectionTabs({
   className,
   navClassName,
   indicatorClassName,
+  children,
 }: {
   tabs: SectionLink[];
   label: string;
@@ -28,6 +29,8 @@ export function SectionTabs({
   navClassName?: string;
   /** Styles the sliding underline; without it there is none. */
   indicatorClassName?: string;
+  /** Pinned with the tabs, under them (the Menu's allergen summary, D116). */
+  children?: ReactNode;
 }) {
   const active = useActiveSection(tabs.map((t) => t.id));
   const listRef = useRef<HTMLUListElement>(null);
@@ -92,6 +95,7 @@ export function SectionTabs({
           <li ref={barRef} className={indicatorClassName} aria-hidden="true" />
         ) : null}
       </ul>
+      {children}
     </nav>
   );
 }

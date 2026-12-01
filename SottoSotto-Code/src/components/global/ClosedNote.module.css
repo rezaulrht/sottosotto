@@ -1,0 +1,16 @@
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--step-small);
+  line-height: 1.45;
+  color: var(--bone-300);
+}
+.icon {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.1em;
+  color: var(--color-accent);
+}

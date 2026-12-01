@@ -35,6 +35,9 @@
 }
 
 .heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin-bottom: var(--space-3);
   color: var(--color-accent);
   font-family: var(--font-label);
@@ -86,6 +89,47 @@
 }
 .footer a:hover {
   color: var(--color-accent);
+}
+/* With a mouse (D116): a gold underline draws in from the left instead of the plain one. */
+@media (hover: hover) and (pointer: fine) {
+  .grid a:not(:has(img)),
+  .bottom a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    transition:
+      background-size 300ms var(--ease-out),
+      color var(--dur-micro) var(--ease-out);
+  }
+  .grid a:not(:has(img)):hover,
+  .bottom a:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Today's state under the hours (D116), plain text (D117). */
+.today {
+  min-height: 1.5em;
+  margin-top: var(--space-3);
+}
+.todayIn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--bone-300);
+}
+.todayIn[data-open] {
+  color: var(--amber-300);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .todayIn {
+    animation: today-in 500ms var(--ease-out) both;
+  }
+}
+@keyframes today-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3rem);
+  }
 }
 .inline a {
   display: inline-flex;
@@ -139,4 +183,19 @@
 }
 .textButton:hover {
   color: var(--color-accent);
+}
+
+/* Icons (D117, Phosphor): a few, light, in the heading colour. */
+.headingIcon {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.social {
+  gap: var(--space-2);
+}
+.socialIcon {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
 }

@@ -126,6 +126,11 @@
         "mock": true
       }
     ],
+    "closedNote": {
+      "text": "We are closed on Mondays and Sundays, Christmas Day & from 1st - 14th January",
+      "confirmed": false,
+      "_note": "Word for word from the current site's footer (targets/sottosotto-site/index.html line 766), shown wherever hours are (D117, user). The holiday part waits on the client like the closures (Q14)."
+    },
     "_closuresNote": "MOCK placeholders from the current site's footer (\"closed ... Christmas Day & from 1st - 14th January\"). Holiday closures still to come from the client (OPEN_QUESTIONS Q14).",
     "_timesNote": "Unknown whether 14:00 and 22:00 are last orders or closing times. See OPEN_QUESTIONS Q13."
   },
@@ -141,11 +146,11 @@
     "_note": "Placeholders from the current site's index.html, to confirm with the client (decision D24)."
   },
   "address": {
-    "line1": "12 North Parade",
+    "line1": "12a North Parade",
     "city": "Bath",
     "postcode": "BA2 4AL",
     "country": "United Kingdom",
-    "_note": "12 North Parade on the client's instruction, 2026-11-30 (D95), replacing 10. Earlier (D81): 10 North Parade, Bath BA2 4AL in the Food Standards Agency register (FHRSID 359645, ratings.food.gov.uk) and on OpenStreetMap (Sotto Sotto, amenity=restaurant); the press pages (2012–2015) give the same. The old site's \"12a North Parade\" is not used."
+    "_note": "12a North Parade on the client's instruction via the user, 2026-12-01 (D117); 12 on 2026-11-30 (D95), replacing 10. Earlier (D81): 10 North Parade, Bath BA2 4AL in the Food Standards Agency register (FHRSID 359645, ratings.food.gov.uk) and on OpenStreetMap (Sotto Sotto, amenity=restaurant); the press pages (2012–2015) give the same. The old site also gives \"12a North Parade\"."
   },
   "geo": {
     "lat": 51.38069,
@@ -244,10 +249,10 @@
       "mock": true
     },
     {
-      "platform": "twitter",
-      "url": "https://twitter.com/sottosottobath",
+      "platform": "x",
+      "url": "https://x.com/sottosottobath",
       "confirmed": false,
-      "_note": "Current site uses the old format https://twitter.com/#!/sottosottobath. Not checked live; the account may be inactive or renamed.",
+      "_note": "Twitter is now X (D117, user). Current site uses the old format https://twitter.com/#!/sottosottobath; same handle on x.com. Not checked live; the account may be inactive or renamed.",
       "mock": true
     }
   ],

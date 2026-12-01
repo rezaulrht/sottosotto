@@ -19,9 +19,9 @@ const out = fileURLToPath(new URL('../out', import.meta.url));
  */
 export const BUDGETS: Record<string, number> = {
   '/': 150,
-  '/menu/': 149, // D105: the opening's film player
+  '/menu/': 152, // D105 film player; D116 hours on every page, allergen summary
   '/venue/': 145,
-  '/find-us/': 145,
+  '/find-us/': 147, // D116: the hours in the phone menu and footer
   '/book/': 150,
   '/privacy/': 144,
 };

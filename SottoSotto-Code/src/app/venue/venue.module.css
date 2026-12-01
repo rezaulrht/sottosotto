@@ -434,10 +434,24 @@
   line-height: 1.6;
   color: var(--bone-300);
 }
+/* Antonio's words, the moment of the story (D116): set large in italic, a gold rule and
+   a large quotation mark, signed in small caps. */
 .storyQuote {
-  margin: var(--space-4) 0 0;
-  padding-left: var(--space-5);
+  position: relative;
+  margin: var(--space-6) 0 0;
+  padding: var(--space-5) 0 0 var(--space-6);
   border-left: 1px solid var(--color-accent);
+}
+.storyQuote::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.15em;
+  left: var(--space-5);
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: rgb(227 165 75 / 0.35);
+  pointer-events: none;
 }
 .storyQuote blockquote {
   margin: 0;
@@ -445,22 +459,22 @@
 .storyQuote blockquote p {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--step-h3);
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  font-style: italic;
   font-weight: 300;
-  line-height: 1.35;
+  line-height: 1.25;
   color: var(--bone-100);
 }
-.storyQuote blockquote p::before {
-  content: '\201C';
-}
-.storyQuote blockquote p::after {
-  content: '\201D';
-}
 .storyQuote figcaption {
-  margin-top: var(--space-3);
-  font-size: var(--step-small);
-  letter-spacing: 0.04em;
-  color: var(--bone-300);
+  margin-top: var(--space-4);
+  font-family: var(--font-label);
+  font-size: var(--step-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: lowercase;
+  color: var(--color-accent);
+}
+.storyQuote figcaption::before {
+  content: '— ';
 }
 @media (min-width: 64em) {
   .storyGrid {

@@ -5,6 +5,7 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { BookButton } from '@/components/global/BookButton';
+import { ClosedNote } from '@/components/global/ClosedNote';
 import { Picture } from '@/components/shared/Picture';
 import { StairDescent } from '@/components/shared/StairDescent';
 import { VenuePhoto } from '@/components/shared/VenuePhoto';
@@ -74,6 +75,19 @@ const SHOWN = 3;
  * phone the panels are a swipe row with the dishes shown. A taste of the Menu page, not a
  * copy of it: no prices, no allergens, no full lists.
  */
+/** Sets the Italian word in the copy ('Sapori') apart, without changing the text. */
+function withSapori(text: string) {
+  return text.split(/('Sapori')/).map((part, i) =>
+    part === "'Sapori'" ? (
+      <em key={i} className={styles.saporiWord}>
+        {part}
+      </em>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function MenuCourses() {
   const list = courses();
   return (
@@ -85,6 +99,13 @@ export function MenuCourses() {
         <Link href="/menu/" className={styles.textLink}>
           See the full menu <span aria-hidden="true">→</span>
         </Link>
+      </div>
+      {/* The client's words on their cooking (D117): the two paragraphs that followed the
+          simplicity line in the old Philosophy section. */}
+      <div className={`container ${styles.sapori}`} data-rise="">
+        {site.copy.philosophyFull.slice(1).map((text) => (
+          <p key={text}>{withSapori(text)}</p>
+        ))}
       </div>
       <ul className={`container ${styles.courses}`}>
         {list.map((c) => (
@@ -172,6 +193,7 @@ export function BookingBand({ hoursSummary }: { hoursSummary: string }) {
           </h2>
           <p className={styles.bandNote}>{site.copy.bookingNote}</p>
           <p className={styles.bandHours}>{hoursSummary}</p>
+          <ClosedNote className={styles.bandClosed} />
           <BookButton />
         </div>
       </div>

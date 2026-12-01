@@ -417,13 +417,18 @@
   .name {
     position: absolute;
     right: calc(100% - 0.25rem);
-    padding: 0.2rem 0.65rem;
-    border-radius: var(--radius-sm, 2px);
-    background: rgb(12 11 10 / 0.8);
-    font-family: var(--font-label);
-    font-size: clamp(0.875rem, 0.84rem + 0.15vw, 1rem);
-    letter-spacing: var(--tracking-label);
-    text-transform: lowercase;
+    /* D117: larger, in the display face, numbered, on a small glass pill. */
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid rgb(242 201 133 / 0.18);
+    border-radius: 999px;
+    background: rgb(12 11 10 / 0.82);
+    backdrop-filter: blur(8px);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem);
+    font-style: italic;
     white-space: nowrap;
     pointer-events: none;
     opacity: clamp(0, calc(var(--mag) * 1.7 - 0.45), 1);
@@ -433,8 +438,40 @@
       opacity 220ms var(--ease-out),
       transform 220ms var(--ease-out);
   }
+  .name::before {
+    content: counter(section, decimal-leading-zero);
+    font-family: var(--font-label);
+    font-size: 0.625rem;
+    font-style: normal;
+    letter-spacing: var(--tracking-label);
+    color: var(--bone-500);
+  }
   .link[aria-current] .name {
+    color: var(--amber-300);
+    border-color: rgb(242 201 133 / 0.45);
+  }
+  .link[aria-current] .name::before {
     color: var(--color-accent);
+  }
+  /* The reading line: a hairline beside the ticks that fills gold as the page is read. */
+  .list {
+    position: relative;
+  }
+  .list::before,
+  .list::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -0.55rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--bone-100) 12%, transparent);
+    pointer-events: none;
+  }
+  .list::after {
+    background: linear-gradient(to bottom, var(--amber-300), var(--color-accent));
+    transform-origin: top;
+    transform: scaleY(0);
   }
 
   /* Keyboard: the focused item shows its name in full. */
@@ -457,6 +494,20 @@
   }
   .index[data-open] .item:has([aria-current]) {
     --mag: 1;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 48em) {
+    .list::after {
+      animation: reading-line linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes reading-line {
+  to {
+    transform: scaleY(1);
   }
 }
 

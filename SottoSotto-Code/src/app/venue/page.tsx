@@ -237,7 +237,9 @@ export default function VenuePage() {
                 {story.quote ? (
                   <figure className={styles.storyQuote}>
                     <blockquote>
-                      <p>{story.quote.text}</p>
+                      {/* Drawn in word by word as it is read (D116); screen readers get
+                          the sentence once. */}
+                      <p data-effect="word-reveal">{story.quote.text}</p>
                     </blockquote>
                     <figcaption>
                       {story.quote.by}, to {story.quote.source}

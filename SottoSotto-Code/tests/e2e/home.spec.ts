@@ -25,8 +25,9 @@ test.describe('without JavaScript', () => {
     for (const name of SECTIONS) {
       await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
     }
-    // The philosophy section moved off Home (D103).
-    await expect(page.getByText(site.copy.philosophyFull[2]!)).toHaveCount(0);
+    // The philosophy section moved off Home (D103); its last two paragraphs sit above the
+    // menu strip (D117).
+    await expect(page.getByText(site.copy.philosophyFull[2]!)).toBeVisible();
     await expect(page.locator('[data-step]')).toHaveCount(4);
     await expect(page.locator('[data-pinned]')).toHaveCount(0);
     for (const link of await page.locator('main a[data-booking]').all()) {

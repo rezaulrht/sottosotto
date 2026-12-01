@@ -164,3 +164,31 @@ export function AllergenEcho({
     </div>
   );
 }
+
+/**
+ * A small pill pinned under the Menu tabs while anything is picked (D116): which allergens
+ * are marked in red, and a way to clear them without scrolling back to the chips.
+ */
+export function AllergenSummary({
+  categories,
+  copy,
+}: {
+  categories: string[];
+  copy: { echo: string; clear: string };
+}) {
+  const slugs = usePicked();
+  const names = categories.filter((c) => slugs.has(allergenSlug(c)));
+  if (!names.length) return null;
+  return (
+    <div className={styles.summary}>
+      <p className={styles.summaryPill}>
+        <span className={styles.summaryText}>
+          {copy.echo} {names.join(', ')}
+        </span>
+        <button type="button" className={styles.summaryClear} onClick={() => setPicked(new Set())}>
+          {copy.clear}
+        </button>
+      </p>
+    </div>
+  );
+}

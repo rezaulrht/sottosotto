@@ -402,24 +402,159 @@
   }
 }
 
-/* Privacy */
+/* Privacy (D117): the policy word for word, set in the site's own way. A contents list
+   beside it on laptops (a fold on phones), numbered sections between hairlines, a few
+   marks, the text at a reading measure. */
+.legalHead {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgb(227 165 75 / 0.35);
+}
+.legalHead .title {
+  margin-bottom: 0;
+  font-size: var(--step-h1);
+}
+.legalUpdated {
+  font-size: var(--step-small);
+  color: var(--bone-500);
+}
+.legalGrid {
+  display: grid;
+  gap: var(--space-6);
+}
+.legalTocList {
+  display: none;
+}
+.legalTocFold {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgb(242 201 133 / 0.22);
+  border-radius: 1rem;
+  background: rgb(12 11 10 / 0.5);
+}
+.legalTocFold summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.legalToc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+.legalToc li {
+  counter-increment: toc;
+}
+.legalToc a {
+  display: flex;
+  gap: var(--space-3);
+  padding: 0.45rem 0;
+  font-size: var(--step-small);
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--bone-300);
+  transition: color var(--dur-micro) var(--ease-out);
+}
+.legalToc a::before {
+  content: counter(toc, decimal-leading-zero);
+  flex: none;
+  width: 1.6rem;
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-label);
+  color: var(--bone-500);
+  padding-top: 0.15em;
+}
+.legalToc a:hover {
+  color: var(--amber-300);
+}
 .legal {
   max-width: var(--measure);
+  counter-reset: section;
+}
+.legalSection {
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: calc(var(--header-h-compact) + var(--space-5));
+  counter-increment: section;
+}
+.legalSection:first-child {
+  padding-top: 0;
 }
 .legal h2 {
-  margin-top: var(--space-7);
-  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
   font-size: var(--step-h3);
+  font-weight: 400;
+}
+.legal h2::before {
+  content: counter(section, decimal-leading-zero);
+  flex: none;
+  font-family: var(--font-label);
+  font-size: var(--step-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent);
+}
+.legalIcon {
+  flex: none;
+  align-self: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--color-accent);
 }
 .legal p,
 .legal ul {
   margin-bottom: var(--space-4);
+  color: var(--bone-300);
+}
+.legal p:last-child,
+.legal ul:last-child {
+  margin-bottom: 0;
 }
 .legal ul {
+  padding: 0;
+  list-style: none;
+}
+.legal li {
+  position: relative;
   padding-left: var(--space-5);
 }
+.legal li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--color-accent);
+}
 .legal li + li {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
+}
+@media (min-width: 64em) {
+  .legalGrid {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--space-9);
+    align-items: start;
+  }
+  .legalToc {
+    position: sticky;
+    top: calc(var(--header-h-compact) + var(--space-6));
+  }
+  .legalTocFold {
+    display: none;
+  }
+  .legalTocList {
+    display: block;
+    padding-left: var(--space-4);
+    border-left: 1px solid rgb(227 165 75 / 0.3);
+  }
 }
 
 /* ---- Menu: text rows under the candle (ARCHITECTURE §7.5, D100) */
@@ -595,6 +730,110 @@
 }
 
 /* Booking page */
+/* Book page (D116): a glass card centred in a pool of candlelight on the wall. */
+.bookStage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + var(--space-7)) var(--space-9);
+  overflow: hidden;
+  /* The wall dimmed, like the Menu's, so the candle's pool reads as light, not colour; its
+     foot fades into the footer (data-meets-footer, as D98, D104). */
+  background: linear-gradient(
+    to bottom,
+    rgb(12 11 10 / 0.72) calc(100% - 12rem),
+    var(--color-surface)
+  );
+}
+.bookGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: min(140vw, 70rem);
+  aspect-ratio: 1;
+  margin: calc(min(140vw, 70rem) / -2) 0 0 calc(min(140vw, 70rem) / -2);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(242 201 133 / 0.13),
+    rgb(227 165 75 / 0.05) 50%,
+    transparent
+  );
+  pointer-events: none;
+}
+.bookWrap {
+  display: grid;
+  justify-items: center;
+}
+.bookCard {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  width: min(100%, 42rem);
+  padding: clamp(var(--space-6), 5vw, var(--space-8)) clamp(var(--space-5), 4vw, var(--space-7));
+  border: 1px solid rgb(242 201 133 / 0.22);
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 50%), rgb(12 11 10 / 0.6);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    0 30px 80px -30px rgb(0 0 0 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+  text-align: center;
+}
+.bookEyebrow {
+  color: var(--color-accent);
+}
+.bookTitle {
+  font-size: var(--step-h1);
+  line-height: var(--leading-h1);
+  font-weight: 300;
+}
+.bookNote {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--bone-100);
+}
+.bookClosed {
+  justify-content: center;
+  text-align: left;
+  max-width: 32ch;
+}
+.bookOr {
+  max-width: 34ch;
+  padding-top: var(--space-4);
+  border-top: 1px solid rgb(242 201 133 / 0.15);
+  color: var(--bone-300);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bookCard {
+    animation: book-card 800ms var(--ease-out) both;
+  }
+  .bookGlow {
+    animation:
+      intro-fade 1600ms var(--ease-out) both,
+      book-breathe 5s ease-in-out 1600ms infinite alternate;
+  }
+}
+@keyframes book-card {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.98);
+  }
+}
+@keyframes book-breathe {
+  to {
+    opacity: 0.7;
+    transform: scale(1.06);
+  }
+}
+
 /* Book page (D108): the heading, the note, the button and the other ways in arrive in turn;
    the button catches the light once. On load only; static with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -609,6 +848,9 @@
   }
   .bookIn > :nth-child(4) {
     animation-delay: 270ms;
+  }
+  .bookIn > :nth-child(5) {
+    animation-delay: 360ms;
   }
   .bookSheen {
     position: relative;
@@ -809,5 +1051,110 @@
 @keyframes rule-out {
   from {
     transform: scaleX(0);
+  }
+}
+
+/* ---- 404 (D116, D117): on the Book page's dimmed wall and pool of light, centred; a
+   candle that is blown out once and then smokes. */
+.lostCentre {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+.lostCandle {
+  position: relative;
+  width: 1.75rem;
+  height: 5.5rem;
+  margin-bottom: var(--space-4);
+  transform: scale(1.4);
+  transform-origin: 50% 100%;
+}
+.lostWax {
+  position: absolute;
+  left: 0.35rem;
+  bottom: 0;
+  width: 1.05rem;
+  height: 3.6rem;
+  border-radius: 0.5rem 0.45rem 0.15rem 0.15rem / 0.3rem 0.25rem 0.15rem 0.15rem;
+  background: linear-gradient(to right, #a9a397, #ede8df 35%, #d9d2c4 70%, #837e75);
+  box-shadow: 0 6px 12px rgb(12 11 10 / 0.6);
+}
+/* A drip down its side. */
+.lostWax::after {
+  content: '';
+  position: absolute;
+  top: 0.1rem;
+  right: 0.1rem;
+  width: 0.28rem;
+  height: 1.1rem;
+  border-radius: 0 0 0.2rem 0.2rem;
+  background: #f3eee5;
+}
+.lostFlame {
+  position: absolute;
+  left: 50%;
+  bottom: 3.55rem;
+  width: 0.7rem;
+  height: 1.15rem;
+  margin-left: -0.35rem;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(
+    circle at 50% 72%,
+    #fff6e0,
+    #f2c985 40%,
+    #e3a54b 75%,
+    transparent 78%
+  );
+  box-shadow: 0 0 22px 6px rgb(242 201 133 / 0.35);
+  transform-origin: 50% 100%;
+}
+.lostSmoke {
+  position: absolute;
+  left: 50%;
+  bottom: 3.7rem;
+  width: 0.3rem;
+  height: 1.6rem;
+  margin-left: -0.15rem;
+  border-radius: 50%;
+  background: linear-gradient(to top, rgb(185 179 168 / 0.45), transparent);
+  filter: blur(2px);
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+/* Once (D117): the candle burns a moment, is blown out, and then only smokes. */
+@media (prefers-reduced-motion: no-preference) {
+  .lostFlame {
+    animation: lost-flame 900ms ease-in 1.4s both;
+  }
+  .lostSmoke {
+    animation: lost-smoke 3.2s ease-out 2.1s infinite;
+  }
+}
+@keyframes lost-flame {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(0.85, 1.15) rotate(-14deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-24deg);
+  }
+}
+@keyframes lost-smoke {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-2.6rem) scale(1.5, 2) rotate(10deg);
   }
 }

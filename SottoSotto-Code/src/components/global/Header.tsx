@@ -1,12 +1,20 @@
 import Link from 'next/link';
 import { site } from '@/content';
+import { weeklySummary } from '@/lib/hours';
 import { BookButton } from './BookButton';
+import { HoursChip } from './HoursChip';
 import { HeaderScroll } from './HeaderScroll';
 import { MobileNav } from './MobileNav';
 import { NavLinks } from './NavLinks';
 import styles from './Header.module.css';
 
 const HEADER_ID = 'site-header';
+
+/** "Tue–Sat · 12–2 & 5–10": the hours' no-JS text, always true. */
+const openDays = weeklySummary(site.hours.weekly)
+  .filter((row) => row.sessions)
+  .map((row) => `${row.days} · ${row.sessions}`)
+  .join(', ');
 
 /**
  * Nav left, name centred, Book right (PAGES.md, Global). Transparent at the top of the
@@ -25,7 +33,10 @@ export function Header() {
               <NavLinks className={styles.list} linkClassName={styles.link} />
             </nav>
             <div className={styles.mobileNav}>
-              <MobileNav book={<BookButton />} />
+              <MobileNav
+                book={<BookButton />}
+                hours={<HoursChip hours={site.hours} summary={openDays} />}
+              />
             </div>
           </div>
           <Link href="/" className={styles.wordmark} aria-label={`${site.name}, home`}>

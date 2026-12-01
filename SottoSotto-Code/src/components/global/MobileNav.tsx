@@ -8,10 +8,13 @@ import styles from './MobileNav.module.css';
 /**
  * Full-screen overlay menu for small screens. A native modal <dialog> gives focus
  * trapping, Escape to close and an inert page. Book a Table stays in the header.
+ * D116: the pages are numbered, set large, and arrive one after another, each drawing a
+ * gold line; the current page is gold italic beside a small flame; a warm candle glow
+ * lights the foot, where today's hours and Book a Table wait.
  * `book` is the Book a Table button, rendered by the server Header (it reads site.json).
  * Following it opens Hospres in a new tab, so the menu closes first.
  */
-export function MobileNav({ book }: { book: ReactNode }) {
+export function MobileNav({ book, hours }: { book: ReactNode; hours?: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -43,13 +46,17 @@ export function MobileNav({ book }: { book: ReactNode }) {
       >
         <div className={styles.inner}>
           <button type="button" className={styles.close} onClick={close}>
+            <span className={styles.closeMark} aria-hidden="true" />
             Close
           </button>
-          <nav aria-label="Main">
+          <nav aria-label="Main" className={styles.nav}>
             <NavLinks className={styles.list} linkClassName={styles.link} onNavigate={close} />
           </nav>
-          {/* The link inside handles keys; this only closes the menu when it is followed. */}
-          <div onClick={close}>{book}</div>
+          <div className={styles.foot}>
+            {hours}
+            {/* The link inside handles keys; this only closes the menu when it is followed. */}
+            <div onClick={close}>{book}</div>
+          </div>
         </div>
       </dialog>
     </>
