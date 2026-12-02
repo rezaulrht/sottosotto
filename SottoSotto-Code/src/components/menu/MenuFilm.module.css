@@ -9,13 +9,24 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.3;
+  /* Lighter since the client meeting (2026-12-01, D123): the food should read at the top. */
+  opacity: 0.62;
   -webkit-mask-image:
-    radial-gradient(ellipse 42% 62% at 50% 46%, transparent 25%, rgb(0 0 0 / 0.35) 65%, #000 100%),
+    radial-gradient(
+      ellipse 38% 52% at 50% 46%,
+      rgb(0 0 0 / 0.28) 20%,
+      rgb(0 0 0 / 0.7) 62%,
+      #000 100%
+    ),
     linear-gradient(to bottom, #000 40%, transparent 92%);
   -webkit-mask-composite: source-in;
   mask-image:
-    radial-gradient(ellipse 42% 62% at 50% 46%, transparent 25%, rgb(0 0 0 / 0.35) 65%, #000 100%),
+    radial-gradient(
+      ellipse 38% 52% at 50% 46%,
+      rgb(0 0 0 / 0.28) 20%,
+      rgb(0 0 0 / 0.7) 62%,
+      #000 100%
+    ),
     linear-gradient(to bottom, #000 40%, transparent 92%);
   mask-composite: intersect;
 }
@@ -58,7 +69,7 @@
 /* Phones: the sides are narrow, so the dark heart is smaller and the film a little fainter. */
 @media (max-width: 47.99em) {
   .film {
-    opacity: 0.26;
+    opacity: 0.5;
   }
 }
 

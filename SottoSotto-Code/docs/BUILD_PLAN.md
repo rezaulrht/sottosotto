@@ -64,7 +64,7 @@ Every milestone keeps CI green (types, lint, Zod, unit tests, Playwright smoke, 
 - Every item in `menu.json`, `desserts.json` and `wine.json` renders; a test compares rendered counts with the data (23 dishes, 8 desserts/cheese, 28 wines, 89 bar items).
 - Tabs scroll to sections and update the hash; `/menu#dessert` and `/menu#wine` open in the right place.
 - Allergen rules hold (unit and e2e): `null` shows nothing; `[]` shows the agreed wording; Gelato / Sorbetto shows two lines; the three estimated cocktails show nothing; the key and the general note appear once per section.
-- Price columns align (glass/bottle, 25/50 ml); "bottle only" where glass is null.
+- Price columns align (glass/bottle, 25/50 ml); the glass column is empty where glass is null (D123).
 - Keyboard: every dish and row lights on focus; axe has no violations; unlit text passes AA.
 - Menu first-load JS ≤ 150 KB gzip.
 

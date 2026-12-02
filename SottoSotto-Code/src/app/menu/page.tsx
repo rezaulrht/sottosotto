@@ -11,6 +11,7 @@ import { allergens, desserts, imageFor, menu, pageMetadata, site, videoFor, wine
 import type { Dish, DishSection, DrinkSection } from '@/content/schemas';
 import { formatPrice } from '@/lib/prices';
 import { menuSections } from '@/lib/sections';
+import type { CSSProperties } from 'react';
 import styles from '../pages.module.css';
 
 export const metadata = pageMetadata('menu', '/menu/');
@@ -50,6 +51,11 @@ function Legend() {
 }
 
 const CATEGORIES = [...allergens.categories];
+
+/* White & Rosé and Red read like the paper list (client meeting 2026-12-01, D123): the first
+   half down the left column, the rest down the right. Prosecco & Champagne and the bar stay
+   row by row. */
+const DOWN_THEN_ACROSS = new Set(['white-rose', 'red']);
 
 function DishRow({ dish }: { dish: Dish }) {
   const image = dish.image ? imageFor(dish.id) : undefined;
@@ -309,7 +315,20 @@ export default function MenuPage() {
                   {group.name}
                 </h3>
                 <ColumnHeads labels={[`${group.glassMl} ml`, 'Bottle']} />
-                <ul className={`${styles.rows} ${styles.splitRows}`}>
+                <ul
+                  className={[
+                    styles.rows,
+                    styles.splitRows,
+                    DOWN_THEN_ACROSS.has(group.id) ? styles.downRows : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  style={
+                    DOWN_THEN_ACROSS.has(group.id)
+                      ? ({ '--rows': Math.ceil(group.wines.length / 2) } as CSSProperties)
+                      : undefined
+                  }
+                >
                   {group.wines.map((w) => (
                     <li key={w.id} className={styles.row} data-candle-item="" data-item={w.id}>
                       <span>
@@ -318,8 +337,14 @@ export default function MenuPage() {
                       </span>
                       <span className={styles.rowPrices}>
                         <span>
-                          {w.glass !== null ? formatPrice(w.glass) : 'bottle only'}
-                          {w.glass !== null ? <span className="sr-only"> per glass</span> : null}
+                          {w.glass !== null ? (
+                            <>
+                              {formatPrice(w.glass)}
+                              <span className="sr-only"> per glass</span>
+                            </>
+                          ) : (
+                            <span className="sr-only">Not by the glass</span>
+                          )}
                         </span>
                         <span>
                           {formatPrice(w.bottle)}

@@ -668,6 +668,11 @@
   .splitRows {
     align-items: stretch;
   }
+  /* D123: down the left column, then down the right, in the paper list's order. */
+  .downRows {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--rows), auto);
+  }
   .colHeadSecond {
     display: grid;
   }

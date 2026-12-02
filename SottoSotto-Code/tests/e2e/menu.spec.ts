@@ -196,10 +196,7 @@ test('phone: "See the dish" opens the viewer; next, allergens, close (D101)', as
   await expect(page.locator('html')).not.toHaveAttribute('data-viewer-open');
 });
 
-test('wine price columns line up; "bottle only" where there is no glass price', async ({
-  page,
-  isMobile,
-}) => {
+test('wine price columns line up; no "bottle only" label (D123)', async ({ page, isMobile }) => {
   await page.goto(`/menu/#${wine.tab.id}`);
   const rows = page.locator(`[aria-labelledby="wine-${wine.groups[0]!.id}"] li[data-item]`);
   // On laptops the list runs in two columns (D103): the prices line up within each column.
@@ -220,11 +217,34 @@ test('wine price columns line up; "bottle only" where there is no glass price', 
     expect(new Set(col.map((e) => Math.round(e[1]!))).size).toBe(1);
     expect(new Set(col.map((e) => Math.round(e[2]!))).size).toBe(1);
   }
-  const wines = (wine.groups as Array<{ wines: Array<{ glass: number | null }> }>).flatMap(
-    (g) => g.wines,
-  );
-  const bottleOnly = wines.filter((w) => w.glass === null).length;
-  await expect(page.getByText('bottle only', { exact: true })).toHaveCount(bottleOnly);
+  await expect(page.locator(`#${wine.tab.id}`)).not.toContainText('bottle only');
+});
+
+test('White & Rosé and Red read down the left column, then the right (D123)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Laptops: two columns');
+  await page.goto(`/menu/#${wine.tab.id}`);
+  for (const id of ['white-rose', 'red']) {
+    const order = await page
+      .locator(`[aria-labelledby="wine-${id}"] li[data-item]`)
+      .evaluateAll((lis) => {
+        const pos = lis.map((li, i) => ({
+          i,
+          x: Math.round(li.getBoundingClientRect().left),
+          y: (li as HTMLElement).offsetTop,
+        }));
+        const cols = [...new Set(pos.map((p) => p.x))].sort((a, b) => a - b);
+        return cols.flatMap((c) =>
+          pos
+            .filter((p) => p.x === c)
+            .sort((a, b) => a.y - b.y)
+            .map((p) => p.i),
+        );
+      });
+    expect(order).toEqual([...order.keys()]);
+  }
 });
 
 test('keyboard scrolling lights the row in the middle of the screen', async ({
