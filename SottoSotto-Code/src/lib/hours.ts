@@ -208,3 +208,43 @@ export function statusText(status: HoursStatus): string {
       : `${capitalise(r.weekday)} ${r.day} ${MONTHS[r.month - 1]}`;
   return `${lead}, we reopen ${when}`;
 }
+
+/** "12:00" → "12 pm", "14:30" → "2:30 pm", "09:00" → "9 am": the current site's style. */
+export function spokenTime(hhmm: string): string {
+  const [h] = hhmm.split(':').map(Number) as [number];
+  return `${shortTime(hhmm)} ${h < 12 ? 'am' : 'pm'}`;
+}
+
+/** "12 pm to 2 pm and 5 pm to 10 pm": words, no dashes (client meeting, 2026-12-01). */
+export function spokenSessions(sessions: Session[]): string {
+  return sessions.map((s) => `${spokenTime(s.open)} to ${spokenTime(s.close)}`).join(' and ');
+}
+
+/**
+ * The open days in full words, for visitors who may not read "Tue–Sat" (client meeting,
+ * 2026-12-01): [{ days: "Tuesday to Saturday", count: 5, sessions: "12 pm to 2 pm and 5 pm
+ * to 10 pm" }]. One row per run of consecutive days with the same sessions.
+ */
+export function openingTimes(
+  weekly: HoursData['weekly'],
+): Array<{ days: string; count: number; sessions: string }> {
+  const rows: Array<{ start: Weekday; end: Weekday; count: number; key: string }> = [];
+  for (const day of WEEKDAYS) {
+    const key = spokenSessions(weekly[day]);
+    const last = rows.at(-1);
+    if (last && last.key === key && last.end === WEEKDAYS[WEEKDAYS.indexOf(day) - 1]) {
+      last.end = day;
+      last.count += 1;
+    } else rows.push({ start: day, end: day, count: 1, key });
+  }
+  return rows
+    .filter((r) => r.key)
+    .map((r) => ({
+      days:
+        r.start === r.end
+          ? capitalise(r.start)
+          : `${capitalise(r.start)} ${r.count === 2 ? 'and' : 'to'} ${capitalise(r.end)}`,
+      count: r.count,
+      sessions: r.key,
+    }));
+}

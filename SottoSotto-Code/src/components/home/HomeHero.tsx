@@ -1,23 +1,18 @@
-import Link from 'next/link';
 import buttons from '@/components/global/BookButton.module.css';
-import { HoursChip } from '@/components/global/HoursChip';
+import { JumpLink } from '@/components/shared/JumpLink';
 import { site, videoFor } from '@/content';
 import { VideoBackground } from './VideoBackground';
 import styles from './HomeHero.module.css';
 
-interface Props {
-  /** The chip's no-JS text, e.g. "Tue–Sat · 12–2 & 5–10". */
-  hoursSummary: string;
-}
-
 /**
- * Home §1 (PAGES.md): full-screen muted loop under a dark overlay and grain, the name and
- * "Italian Restaurant in Bath", a quiet "See the menu" button and the live hours chip.
- * Booking is the header's gold button alone on this screen (D89): the hero's own Book a
- * Table and the rotating badge made three. Phones held upright (D91) show only the name, the
- * tagline and the hours over the 9:16 film; the Roman Baths line opens Philosophy instead.
+ * Home §1 (PAGES.md): full-screen muted loop under a dark overlay and grain, the name,
+ * "Italian Restaurant in Bath", the Roman Baths line and one "Opening times" button (client
+ * meeting 2026-12-01, D120). The button glides to the opening times in "Reserve your table"
+ * (`#opening-times`), where the days, the times and the closed days are spelled out. The
+ * live "Open today" chip and "See the menu" are gone (Menu is in the header); booking stays
+ * the header's gold button (D89).
  */
-export function HomeHero({ hoursSummary }: Props) {
+export function HomeHero() {
   const video = videoFor(site.media.heroVideo.src);
   const portrait = videoFor(site.media.heroVideo.portrait ?? null);
   return (
@@ -30,10 +25,12 @@ export function HomeHero({ hoursSummary }: Props) {
         <p className={styles.tagline}>{site.tagline}</p>
         <p className={styles.intro}>{site.copy.homeIntro}</p>
         <div className={styles.actions}>
-          <Link href="/menu/" className={`${buttons.button} ${buttons.outline} ${styles.menuLink}`}>
-            See the menu
-          </Link>
-          <HoursChip hours={site.hours} summary={hoursSummary} />
+          <JumpLink
+            to="opening-times"
+            className={`${buttons.button} ${buttons.outline} ${styles.timesButton}`}
+          >
+            Opening times <span aria-hidden="true">↓</span>
+          </JumpLink>
         </div>
       </div>
     </section>

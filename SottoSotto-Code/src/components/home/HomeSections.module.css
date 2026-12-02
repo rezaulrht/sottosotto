@@ -259,12 +259,41 @@
 .cellarInner .textLink {
   justify-self: start;
 }
+/* Phones (D122): the barrel wall comes first as a picture of its own, fading into the dark
+   below, and the list and button sit on that plain dark ground, never over the barrels. */
 @media (max-width: 47.99em) {
+  .cellar {
+    padding-top: 0;
+    border-top: 0;
+  }
   .cellarPhoto {
-    inset: auto 0 0 0;
+    position: relative;
+    inset: auto;
+    z-index: 0;
     width: 100%;
-    height: 32rem;
-    mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 70%, transparent);
+    height: 24rem;
+    /* Fades in from the page above and out into the list below: no hard top edge. */
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgb(0 0 0 / 0.35) 14%,
+      #000 34%,
+      #000 58%,
+      transparent 100%
+    );
+    mask-composite: add;
+  }
+  .cellarPhoto img {
+    object-position: 50% 30%;
+    filter: brightness(0.85) saturate(0.95);
+  }
+  .cellarInner {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(var(--space-8) * -1);
+  }
+  .wineGroups {
+    max-width: none;
   }
 }
 
@@ -319,20 +348,19 @@
   margin: 0;
   font-size: var(--step-h2);
 }
+/* Spectral like the rest of the card (one typeface, user): italic, as on the Book page. */
 .bandNote {
   margin: 0;
-  max-width: 34ch;
+  max-width: 32ch;
+  font-family: var(--font-display);
+  font-style: italic;
   font-size: var(--step-lead);
   line-height: 1.45;
   color: var(--bone-100);
 }
+/* The opening times in the card (D120): a little air above and below. */
 .bandHours {
-  margin: 0 0 var(--space-2);
-  font-family: var(--font-label);
-  font-size: var(--step-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: lowercase;
-  color: var(--color-accent);
+  margin-block: var(--space-2) var(--space-3);
 }
 @media (min-width: 48em) {
   .bandCard {
@@ -340,38 +368,109 @@
   }
 }
 
-/* The closed days under the booking band's hours (D117). */
-.bandClosed {
-  margin-top: var(--space-3);
-}
-
 /* The client's two paragraphs on their cooking, above the course strip (D117). */
 .sapori {
   display: grid;
-  gap: var(--space-4) var(--space-8);
+  gap: var(--space-4);
   margin-bottom: var(--space-7);
-  font-size: var(--step-lead);
-  line-height: 1.6;
-  color: var(--bone-300);
-}
-.sapori p {
-  max-width: 46ch;
-  margin: 0;
-}
-.sapori p:first-child {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
-  line-height: 1.4;
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+  line-height: 1.5;
   color: var(--bone-100);
+}
+/* One block, read top to bottom like a page (client meeting, 2026-12-01): both paragraphs
+   in the same face and size, the second following the first. */
+.sapori p {
+  max-width: 60rem;
+  margin: 0;
 }
 .saporiWord {
   font-family: var(--font-display);
   font-style: italic;
   color: var(--color-accent);
 }
-@media (min-width: 64em) {
-  .sapori {
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
+
+/* ---- 3. Venue (D121): heading and the two ways on, then the reel */
+.venue {
+  padding-block: var(--space-8) var(--section-pad);
+}
+.venueHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.venueHead .heading {
+  margin: 0;
+}
+.venueLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.venueLink {
+  gap: var(--space-2);
+}
+/* Phones keep the approved look: the heading, then two gold text links over the row. */
+@media (max-width: 47.99em) {
+  .venue {
+    padding-top: var(--space-8);
   }
+  .venueHead {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: var(--space-4);
+  }
+  .venueLinks {
+    gap: var(--space-2) var(--space-6);
+  }
+  .venueLinks .venueLink {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
+/* ---- 5. Wine (D122): the list's groups as a quiet line, then the button */
+.wineGroups {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wineGroups li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+.wineGroupName {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
+  color: var(--bone-100);
+}
+.wineGroupCount {
+  margin-left: auto;
+  font-family: var(--font-label);
+  font-size: var(--step-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: lowercase;
+  color: var(--color-accent);
+}
+.wineButton {
+  justify-self: start;
+  gap: var(--space-2);
 }

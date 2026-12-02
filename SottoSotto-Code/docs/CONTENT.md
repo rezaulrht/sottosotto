@@ -41,7 +41,7 @@ All copy for the new site. Source for existing copy: `~/byteSpate/targets/sottos
 | Intro quote [219] | "Situated just a few steps away from the Roman Baths, the casual warmth of Sotto Sotto invites you to have a fun dining experience." | Keep (placement proposed in `PAGES.md`) |
 | Philosophy heading [359] | Our Food Is Our Culture | Keep |
 | Philosophy para 1 [360] | The main characteristic of our cuisine is simplicity. We rely on the quality of our ingredients rather than on elaborate preparation. | Fix: source reads "is it's simplicity"; footer wording used |
-| Philosophy para 2 (not shown since D103) [362] | We also like to offer traditional Italian dishes with a contemporary twist because we strongly believe in those 'Sapori' (flavours). | Keep |
+| Philosophy para 2 (not shown since D103) [362] | We like to offer traditional Italian dishes with a contemporary twist because we strongly believe in those 'Sapori' (flavours). | Keep; "also" dropped at the client's request (meeting 2026-12-01) |
 | Philosophy para 3 (not shown since D103) [364] | With our finest ingredients coming from Italy, and all of our fresh vegetables, seafood and meats sourced locally, we are able to ensure that you get the best quality dining that will exceed your expectations. | Keep |
 | Hero badge | Book a table | New |
 | Venue teaser link | Step inside | New |

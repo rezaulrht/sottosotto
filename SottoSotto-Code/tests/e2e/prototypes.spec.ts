@@ -96,7 +96,7 @@ test.describe('home hero', () => {
     await expect(page.locator('[data-hero] a[data-booking]')).toHaveCount(0);
   });
 
-  test('laptop hero: name, tagline, Roman Baths line, See the menu, hours (D89)', async ({
+  test('laptop hero: name, tagline, Roman Baths line, Opening times button (D120)', async ({
     page,
     isMobile,
   }) => {
@@ -104,14 +104,15 @@ test.describe('home hero', () => {
     await page.goto('/');
     const hero = page.locator('[data-hero]');
     await expect(hero.getByText(site.copy.homeIntro)).toBeVisible();
-    await expect(hero.getByRole('link', { name: 'See the menu' })).toHaveAttribute(
+    await expect(hero.getByRole('link', { name: 'See the menu' })).toHaveCount(0);
+    await expect(hero.getByRole('link', { name: /Opening times/ })).toHaveAttribute(
       'href',
-      '/menu/',
+      '#opening-times',
     );
     await expect(page.locator('main p', { hasText: site.copy.homeIntro })).toHaveCount(1);
   });
 
-  test('phone held upright: only name, tagline and hours over the film (D91)', async ({
+  test('phone held upright: name, tagline and Opening times button over the film (D91, D120)', async ({
     page,
     isMobile,
   }) => {
@@ -121,7 +122,8 @@ test.describe('home hero', () => {
     await expect(hero.getByRole('heading', { level: 1, name: site.name })).toBeVisible();
     await expect(hero.getByText(site.tagline)).toBeVisible();
     await expect(hero.getByText(site.copy.homeIntro)).toBeHidden();
-    await expect(hero.getByRole('link', { name: 'See the menu' })).toBeHidden();
+    await expect(hero.getByRole('link', { name: /Opening times/ })).toBeVisible();
+    await expect(hero.getByRole('link', { name: 'See the menu' })).toHaveCount(0);
   });
 
   test('phone turned sideways: the laptop hero again (D91)', async ({ page, isMobile }) => {

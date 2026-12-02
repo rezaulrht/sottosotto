@@ -78,11 +78,11 @@ test('Book a Table is a real link to Hospres (no-JS fallback)', async ({ page })
   await expect(book).toBeVisible();
 });
 
-test('hours chip shows today’s state after hydration', async ({ page }) => {
+test('footer shows today’s state after hydration', async ({ page }) => {
   await page.goto('/');
   await expect(
-    page.locator('main').getByText(/^(Open today · |Closed (today|now)(, we reopen .+)?$)/),
-  ).toBeVisible();
+    page.locator('footer').getByText(/^(Open today · |Closed (today|now)(, we reopen .+)?$)/),
+  ).toBeAttached();
 });
 
 // Scrolling under full-suite load (axe scans in parallel) can miss the first inputs on

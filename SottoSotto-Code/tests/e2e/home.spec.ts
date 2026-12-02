@@ -28,13 +28,13 @@ test.describe('without JavaScript', () => {
     // The philosophy section moved off Home (D103); its last two paragraphs sit above the
     // menu strip (D117).
     await expect(page.getByText(site.copy.philosophyFull[2]!)).toBeVisible();
-    await expect(page.locator('[data-step]')).toHaveCount(4);
+    await expect(page.locator('[data-slide]')).toHaveCount(4);
     await expect(page.locator('[data-pinned]')).toHaveCount(0);
     for (const link of await page.locator('main a[data-booking]').all()) {
       await expect(link).toHaveAttribute('href', site.booking.url);
     }
     const opacity = await page
-      .locator('[data-step]')
+      .locator('[data-slide]')
       .last()
       .evaluate((el) => getComputedStyle(el).opacity);
     expect(opacity).toBe('1');
@@ -61,33 +61,58 @@ test('phone: no pinning, sections still reveal', async ({ page, isMobile }) => {
   await page.goto('/');
   await expect(mode(page)).toHaveAttribute('data-motion-mode', 'mobile');
   await expect(page.locator('[data-pinned]')).toHaveCount(0);
-  await page.locator('[data-step]').last().scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-step]').last()).toHaveCSS('opacity', '1', { timeout: 5000 });
+  await page.locator('[data-slide]').last().scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-slide]').last()).toBeVisible();
   expect(errors).toEqual([]);
 });
 
 test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'Desktop only');
 
-  test('pins the stair descent, with Lenis smooth scrolling', async ({ page }) => {
+  test('Lenis smooth scrolling, and nothing pinned on Home (D121)', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');
     await expect(mode(page)).toHaveAttribute('data-motion-mode', 'desktop');
-    await expect(page.locator('[data-pinned]')).toHaveCount(1);
+    await expect(page.locator('[data-pinned]')).toHaveCount(0);
     await expect(page.locator('html')).toHaveClass(/\blenis\b/);
     expect(errors).toEqual([]);
   });
 
-  test('resizing switches mode without errors and restores the pin', async ({ page }) => {
+  test('the venue reel moves with its arrows, and Press glides to the press (D121)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const section = page.locator('section[aria-labelledby="home-venue"]');
+    await expect(section.getByRole('link', { name: /Step inside/ })).toHaveAttribute(
+      'href',
+      '/venue/',
+    );
+    const prev = section.getByRole('button', { name: 'Previous photo' });
+    const next = section.getByRole('button', { name: 'Next photo' });
+    await next.scrollIntoViewIfNeeded();
+    await expect(prev).toBeDisabled();
+    await next.click();
+    await expect(section.locator('[data-slide]').nth(1)).toHaveAttribute('data-active', '');
+    await expect(prev).toBeEnabled();
+    await section.getByRole('link', { name: /Press/ }).click();
+    await expect(page).toHaveURL(/#home-press$/);
+    // The heading is for screen readers only; the section itself arrives near the top.
+    await expect
+      .poll(() =>
+        page
+          .locator('section[aria-labelledby="home-press"]')
+          .evaluate((el) => Math.abs(el.getBoundingClientRect().top) < window.innerHeight / 3),
+      )
+      .toBe(true);
+  });
+
+  test('resizing switches mode without errors', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');
-    await expect(page.locator('[data-pinned]')).toHaveCount(1);
     await page.setViewportSize({ width: 800, height: 900 });
     await expect(mode(page)).toHaveAttribute('data-motion-mode', 'mobile');
-    await expect(page.locator('[data-pinned]')).toHaveCount(0);
     await page.setViewportSize({ width: 1280, height: 800 });
     await expect(mode(page)).toHaveAttribute('data-motion-mode', 'desktop');
-    await expect(page.locator('[data-pinned]')).toHaveCount(1);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
@@ -97,9 +122,7 @@ test.describe('desktop', () => {
 
   test('keyboard scrolling works', async ({ page }) => {
     await page.goto('/');
-    // Wait until the pin has added its scroll distance, so End targets the final height.
     await page.waitForLoadState('load');
-    await expect(page.locator('[data-pinned]')).toHaveCount(1);
     await page.waitForTimeout(300);
     await page.locator('body').click({ position: { x: 5, y: 300 } });
     await page.keyboard.press('PageDown');
@@ -132,40 +155,41 @@ test.describe('desktop', () => {
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
     await expect(mode(page)).toHaveAttribute('data-motion-mode', 'desktop');
-    await expect(page.locator('[data-pinned]')).toHaveCount(1);
     await page.goForward();
     await expect(page.getByRole('heading', { level: 1, name: 'Menu' })).toBeVisible();
     expect(errors).toEqual([]);
   });
 });
 
-test('the wine list is a rack of labels: pulling one out shows that wine', async ({ page }) => {
+test('the wine section: barrel wall, the list’s groups, one button (D122)', async ({ page }) => {
   await page.goto('/');
   const section = page.locator('section[aria-labelledby="home-wine"]');
   await expect(section.getByRole('heading', { level: 2, name: 'Wine list' })).toBeAttached();
   await expect(section.getByRole('img', { name: /Wine barrels/ })).toBeAttached();
-  const tabs = section.getByRole('tab');
-  await expect(tabs).toHaveCount(28);
-  const card = section.getByRole('tabpanel');
-  // The first wine is pulled out to start with, and its card reads in full.
-  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
-  await expect(card).toContainText('Pinot Grigio Blush');
-  await expect(card).toContainText('Very soft with aromas of freshly crushed cranberries');
+  await expect(section.getByRole('listitem')).toHaveCount(3);
+  await expect(section).not.toContainText('Very soft with aromas');
   await expect(section).not.toContainText('£');
-  // One tab stop; arrow keys move along the rack.
-  await tabs.first().focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-  await expect(tabs.nth(1)).toBeFocused();
-  await page.keyboard.press('End');
-  await expect(tabs.last()).toBeFocused();
-  // Tapping or clicking a label pulls it out.
-  await section.getByRole('tab', { name: 'Syrah, Red' }).click();
-  await expect(card).toContainText('Molino a Vento · Sicily · 2024/25');
-  await expect(section.getByRole('link', { name: 'See the full wine list' })).toHaveAttribute(
+  await expect(section.getByRole('link', { name: /See the full wine list/ })).toHaveAttribute(
     'href',
     '/menu/#wine',
   );
+});
+
+test('the hero’s Opening times button lands on the times in full words (D120)', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const block = page.locator('#opening-times');
+  await expect(block).toContainText('We are open from Tuesday to Saturday');
+  await expect(block).toContainText('12 pm to 2 pm and 5 pm to 10 pm');
+  await expect(block).toContainText(site.hours.closedNote.text);
+  await expect(page.locator('[data-hero]')).not.toContainText('Open today');
+  await page
+    .locator('[data-hero]')
+    .getByRole('link', { name: /Opening times/ })
+    .click();
+  await expect(page).toHaveURL(/#opening-times$/);
+  await expect(block).toBeInViewport();
 });
 
 test('the booking band runs straight into the footer', async ({ page }) => {
@@ -238,7 +262,7 @@ test('phone: the venue heading comes before its photos, which swipe sideways', a
   const box = (el: HTMLElement) => ({ top: el.offsetTop, left: el.offsetLeft });
   const heading = await venue.getByRole('heading', { name: 'Venue' }).evaluate(box);
   const [first, second] = await venue
-    .locator('[data-step]')
+    .locator('[data-slide]')
     .evaluateAll((els) =>
       els
         .slice(0, 2)

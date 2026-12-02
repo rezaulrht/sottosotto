@@ -86,7 +86,7 @@ The page reads like a slow walk through the space.
 
 | Section | Layout | Data |
 |---|---|---|
-| Menu | Each item: Italian name, English description, price, markers (v) vegetarian and (n) contains nuts; its photo shows under the candle. Grouped by the menu's own sections: A per cominciare, I farinacei, Le specialità, I contorni. Side dishes are text-only for now. | `menu.json` |
+| Menu | Each item: Italian name, English description, price, markers (v) vegetarian and (n) contains nuts; its photo shows under the candle. Grouped by the menu's own sections: Per cominciare, I farinacei, Le specialità, I contorni. Side dishes are text-only for now. | `menu.json` |
 | Dessert | Same item layout. Groups: Peccati di gola, Formaggi. | `desserts.json` |
 | Wine: wine list | Text only, typographic. Grouped by type (White & Rosé, Red, Prosecco & Champagne). Producer, region, vintage where given, tasting note, glass and bottle prices in aligned columns; "bottle only" where there is no glass price. Rows light up under the candle too. Optional filter by type. | `wine.json` `groups` |
 | Wine: bar menu | Follows the wine list on the same tab, same typographic treatment, text only. Sections in order: Martinis, Longs, Shorts, Sparkling cocktails, Beer & cider, Mineral water & juices, Spirits, Coffee & tea, Special coffees, Liqueurs. Prosecco & Champagne is not repeated. | `wine.json` `drinks` |

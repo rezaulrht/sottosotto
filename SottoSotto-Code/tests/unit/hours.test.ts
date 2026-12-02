@@ -4,7 +4,9 @@ import {
   closureFor,
   hoursStatus,
   localMoment,
+  openingTimes,
   shortTime,
+  spokenTime,
   statusText,
   weeklySummary,
   type HoursData,
@@ -91,5 +93,19 @@ describe('formatting', () => {
     expect(shortTime('14:00')).toBe('2');
     expect(shortTime('14:30')).toBe('2:30');
     expect(shortTime('00:00')).toBe('12');
+  });
+});
+
+describe('opening times in words (client meeting, 2026-12-01)', () => {
+  it('spells the open days and times out, with no dashes', () => {
+    expect(openingTimes(hours.weekly)).toEqual([
+      { days: 'Tuesday to Saturday', count: 5, sessions: '12 pm to 2 pm and 5 pm to 10 pm' },
+    ]);
+  });
+
+  it('spoken times carry am or pm', () => {
+    expect(spokenTime('12:00')).toBe('12 pm');
+    expect(spokenTime('14:30')).toBe('2:30 pm');
+    expect(spokenTime('09:00')).toBe('9 am');
   });
 });

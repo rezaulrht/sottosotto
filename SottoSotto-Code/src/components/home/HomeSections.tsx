@@ -5,27 +5,51 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { BookButton } from '@/components/global/BookButton';
-import { ClosedNote } from '@/components/global/ClosedNote';
+import buttons from '@/components/global/BookButton.module.css';
+import { OpeningTimes } from '@/components/global/OpeningTimes';
+import { JumpLink } from '@/components/shared/JumpLink';
 import { Picture } from '@/components/shared/Picture';
-import { StairDescent } from '@/components/shared/StairDescent';
 import { VenuePhoto } from '@/components/shared/VenuePhoto';
 import { desserts, imageFor, menu, site, venue, venuePhoto, wine } from '@/content';
 import type { ManifestEntry } from '@/content/schemas';
 import styles from './HomeSections.module.css';
-import { WineRack, type RackGroup } from './WineRack';
+import { VenueReel } from './VenueReel';
 
-/* ---- 3. Venue teaser: the stair descent (shared with the Venue page) */
+/* ---- 3. Venue: the photos as a reel, with one click to the Venue page or the press */
 
-export function VenueDescent() {
+/**
+ * Client meeting, 2026-12-01 (D121): the four photos side by side to move through (a reel
+ * on laptops, the approved swipe row on phones), plain rectangles with no shaped frames,
+ * and two ways on: "Step inside" opens the Venue page, "Press" glides to the press pages
+ * just below. Replaces the pinned stair descent.
+ */
+export function VenueSection() {
+  const slides = venue.descent.images.map((img) => (
+    <VenuePhoto key={img.src ?? img.alt} image={img} sizes="(min-width: 48em) 72vw, 80vw" fill />
+  ));
   return (
-    <StairDescent images={venue.descent.images} labelledBy="home-venue">
-      <h2 id="home-venue" className={styles.heading}>
-        Venue
-      </h2>
-      <Link href="/venue/" className={styles.textLink}>
-        Step inside
-      </Link>
-    </StairDescent>
+    <section className={styles.venue} aria-labelledby="home-venue">
+      <div className={`container ${styles.venueHead}`}>
+        <h2 id="home-venue" className={styles.heading}>
+          Venue
+        </h2>
+        <div className={styles.venueLinks}>
+          <Link
+            href="/venue/"
+            className={`${buttons.button} ${buttons.outline} ${styles.venueLink}`}
+          >
+            Step inside <span aria-hidden="true">→</span>
+          </Link>
+          <JumpLink
+            to="home-press"
+            className={`${buttons.button} ${buttons.outline} ${styles.venueLink}`}
+          >
+            Press <span aria-hidden="true">↓</span>
+          </JumpLink>
+        </div>
+      </div>
+      <VenueReel slides={slides} label="Venue photos" />
+    </section>
   );
 }
 
@@ -141,37 +165,42 @@ export function MenuCourses() {
   );
 }
 
-/* ---- 5. Wine list: a rack of labels in front of the barrel wall (D77) */
+/* ---- 5. Wine list: the barrel wall, what the list holds, and one way in */
 
+/**
+ * Client meeting, 2026-12-01 (D122): the rack of wine cards and their notes is gone (the
+ * full list already has them). What stays: the barrel wall, the heading, the list's own
+ * groups as a quiet line (from wine.json, so never out of date), and one button that opens
+ * the Wine tab of the Menu page.
+ */
 export function WineList() {
   const title = `${wine.tab.label} list`;
   const photo = venuePhoto(venue.home.wine);
-  const groups: RackGroup[] = wine.groups.map((g) => ({
-    id: g.id,
-    name: g.name,
-    wines: g.wines.map((w) => ({
-      id: w.id,
-      name: w.name,
-      producer: w.producer,
-      region: w.region,
-      vintage: w.vintage,
-      note: w.note,
-    })),
-  }));
+  const groups = wine.groups.map((g) => ({ id: g.id, name: g.name, count: g.wines.length }));
   return (
     <section className={styles.cellar} aria-labelledby="home-wine">
       {photo ? (
         <div className={styles.cellarPhoto}>
-          <Picture image={photo} alt={venue.home.wine.alt} sizes="(min-width: 64em) 50vw, 100vw" />
+          <Picture image={photo} alt={venue.home.wine.alt} sizes="(min-width: 64em) 60vw, 100vw" />
         </div>
       ) : null}
       <div className={`container ${styles.cellarInner}`}>
         <h2 id="home-wine" className={styles.heading} data-effect="reveal-lines">
           {title}
         </h2>
-        <WineRack groups={groups} />
-        <Link href={`/menu/#${wine.tab.id}`} className={styles.textLink}>
-          See the full {wine.tab.label.toLowerCase()} list
+        <ul className={styles.wineGroups} data-rise="">
+          {groups.map((g) => (
+            <li key={g.id}>
+              <span className={styles.wineGroupName}>{g.name}</span>
+              <span className={styles.wineGroupCount}>{g.count} wines</span>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href={`/menu/#${wine.tab.id}`}
+          className={`${buttons.button} ${buttons.outline} ${styles.wineButton}`}
+        >
+          See the full {wine.tab.label.toLowerCase()} list <span aria-hidden="true">→</span>
         </Link>
       </div>
     </section>
@@ -180,20 +209,20 @@ export function WineList() {
 
 /* ---- 6. Booking band: a set table, and a card framed like a place card */
 
-export function BookingBand({ hoursSummary }: { hoursSummary: string }) {
+export function BookingBand() {
   return (
     <section className={styles.band} aria-labelledby="home-book" data-meets-footer="">
       <div className={styles.bandMedia} data-effect="slow-zoom">
         <VenuePhoto image={venue.home.booking} sizes="100vw" fill />
       </div>
       <div className={`container ${styles.bandInner}`}>
-        <div className={styles.bandCard}>
+        {/* data-section: the hero's "Opening times" button lands on this card, not the photo above. */}
+        <div className={styles.bandCard} data-section="">
           <h2 id="home-book" className={styles.bandHeading} data-effect="reveal-lines">
             Reserve your table
           </h2>
           <p className={styles.bandNote}>{site.copy.bookingNote}</p>
-          <p className={styles.bandHours}>{hoursSummary}</p>
-          <ClosedNote className={styles.bandClosed} />
+          <OpeningTimes id="opening-times" className={styles.bandHours} />
           <BookButton />
         </div>
       </div>

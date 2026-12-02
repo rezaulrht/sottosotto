@@ -1,0 +1,139 @@
+/* Home venue reel (D121). Phones: the swipe row the client approved. Laptops: one large
+   photo at a time, the next waiting at the edge, gold arrows and a filling hairline. */
+.reel {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.track {
+  display: flex;
+  gap: var(--space-3);
+  padding-inline: var(--margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin);
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.track:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 80%;
+  aspect-ratio: 4 / 5;
+  max-height: 70svh;
+  overflow: hidden;
+  border-radius: var(--radius-1);
+  scroll-snap-align: start;
+}
+/* A soft warm vignette, as in the cellar's own light. */
+.slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgb(36 20 10 / 0.45));
+  pointer-events: none;
+}
+
+/* Controls only where there is a pointer to use them; phones swipe. */
+.controls {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .track {
+    gap: var(--space-5);
+  }
+  .slide {
+    flex-basis: min(72vw, 68rem);
+    aspect-ratio: 16 / 10;
+    max-height: 78svh;
+    border-radius: var(--radius-0);
+  }
+  .slide :global(img) {
+    transition:
+      transform 1.4s var(--ease-out),
+      filter var(--dur-slow) var(--ease-out);
+  }
+  /* Photos waiting at the edge rest a little darker; the one in view is lit. */
+  .slide:not([data-active]) :global(img) {
+    filter: brightness(0.55) saturate(0.85);
+  }
+  .slide[data-active]:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .counter {
+    margin: 0;
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--bone-300);
+  }
+  .current {
+    font-size: 1.5rem;
+    color: var(--bone-100);
+  }
+  .total {
+    font-size: 1rem;
+  }
+  .progress {
+    position: relative;
+    height: 1px;
+    background: color-mix(in srgb, var(--bone-100) 18%, transparent);
+  }
+  .progress span {
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    transform-origin: left;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .arrows {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 80%, transparent);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--color-accent);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out),
+      opacity var(--dur-micro) var(--ease-out);
+  }
+  .arrow:hover:not(:disabled) {
+    background: var(--color-accent);
+    color: var(--ink-900);
+  }
+  .arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide :global(img),
+  .progress span {
+    transition: none;
+  }
+}

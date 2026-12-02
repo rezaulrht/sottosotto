@@ -1,0 +1,63 @@
+/* Opening times (D120). One typeface, Spectral: the label in its small caps, the days in
+   roman, the times in italic gold, the closed days in roman below a hairline. */
+.block {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin: 0;
+  font-family: var(--font-display);
+  scroll-margin-top: calc(var(--header-h-compact) + var(--space-8));
+}
+.block p {
+  margin: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-label);
+  font-size: var(--step-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: lowercase;
+  color: var(--color-accent);
+}
+
+.icon {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-accent);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-1);
+}
+.days {
+  font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+  line-height: 1.25;
+  color: var(--bone-100);
+}
+.times {
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.02rem + 0.3vw, 1.3rem);
+  line-height: 1.35;
+  color: var(--color-accent);
+}
+
+/* The closed days: set apart by a hairline, full brightness, with the calendar mark. */
+.closed {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 34ch;
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  font-size: clamp(1.05rem, 1rem + 0.2vw, 1.15rem);
+  line-height: 1.45;
+  color: var(--bone-100);
+}
+.closed .icon {
+  margin-top: 0.2em;
+}

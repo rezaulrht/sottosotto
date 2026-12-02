@@ -9,7 +9,7 @@
     "philosophyHeading": "Our Food Is Our Culture",
     "philosophyFull": [
       "The main characteristic of our cuisine is simplicity. We rely on the quality of our ingredients rather than on elaborate preparation.",
-      "We also like to offer traditional Italian dishes with a contemporary twist because we strongly believe in those 'Sapori' (flavours).",
+      "We like to offer traditional Italian dishes with a contemporary twist because we strongly believe in those 'Sapori' (flavours).",
       "With our finest ingredients coming from Italy, and all of our fresh vegetables, seafood and meats sourced locally, we are able to ensure that you get the best quality dining that will exceed your expectations."
     ],
     "_philosophyFullNote": "First paragraph uses the footer wording. The menu section of the current site reads \"is it's simplicity\" (typo).",
@@ -124,9 +124,9 @@
       }
     ],
     "closedNote": {
-      "text": "We are closed on Mondays and Sundays, Christmas Day & from 1st - 14th January",
+      "text": "We are closed on Mondays and Sundays, Christmas Day and from 1st to 14th January",
       "confirmed": true,
-      "_note": "Word for word from the current site's footer (targets/sottosotto-site/index.html line 766); confirmed by the user, 2026-12-01 (D118). Shown on Find Us, Book and Home's booking band."
+      "_note": "Word for word from the current site's footer (targets/sottosotto-site/index.html line 766); confirmed by the user, 2026-12-01 (D118). The client asked for words instead of dashes and symbols at the 2026-12-01 meeting, so \"&\" became \"and\" and \"1st - 14th\" became \"1st to 14th\" (D120). Shown on the Home hero, Find Us, Book and Home's booking band."
     },
     "_closuresNote": "From the current site's footer (\"closed ... Christmas Day & from 1st - 14th January\"); confirmed by the user, 2026-12-01 (D118).",
     "_timesNote": "Unknown whether 14:00 and 22:00 are last orders or closing times. See OPEN_QUESTIONS Q13."
