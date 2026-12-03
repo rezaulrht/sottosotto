@@ -32,7 +32,7 @@ describe('mock guard report', () => {
   it('flags the known placeholders in the real data', () => {
     const flags = flaggedValues(rawFiles);
     const paths = flags.map((f) => `${f.file}:${f.path}`);
-    expect(paths).toEqual(expect.arrayContaining(['venue.json:setting.fact', 'venue.json:story']));
+    expect(paths).toEqual(expect.arrayContaining(['venue.json:setting.fact']));
     // The three estimated bar allergen sets were removed (D118): only the client's data.
     expect(countByReason(flags).estimatedAllergens ?? 0).toBe(0);
   });

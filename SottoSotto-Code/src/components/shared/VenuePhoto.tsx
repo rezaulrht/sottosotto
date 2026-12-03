@@ -61,7 +61,10 @@ export function VenuePhoto({
           />
         ) : (
           <div className={styles.placeholder} role="img" aria-label={image.alt} data-placeholder="">
-            <span aria-hidden="true">{image.alt}</span>
+            <span aria-hidden="true">
+              <span className={styles.toCome}>Photo to come</span>
+              {image.alt}
+            </span>
           </div>
         )}
       </div>

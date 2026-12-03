@@ -43,7 +43,7 @@
   },
   "setting": {
     "heading": "On North Parade",
-    "lead": "Sotto Sotto is on North Parade.",
+    "lead": "Sotto Sotto is under North Parade, in a historic cellar beneath the road.",
     "fact": {
       "text": "North Parade is a historic Georgian street and promenade in central Bath, designed by John Wood the Elder in 1741, built in honey-coloured Bath stone, with views over the River Avon and Parade Gardens.",
       "needsVerification": true,
@@ -52,33 +52,21 @@
     },
     "close": "Leave the street, take the stairs, and step inside.",
     "image": {
-      "mock": false,
-      "src": "commons/Bath, Somerset - 01.jpg",
-      "alt": "The River Avon in Bath, seen from North Parade Bridge",
-      "caption": null,
-      "credit": {
-        "author": "Benjamin Smith",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath,_Somerset_-_01.jpg"
-      },
-      "_note": "Openly licensed street photo from Wikimedia Commons (D63), downloaded with the user's OK on 2026-11-15. Original in sotto sotto assets/commons/. The credit line must stay with the photo. Can be replaced by the client's own photo."
-    }
+      "mock": true,
+      "src": null,
+      "alt": "North Parade from the street, the way down to the restaurant",
+      "caption": null
+    },
+    "_leadNote": "Antonio's words in the client meeting, 2026-12-01 (Part 2, 19:05; Part 3, 00:44): the restaurant is a cellar under the road, not in a building's basement (D124).",
+    "_imageNote": "Asif's photo of North Parade from the street goes here (night is fine; client meeting 2026-12-01, V5). Until it comes, a marked placeholder holds its place (user, 2026-12-03, D125). When it comes: set src, mock: false and a real alt, run npm run images. If it never comes, see _fallbacks."
   },
   "stairs": {
     "_note": "The street as you go down the stairs (D80): a different photo from the street section above it. At the foot of the stairs, the entrance: the door you reach as the line ends (D96).",
     "image": {
-      "mock": false,
-      "src": "commons/Bath, North Parade Road - night.jpg",
-      "alt": "North Parade in Bath at night: a wet road under street lamps beside the Georgian terrace",
-      "caption": null,
-      "credit": {
-        "author": "Lewis Clarke",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath_,_North_Parade_Road_-_geograph.org.uk_-_7905071.jpg"
-      },
-      "_note": "Openly licensed photo from Wikimedia Commons, downloaded with the user's OK on 2026-11-19 (D80). Original (2400 px copy) in sotto sotto assets/commons/. The credit line must stay with the photo."
+      "mock": true,
+      "src": null,
+      "alt": "The road above the stairs down to Sotto Sotto",
+      "caption": null
     },
     "entrance": {
       "mock": false,
@@ -86,180 +74,157 @@
       "alt": "The Sotto Sotto sign hanging from an iron bracket at night, a blue Entrance sign lit below it",
       "caption": null,
       "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-    }
+    },
+    "_imageNote": "The street overhead as you go down the stairs: Asif's road photo when it comes (V5). Until then a marked placeholder holds its place (D125). When it comes: set src, mock: false and a real alt, run npm run images."
   },
-  "story": {
-    "toConfirm": true,
-    "heading": "Our story",
-    "paragraphs": [
-      "The name means underground, and so is the restaurant: old cellars in the basement of a Georgian building on North Parade, below the street.",
-      "Three Italians opened it at the end of 2011, after almost two years of planning: Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia. They put their savings into it, refurbished the basement and spent months refining the menu."
-    ],
-    "quote": {
-      "text": "We keep up with Italy, not with what people are doing here. We look to Italy.",
-      "by": "Antonio Abategiovanni",
-      "source": "The Bath Chronicle"
-    },
-    "image": {
-      "mock": false,
-      "src": "client-2026-11-30/05-relief-two-figures.png",
-      "alt": "A carved stone relief of two classical figures set into the stone wall",
-      "caption": null,
-      "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-    },
-    "_note": "From the press pages the client sent (D97): The Bath Chronicle, 26 January 2012 (three founders, almost two years of planning, savings, refurbished basement, months on the menu, the quote); The Bath Magazine, February 2012 (opened in December by its joint owners; the name means 'underground'; a vault below the city streets); Western Daily Press, 10 March 2012 (opened at the end of 2011; old cellars in the basement of a Georgian building). Press dates are not shown (D92). toConfirm: the client confirms the founders can be named today (Q34)."
+  "restaurant": {
+    "_note": "Our Restaurant (client meeting 2026-12-01, D124): every venue photo in one reel, no names or captions. The dining room and vault, then the bar, the drinks right after the bar (client), the cellar, the stonework.",
+    "heading": "Our Restaurant",
+    "images": [
+      {
+        "mock": false,
+        "src": "client-2026-11-30/03-dining-room-banquette.png",
+        "alt": "Tables laid with white napkins beside a long leather banquette under the curved stone wall",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/07-tables-down-the-vault.png",
+        "alt": "A row of set tables running down the vault beside the banquette, lamps along the ceiling",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/08-table-candles-close.png",
+        "alt": "Wine glasses, folded napkins and a lit candle on a table, the long tables beyond",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/02-table-candlelit-wide.png",
+        "alt": "A table set for dinner by candlelight: folded white napkins, wine glasses and a small bottle of oil",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/12-bar-arched.png",
+        "alt": "The bar under the arched stone vault, glasses hanging above the counter and bottles lit on the shelves",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/21-bar-bottles.png",
+        "alt": "Bottles lit on the shelves behind the bar, against the stone wall",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/11-cocktail-highball.png",
+        "alt": "A highball of amber cocktail with lemon and mint on the bar",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/16-cocktail-raspberry.png",
+        "alt": "A red cocktail over crushed ice with a raspberry and lime",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/18-cocktail-smoke.png",
+        "alt": "A cocktail poured through smoke into a glass with an orange twist and cherry",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/22-wine-racks.png",
+        "alt": "Racks of wine bottles lit warm in the cellar",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/17-wine-barrels.png",
+        "alt": "Wine barrels set into the stone wall around a rack of bottles; the top barrel reads Sotto Sotto",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/10-urn-etching.png",
+        "alt": "An urn etched into frosted glass, dated MMXI, with the cellar glowing behind",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/09-waterfall-sign.png",
+        "alt": "A water wall with the Sotto Sotto name, between green planting",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/06-frieze-procession.png",
+        "alt": "A carved frieze of a procession of figures under garlands of grapes",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/05-relief-two-figures.png",
+        "alt": "A carved stone relief of two classical figures set into the stone wall",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/14-lion-relief.png",
+        "alt": "A terracotta lion's head relief on the stone wall",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/15-winged-helmet.png",
+        "alt": "A winged bronze helmet mounted on the stone wall",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/01-bacchus-railings.png",
+        "alt": "A bronze head of Bacchus crowned with grapes, on iron railings",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      },
+      {
+        "mock": false,
+        "src": "client-2026-11-30/13-golden-torso.png",
+        "alt": "A golden classical torso on a plinth against the stone wall",
+        "caption": null,
+        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+      }
+    ]
   },
   "wall": {
-    "_note": "The Venue page wall (D77, reworked D94): the stone texture behind the vault, and the rooms in chapters of large niches. layout: hall (one wide arched window that opens as you scroll), pair, row or stonework. shape: arch, round or plaque.",
+    "_note": "The stone wall behind the lower half of the Venue page (D77). Asif is sending a newer stone photo (V9).",
     "texture": {
       "mock": false,
       "src": "client-2026-11-19/32-wall-texture-9.jpg",
       "alt": "The stone wall of the vault, lit from one side",
       "caption": null,
       "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
-    },
-    "rooms": [
-      {
-        "id": "vault",
-        "heading": "The vault",
-        "layout": "hall",
-        "images": [
-          {
-            "mock": false,
-            "src": "client-2026-11-30/03-dining-room-banquette.png",
-            "alt": "Tables laid with white napkins beside a long leather banquette under the curved stone wall",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/07-tables-down-the-vault.png",
-            "alt": "A row of set tables running down the vault beside the banquette, lamps along the ceiling",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/08-table-candles-close.png",
-            "alt": "Wine glasses, folded napkins and a lit candle on a table, the long tables beyond",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          }
-        ]
-      },
-      {
-        "id": "bar",
-        "heading": "The bar",
-        "layout": "hall",
-        "images": [
-          {
-            "mock": false,
-            "src": "client-2026-11-30/21-bar-bottles.png",
-            "alt": "Bottles lit on the shelves behind the bar, against the stone wall",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/11-cocktail-highball.png",
-            "alt": "A highball of amber cocktail with lemon and mint on the bar",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/16-cocktail-raspberry.png",
-            "alt": "A red cocktail over crushed ice with a raspberry and lime",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/18-cocktail-smoke.png",
-            "alt": "A cocktail poured through smoke into a glass with an orange twist and cherry",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          }
-        ]
-      },
-      {
-        "id": "cellar",
-        "heading": "The cellar",
-        "layout": "row",
-        "images": [
-          {
-            "mock": false,
-            "src": "client-2026-11-30/17-wine-barrels.png",
-            "alt": "Wine barrels set into the stone wall around a rack of bottles; the top barrel reads Sotto Sotto",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/10-urn-etching.png",
-            "alt": "An urn etched into frosted glass, dated MMXI, with the cellar glowing behind",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/09-waterfall-sign.png",
-            "alt": "A water wall with the Sotto Sotto name, between green planting",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          }
-        ]
-      },
-      {
-        "id": "stonework",
-        "heading": "The stonework",
-        "layout": "stonework",
-        "images": [
-          {
-            "mock": false,
-            "src": "client-2026-11-30/06-frieze-procession.png",
-            "alt": "A carved frieze of a procession of figures under garlands of grapes",
-            "caption": null,
-            "shape": "plaque",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/15-winged-helmet.png",
-            "alt": "A winged bronze helmet mounted on the stone wall",
-            "caption": null,
-            "shape": "round",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/01-bacchus-railings.png",
-            "alt": "A bronze head of Bacchus crowned with grapes, on iron railings",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          },
-          {
-            "mock": false,
-            "src": "client-2026-11-30/13-golden-torso.png",
-            "alt": "A golden classical torso on a plinth against the stone wall",
-            "caption": null,
-            "shape": "arch",
-            "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
-          }
-        ]
-      }
-    ]
+    }
   },
   "bookingPrompt": {
     "heading": "See it for yourself",
@@ -280,6 +245,35 @@
       "alt": "Tables set for dinner beside a leather banquette, candles lit, under the stone wall",
       "caption": null,
       "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+    }
+  },
+  "_fallbacks": {
+    "_note": "The two Wikimedia Commons photos taken off the Venue page after the client meeting (2026-12-01, D124): the restaurant does not own them. Kept here, unused and not built, in case Asif cannot send his own. To use one again: move it back to setting.image or stairs.image; its credit line then shows under it automatically.",
+    "river": {
+      "mock": false,
+      "src": "commons/Bath, Somerset - 01.jpg",
+      "alt": "The River Avon in Bath, seen from North Parade Bridge",
+      "caption": null,
+      "credit": {
+        "author": "Benjamin Smith",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath,_Somerset_-_01.jpg"
+      },
+      "_note": "Openly licensed street photo from Wikimedia Commons (D63), downloaded with the user's OK on 2026-11-15. Original in sotto sotto assets/commons/. The credit line must stay with the photo. Can be replaced by the client's own photo."
+    },
+    "street": {
+      "mock": false,
+      "src": "commons/Bath, North Parade Road - night.jpg",
+      "alt": "North Parade in Bath at night: a wet road under street lamps beside the Georgian terrace",
+      "caption": null,
+      "credit": {
+        "author": "Lewis Clarke",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath_,_North_Parade_Road_-_geograph.org.uk_-_7905071.jpg"
+      },
+      "_note": "Openly licensed photo from Wikimedia Commons, downloaded with the user's OK on 2026-11-19 (D80). Original (2400 px copy) in sotto sotto assets/commons/. The credit line must stay with the photo."
     }
   }
 }

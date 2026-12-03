@@ -1,5 +1,6 @@
-/* Home venue reel (D121). Phones: the swipe row the client approved. Laptops: one large
-   photo at a time, the next waiting at the edge, gold arrows and a filling hairline. */
+/* Venue photo reel (Home D121, Venue D124). Phones: the swipe row the client approved.
+   Laptops: one large photo at a time, the next waiting at the edge, gold arrows and a
+   filling hairline. */
 .reel {
   display: grid;
   gap: var(--space-5);
@@ -41,9 +42,49 @@
   pointer-events: none;
 }
 
-/* Controls only where there is a pointer to use them; phones swipe. */
+/* Controls only where there is a pointer to use them; phones swipe. A reel that moves by
+   itself keeps its counter and pause button on phones too (D124). */
 .controls {
   display: none;
+}
+@media (max-width: 47.99em) {
+  .reel[data-autoplay] .controls,
+  .reel:has(.toggle) .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .controls .progress,
+  .controls .arrow:not(.toggle) {
+    display: none;
+  }
+  .counter {
+    margin: 0;
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--bone-300);
+  }
+  .current {
+    color: var(--bone-100);
+  }
+  .arrows {
+    display: flex;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--color-accent);
+  }
+}
+.toggle span {
+  font-size: 0.75rem;
+  letter-spacing: -0.1em;
 }
 
 @media (min-width: 48em) {

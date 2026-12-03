@@ -21,7 +21,6 @@ export type Effect = Partial<Record<MotionMode, EffectFn>>;
 
 const LOADERS: Record<string, () => Promise<{ default: Effect }>> = {
   'reveal-lines': () => import('./effects/reveal-lines'),
-  'word-reveal': () => import('./effects/word-reveal'),
   'image-unmask': () => import('./effects/image-unmask'),
   'slow-zoom': () => import('./effects/slow-zoom'),
 };

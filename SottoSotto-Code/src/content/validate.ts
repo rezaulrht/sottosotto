@@ -107,10 +107,27 @@ export function validateContent(raw: RawFiles): Content {
   // ---- Cross-file checks (only on files that parsed)
 
   // Each photo is shown in one place only (D94): no venue photo twice, here or in parking.
+  // Home's venue reel (`descent`) is a preview of the Venue page, so its photos may also be
+  // in Our Restaurant, which shows every photo (client meeting 2026-12-01, D124).
   if (venue && site) {
     const seen = new Set<string>();
     const places = site.parking.flatMap((p) => (p.image?.src ? [p.image] : []));
-    for (const ref of [...venueImageRefs(venue), ...places]) {
+    const preview = new Set(venue.descent.images.map((i) => i.src));
+    const refs = venueImageRefs(venue).filter(
+      (ref) => !venue.descent.images.includes(ref as never),
+    );
+    for (const ref of [...refs, ...places]) {
+      if (
+        ref.src &&
+        preview.has(ref.src) &&
+        !venue.restaurant.images.some((i) => i.src === ref.src)
+      ) {
+        issues.push({
+          file: 'venue.json',
+          path: `image "${ref.src}"`,
+          message: `"${ref.src}" is in Home's venue reel and somewhere other than Our Restaurant. Each photo may appear in one place only (D94, D124).`,
+        });
+      }
       if (!ref.src) continue;
       if (seen.has(ref.src)) {
         issues.push({

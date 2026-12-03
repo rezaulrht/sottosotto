@@ -4,7 +4,7 @@ Nothing here may be guessed. When a question is answered, update the data or doc
 
 **Blocks launch** = cannot go live without it. **Blocks build** = that part cannot be finished without it.
 
-Last updated 2026-11-14 (Update 1). Answered and removed: Q7 (no second video, D119), Q1, Q14, Q21, Q29, Q30, Q53, Q57 (user, 2026-12-01: contact, closures, page titles and the press pages are confirmed; the three estimated cocktail allergens are removed; the car park address is the club's own, D118), Q35 (an item with none of the client's allergens simply gets no red line, D100), Q8, Q50 and Q51 (booking: Book a Table opens the restaurant's Hospres page, D84), Q6 (venue photos: the client sent 32 new photos on 2026-11-19, D76), Q19 (signature dishes: Home shows the menu's courses instead, D68), Q25 (Hospres in a sheet: no longer needed, D59), Q2 (parking list: replaced by Q30), Q17 (privacy policy: used as is, D25), Q20 (architecture approved), Q26 (placeholder video, D50), Q43 (static map, D42), Q44 (Next.js, D30), Q46 (tools approved), Q49 (branching, D49).
+Last updated 2026-11-14 (Update 1). Answered and removed: Q34 (Our story: the client said the press got it wrong; removed, D124), Q7 (no second video, D119), Q1, Q14, Q21, Q29, Q30, Q53, Q57 (user, 2026-12-01: contact, closures, page titles and the press pages are confirmed; the three estimated cocktail allergens are removed; the car park address is the club's own, D118), Q35 (an item with none of the client's allergens simply gets no red line, D100), Q8, Q50 and Q51 (booking: Book a Table opens the restaurant's Hospres page, D84), Q6 (venue photos: the client sent 32 new photos on 2026-11-19, D76), Q19 (signature dishes: Home shows the menu's courses instead, D68), Q25 (Hospres in a sheet: no longer needed, D59), Q2 (parking list: replaced by Q30), Q17 (privacy policy: used as is, D25), Q20 (architecture approved), Q26 (placeholder video, D50), Q43 (static map, D42), Q44 (Next.js, D30), Q46 (tools approved), Q49 (branching, D49).
 
 ## Client: facts
 
@@ -15,7 +15,6 @@ Last updated 2026-11-14 (Update 1). Answered and removed: Q7 (no second video, D
 | Q12 | Exact wording of the allergy note and the sourcing note on the printed menu. We hold paraphrases only. | Menu, Dessert and Wine sections | Launch |
 | Q15 | What is the 125 ml price for still wines by the glass? The list says 125 ml is available but gives no price. | Wine list | No (can show the note only) |
 | Q27 | Are the dessert and cheese prices still right? They come from the old website PDF; they are not on the November 2026 menu. | Prices shown on the Dessert section | Launch |
-| Q34 | Our story is now written from the press pages the client sent (D97): opened at the end of 2011 by Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia, after almost two years of planning; the name means 'underground'; Antonio's quote to The Bath Chronicle. Is all of it still right today, and can the three be named? | Venue page "Our story" | Launch |
 
 ## Client: menu and allergens
 

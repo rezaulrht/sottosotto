@@ -82,7 +82,7 @@ Total: 27 assigned + 8 spare = 35.
 | Logo in vector format (SVG/AI/EPS) | Header, footer, favicon, social image | Placeholder **(MOCK)**. The current site has only a 300 × 115 PNG |
 | Brand colours and fonts | Whole site | Placeholders **(MOCK)** from `DESIGN_SYSTEM.md` |
 | Bar menu images | — | Not needed: the Wine tab, bar menu included, is text only |
-| Street photo (Venue 3a) | Venue "The street" | `commons/Bath, Somerset - 01.jpg` from Wikimedia Commons, Benjamin Smith, CC BY-SA 4.0; credit line required (D63) |
+| Street and river photos (Venue) | Venue "On North Parade" and the stairs | Asif is sending his own (client meeting 2026-12-01, D124). The two Wikimedia Commons photos (Benjamin Smith's river, CC BY-SA 4.0; Lewis Clarke's North Parade at night, CC BY-SA 2.0) are off the site and parked in `venue.json` `_fallbacks`, credits included, in case his do not come. Until his arrive, a marked "Photo to come" placeholder holds each place (`setting.image`, `stairs.image`, mock, D125) |
 | Find Us map | Find Us, Home teaser | Drawn by `npm run map` from an OpenStreetMap extract (Overpass API, 2026-11-16, ODbL, "© OpenStreetMap contributors"). The raw extract is in `.cache/map/osm.json` (not in git); to refresh it, re-run the Overpass query in `scripts/map.ts`'s box (D64) |
 | Concrete texture | Site background | From the current site: `sottosottobackground2.jpg` (2879 × 1391), kept in `sotto sotto assets/old-site/`; web copy `public/textures/concrete-1440.*` (D55) |
 | Social share image | Link previews | To be made once photos and logo arrive |

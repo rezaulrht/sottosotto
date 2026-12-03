@@ -5,7 +5,6 @@ import venue from '../../data/venue.json' with { type: 'json' };
 /* M5 Venue page (BUILD_PLAN M5 "done when"). */
 
 const stairs = (page: Page) => page.locator('[data-venue-stairs]');
-const wall = (page: Page) => page.locator('[data-venue-wall]');
 
 test('the North Parade sentence is exactly as in venue.json and flagged for verification', async ({
   page,
@@ -22,62 +21,79 @@ test('the North Parade sentence is exactly as in venue.json and flagged for veri
   });
 });
 
-test("the street photo is credited; the venue photos are the client's own, not flagged", async ({
-  page,
-}) => {
+test("only the restaurant's own photos: no Wikimedia, no Our Story (D124)", async ({ page }) => {
   await page.goto('/venue/');
-  // No placeholders left: the venue photos are the client's own (D76).
-  await expect(page.locator('main [data-placeholder]')).toHaveCount(0);
-  await expect(page.getByRole('img', { name: venue.wall.rooms[0]!.images[0]!.alt })).toBeAttached();
+  // Asif's two photos have their places kept, marked "Photo to come" (D125).
+  await expect(page.locator('main [data-placeholder]')).toHaveCount(2);
+  await expect(page.locator('#venue-street').locator('xpath=ancestor::section')).toContainText(
+    'Photo to come',
+  );
+  await expect(page.locator('main')).not.toContainText('Wikimedia');
+  await expect(page.locator('main')).not.toContainText(/Lewis Clarke|Benjamin Smith/);
+  await expect(page.getByRole('heading', { name: 'Our story' })).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('The Bath Chronicle');
+  await expect(page.locator('main')).toContainText(venue.setting.lead);
+  // The two Wikimedia photos are parked in the data in case Asif cannot send his own.
+  expect(venue._fallbacks.river.credit.author).toBe('Benjamin Smith');
+  expect(venue._fallbacks.street.credit.author).toBe('Lewis Clarke');
   const { flags } = JSON.parse(readFileSync('content-report.json', 'utf8')) as {
     flags: Array<{ file: string; path: string; reasons: string[] }>;
   };
-  const photos = flags.filter((f) => f.file === 'venue.json' && /image/.test(f.path));
-  expect(photos).toEqual([]);
-  const street = page.getByRole('img', { name: venue.setting.image.alt });
-  await expect(street).toBeAttached();
-  await expect(
-    page.getByText(/Photo: Benjamin Smith, CC BY-SA 4.0, via Wikimedia Commons/),
-  ).toBeAttached();
+  // The only flagged photos are the two placeholders, so production waits for them.
+  expect(
+    flags
+      .filter((f) => f.file === 'venue.json' && /image/.test(f.path))
+      .map((f) => f.path)
+      .sort(),
+  ).toEqual(['setting.image', 'stairs.image']);
 });
 
-const roomImages = venue.wall.rooms.flatMap((r) => r.images);
-
-test('the rooms: a chapter per room, every photo once, large enough to look into (D94)', async ({
+test('Our Restaurant: every photo in one reel, no names, no shaped frames (D124)', async ({
   page,
 }) => {
   await page.goto('/venue/');
-  for (const room of venue.wall.rooms) {
-    await expect(page.getByRole('heading', { level: 3, name: room.heading })).toBeAttached();
+  const section = page.locator('section[aria-labelledby="venue-restaurant"]');
+  await expect(section.getByRole('heading', { level: 2, name: 'Our Restaurant' })).toBeAttached();
+  for (const name of ['The vault', 'The bar', 'The cellar', 'The stonework']) {
+    await expect(page.getByRole('heading', { name })).toHaveCount(0);
   }
-  await expect(wall(page).locator('figure')).toHaveCount(roomImages.length);
-  for (const img of roomImages) {
-    await expect(wall(page).getByRole('img', { name: img.alt })).toHaveCount(1);
+  await expect(section.locator('[data-slide]')).toHaveCount(venue.restaurant.images.length);
+  await expect(section.locator('figcaption')).toHaveCount(0);
+  for (const img of venue.restaurant.images) {
+    await expect(section.getByRole('img', { name: img.alt })).toHaveCount(1);
   }
-  // The hall window spans the content width; the niches are far larger than the old 214 px.
-  const hall = await wall(page).locator('[data-venue-hall]').first().boundingBox();
-  expect(hall!.width).toBeGreaterThan(page.viewportSize()!.width * 0.7);
-  const niche = await wall(page).locator('[data-venue-room="row"] figure').first().boundingBox();
-  expect(niche!.width).toBeGreaterThan(280);
-  // Arches have a round top: the frame's top corners are fully rounded.
-  const radius = await wall(page)
-    .locator('[data-venue-room="row"] figure')
-    .first()
-    .locator('div')
-    .first()
-    .evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
-  expect(parseFloat(radius)).toBeGreaterThan(50);
-  // No photo appears twice anywhere on the page.
-  const srcs = await page
-    .locator('main img')
-    .evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).alt).filter(Boolean));
-  expect(new Set(srcs).size).toBe(srcs.length);
-  // Our story sits in a niche beside its heading.
-  await expect(page.getByRole('img', { name: venue.story.image.alt })).toBeAttached();
-  await expect(page.getByRole('heading', { name: venue.story.heading })).toBeVisible();
+  // Plain rectangles everywhere on the page: no arch, round or plaque frames.
+  const radii = await page
+    .locator('main figure > div')
+    .evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius)));
+  expect(Math.max(...radii)).toBeLessThan(20);
+  // The drinks come straight after the bar (client).
+  const srcs = venue.restaurant.images.map((i) => i.src);
+  const bar = srcs.findIndex((s) => s.includes('bar-bottles'));
+  expect(srcs.slice(bar + 1, bar + 4).every((s) => s.includes('cocktail'))).toBe(true);
 });
 
-test('the stairs: held while scrolling, the street closes overhead and the line arrives', async ({
+test('Our Restaurant moves on by itself, five seconds a photo, even under the pointer (D125)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Pointer: laptops');
+  await page.goto('/venue/');
+  const section = page.locator('section[aria-labelledby="venue-restaurant"]');
+  const slides = section.locator('[data-slide]');
+  await slides.first().scrollIntoViewIfNeeded();
+  // A pointer resting on the photos does not stop them (client: keep it moving).
+  await slides.first().hover();
+  await expect(slides.nth(1)).toHaveAttribute('data-active', '', { timeout: 7000 });
+  await expect(slides.nth(2)).toHaveAttribute('data-active', '', { timeout: 7000 });
+  // The visitor can stop it.
+  await section.getByRole('button', { name: 'Pause the photos' }).click();
+  await expect(section.getByRole('button', { name: 'Play the photos' })).toBeVisible();
+  await page.waitForTimeout(6000);
+  await expect(slides.nth(2)).toHaveAttribute('data-active', '');
+});
+
+test('the stairs: held while scrolling, the line arrives and the entrance rises', async ({
   page,
 }) => {
   await page.goto('/venue/');
@@ -100,17 +116,14 @@ test('the stairs: held while scrolling, the street closes overhead and the line 
   await expect
     .poll(() => lines.last().evaluate((el) => Number(getComputedStyle(el).opacity)))
     .toBeGreaterThan(0.95);
-  const clip = await page
-    .locator('[data-venue-stairs] [aria-hidden] picture')
-    .last()
-    .evaluate((el) => getComputedStyle(el.parentElement!).clipPath);
-  expect(clip).toContain('inset');
+  // The entrance waits at the foot of the stairs, a plain rectangle (D124).
+  await expect(page.getByRole('img', { name: venue.stairs.entrance.alt })).toBeVisible();
 });
 
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('everything is static: no pins, the stairs are one short screen, niches lit', async ({
+  test('everything is static: no pins, the stairs are one short screen, the reel still', async ({
     page,
   }) => {
     await page.goto('/venue/');
@@ -119,6 +132,7 @@ test.describe('reduced motion', () => {
     const box = await stairs(page).boundingBox();
     expect(box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
     await expect(page.locator('[data-venue-stairs] p span').last()).toHaveCSS('opacity', '1');
-    await expect(wall(page).locator('picture').first()).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-venue-reel] [data-autoplay]')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Pause the photos' })).toHaveCount(0);
   });
 });

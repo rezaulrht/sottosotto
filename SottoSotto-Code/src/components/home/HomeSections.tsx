@@ -13,7 +13,7 @@ import { VenuePhoto } from '@/components/shared/VenuePhoto';
 import { desserts, imageFor, menu, site, venue, venuePhoto, wine } from '@/content';
 import type { ManifestEntry } from '@/content/schemas';
 import styles from './HomeSections.module.css';
-import { VenueReel } from './VenueReel';
+import { PhotoReel } from '@/components/shared/PhotoReel';
 
 /* ---- 3. Venue: the photos as a reel, with one click to the Venue page or the press */
 
@@ -48,7 +48,7 @@ export function VenueSection() {
           </JumpLink>
         </div>
       </div>
-      <VenueReel slides={slides} label="Venue photos" />
+      <PhotoReel slides={slides} label="Venue photos" />
     </section>
   );
 }

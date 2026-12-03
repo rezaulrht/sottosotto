@@ -62,7 +62,7 @@ The current venue section is built around award claims, so little of it can move
 | Press quote 1 [288] | "Ok, it may not be modern Rome, but many an ancient Roman would have loved it at the Thermae Bath Spa. Lounge in the natural thermal waters, imagining you are emperor in his pomp, then head for an Italian meal at Sotto Sotto." - The Times, Monday 27th August 2012 | Hold (Q16) |
 | Press quote 2 [291] | "We don't know if it's the Roman influence in Bath, but you won't find finer Italian food than at Sotto Sotto. Try the prawns with Tuscan bean salad, and butternut squash cannelloni, but leave room for the sweet limoncello profiteroles." - Fabulous, The Sun, Sunday 14th July 2013 | Hold (Q16). Names dishes that are not on the current menu. |
 | Award badge caption [139] | Awarded "Best Italian Restaurant in Bath" at the Bath Good Food Awards | Remove (D15) |
-| Room and detail captions | Not written yet. Depend on the venue photos. | Hold (Q6) |
+| Room and detail captions | None: the client wants the photos without names (D124). | Removed |
 | Booking prompt | See it for yourself | New |
 
 ### The street (section 3a) — `data/venue.json` `setting`
@@ -72,20 +72,15 @@ From the client, 2026-11-14 (a Google summary). The fact sentence is kept exactl
 | Item | Text | Status |
 |---|---|---|
 | Heading | On North Parade | New |
-| Lead | Sotto Sotto is on North Parade. | New |
+| Lead | Sotto Sotto is under North Parade, in a historic cellar beneath the road. | Antonio's words, client meeting 2026-12-01 (D124) |
 | Fact | North Parade is a historic Georgian street and promenade in central Bath, designed by John Wood the Elder in 1741, built in honey-coloured Bath stone, with views over the River Avon and Parade Gardens. | Hold (Q33: needs verification) |
 | Close | Leave the street, take the stairs, and step inside. | New |
 
 This text describes the street, not the restaurant. It must not be reworded to imply that Sotto Sotto's own building was designed by John Wood or has river views; neither is known.
 
-### Our story (section 3b)
+### Our story — removed (D124)
 
-| Item | Text | Status |
-|---|---|---|
-| Heading | Our story | New |
-| Body 1 | The name means underground, and so is the restaurant: old cellars in the basement of a Georgian building on North Parade, below the street. | From the press pages (D97); client to confirm (Q34) |
-| Body 2 | Three Italians opened it at the end of 2011, after almost two years of planning: Antonio Abategiovanni, chef Giuseppe D'Elisa and Carlo Battaglia. They put their savings into it, refurbished the basement and spent months refining the menu. | From the press pages (D97); client to confirm (Q34) |
-| Quote | "We keep up with Italy, not with what people are doing here. We look to Italy." Antonio Abategiovanni, to The Bath Chronicle | Quoted from The Bath Chronicle (D97); no press date shown (D92) |
+Taken off in the client meeting (2026-12-01): the press got the facts wrong (the restaurant is a cellar under the road, not a building's basement). New text may come from Antonio later. The old text is in git history (D97).
 
 ## 5. Menu page
 

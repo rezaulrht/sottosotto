@@ -59,12 +59,12 @@ test('Menu: one index entry per course and drinks group', async ({ page }) => {
   await expect(page.locator('#menu-title')).toBeInViewport({ timeout: 10_000 });
 });
 
-test('Venue: the index reaches the rooms, clear of the header', async ({ page }) => {
+test('Venue: the index reaches Our Restaurant, clear of the header', async ({ page }) => {
   await page.goto('/venue/');
   const nav = page.getByRole('navigation', { name: 'On this page' });
   await reveal(page, nav);
-  await nav.getByRole('link', { name: 'The rooms' }).click();
-  const heading = page.locator('#venue-rooms');
+  await nav.getByRole('link', { name: 'Our Restaurant' }).click();
+  const heading = page.locator('#venue-restaurant');
   await expect(heading).toBeInViewport();
   // Settles below the header even though photos load and rise in on the way.
   await expect
@@ -88,8 +88,8 @@ test('desktop: names show under the pointer, not at rest', async ({ page, isMobi
   test.skip(isMobile, 'desktop dock only');
   await page.goto('/venue/');
   const nav = page.getByRole('navigation', { name: 'On this page' });
-  const rooms = nav.locator('a[href="#venue-rooms"]');
-  const name = rooms.getByText('The rooms');
+  const rooms = nav.locator('a[href="#venue-restaurant"]');
+  const name = rooms.getByText('Our Restaurant');
   await page.waitForTimeout(1800); // the current section's name has had its moment
   await expect.poll(() => name.evaluate((el) => getComputedStyle(el).opacity)).toBe('0');
   await rooms.hover();

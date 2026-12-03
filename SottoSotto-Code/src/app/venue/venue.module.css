@@ -46,7 +46,7 @@
   position: relative;
 }
 
-/* ---- 2. Street level: the river photo wide, the street fact as a pull quote */
+/* ---- 2. Street level: Asif's street photo wide (when it comes), the fact as a pull quote */
 .street {
   padding-block: var(--section-pad) var(--space-9);
 }
@@ -75,7 +75,20 @@
   line-height: 1.35;
   color: var(--bone-100);
 }
+/* Words only (no street photo yet, D124): the heading and the line set large, the fact
+   beside them as the pull quote. */
+.streetWords .lead {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: var(--step-h3);
+  font-style: italic;
+  line-height: 1.35;
+}
 @media (min-width: 64em) {
+  .streetWords .streetGrid {
+    grid-template-columns: 6fr 5fr;
+    align-items: end;
+  }
   .streetGrid {
     grid-template-columns: 7fr 5fr;
     column-gap: var(--space-9);
@@ -167,8 +180,14 @@
 }
 .stairsDoor {
   /* Capped by height too, so the line and door fit a short phone screen. */
-  width: min(52vw, 15rem, 30svh);
+  width: min(72vw, 20rem, 40svh);
   justify-self: center;
+}
+/* Phones, static: the entrance first, then the line (D125). */
+@media (max-width: 47.99em) {
+  .stairsDoor {
+    order: -1;
+  }
 }
 @media (min-width: 48em) {
   .stairsRow {
@@ -176,7 +195,7 @@
     gap: var(--space-9);
   }
   .stairsDoor {
-    width: min(26vw, 24rem);
+    width: min(32vw, 30rem);
     justify-self: end;
   }
 }
@@ -233,17 +252,6 @@
       animation-timeline: --stairs;
       animation-range: contain 0% contain 100%;
     }
-    /* Phones: the line and door sit at the foot of the screen, under the strip of street
-       overhead and its credit, rather than centred into them. */
-    @media (max-width: 47.99em) {
-      .stairsStage {
-        align-content: end;
-        padding-bottom: var(--space-9);
-      }
-      .stairsRow {
-        gap: var(--space-5);
-      }
-    }
     /* Tablets and laptops (D111): the line and door centre in the stone below the strip of
        street overhead (its last 20%), and the door is capped by height, so its arch never
        rises into the street or its credit on a short screen. */
@@ -252,7 +260,7 @@
         padding-top: calc(20svh + var(--space-5));
       }
       .stairsDoor {
-        width: min(26vw, 24rem, 44svh);
+        width: min(32vw, 30rem, 54svh);
       }
     }
     /* The door rises from below and comes up to full size as the last line lands. */
@@ -266,6 +274,111 @@
       animation-timeline: --stairs;
       animation-range: contain calc(8% + var(--i) * 22%) contain calc(26% + var(--i) * 22%);
     }
+    /*
+     * Phones (D125): the picture first, then the words. The road overhead lifts away, the
+     * entrance opens from a lit doorway to the whole screen and comes closer, then it dims
+     * and the line lands on it a step at a time, at the foot of the screen.
+     */
+    @media (max-width: 47.99em) {
+      .stairsStage {
+        align-content: end;
+        padding-bottom: calc(var(--space-9) + var(--space-5));
+      }
+      .stairsStreet {
+        animation-name: street-leaves;
+        animation-range: contain 0% contain 30%;
+      }
+      .stairsDoor {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: auto;
+        /* An absolute grid child: stretch, or it shrinks to the photo's own width. */
+        justify-self: stretch;
+        align-self: stretch;
+        animation: door-opens linear both;
+        animation-timeline: --stairs;
+        animation-range: contain 8% contain 40%;
+      }
+      .door {
+        aspect-ratio: auto;
+        height: 100%;
+        border-radius: 0;
+        outline: none;
+        box-shadow: none;
+      }
+      .door figure > div {
+        border-radius: 0;
+      }
+      .door img {
+        /* Towards the sign (the photo itself ends partway through it). */
+        object-position: 75% 50%;
+        animation: door-near linear both;
+        animation-timeline: --stairs;
+        animation-range: contain 8% contain 95%;
+      }
+      /* The shade the line is read on, drawn in as the entrance dims. */
+      .stairsDoor::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgb(12 11 10 / 0.94),
+          rgb(12 11 10 / 0.6) 45%,
+          rgb(12 11 10 / 0.12) 80%
+        );
+        animation: shade-in linear both;
+        animation-timeline: --stairs;
+        animation-range: contain 42% contain 62%;
+      }
+      .stairsLine span {
+        animation-range: contain calc(50% + var(--i) * 13%) contain calc(62% + var(--i) * 13%);
+      }
+    }
+  }
+}
+@keyframes street-leaves {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes door-opens {
+  from {
+    opacity: 0;
+    clip-path: inset(36% 32% 30% 32%);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes door-near {
+  0% {
+    transform: scale(1.35);
+    filter: brightness(0.55);
+  }
+  40% {
+    transform: scale(1.08);
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(0.8);
+  }
+}
+@keyframes shade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 @keyframes street-closes {
@@ -364,299 +477,52 @@
   object-fit: cover;
 }
 
-/* ---- Niches: photos set into the wall. Arch = the vault's own curve. */
-.niche {
-  position: relative;
-}
-.arch,
-.round,
-.plaque {
-  /* The carved rim, then a dark recess around it. */
-  outline: 1px solid rgb(237 232 223 / 0.22);
-  outline-offset: 7px;
-  box-shadow: 0 0 0 8px rgb(12 11 10 / 0.45);
-}
-.arch {
-  border-radius: 100vmax 100vmax 0.25rem 0.25rem;
-}
-.round {
-  border-radius: 50%;
-}
-.plaque {
-  border-radius: 0.25rem;
-  outline-offset: 5px;
-}
-/* The shadow of the recess falls on the top of the photo. */
-.arch::after,
-.round::after,
-.plaque::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 26px 36px -14px rgb(0 0 0 / 0.8),
-    inset 0 0 0 1px rgb(0 0 0 / 0.5);
-  pointer-events: none;
-}
-/* A stone sill under each arch. */
-.niche-arch::after {
-  content: '';
-  display: block;
-  height: 0.6rem;
-  margin: 0.55rem -0.9rem 0;
-  border-radius: 2px;
-  background: linear-gradient(rgb(237 232 223 / 0.22), rgb(237 232 223 / 0.05));
-  box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.8);
-}
-
-/* ---- 4a. Our story: the relief in a niche beside the text */
-.story {
-  padding-block: var(--section-pad);
-}
-.storyGrid {
-  display: grid;
-  gap: var(--space-8);
-  align-items: center;
-}
-.storyNiche {
-  width: min(100%, 22rem);
-  justify-self: center;
-}
-.storyText {
-  display: grid;
-  gap: var(--space-4);
-  justify-items: start;
-  max-width: 38rem;
-}
-.body {
-  margin: 0;
-  line-height: 1.6;
-  color: var(--bone-300);
-}
-/* Antonio's words, the moment of the story (D116): set large in italic, a gold rule and
-   a large quotation mark, signed in small caps. */
-.storyQuote {
-  position: relative;
-  margin: var(--space-6) 0 0;
-  padding: var(--space-5) 0 0 var(--space-6);
-  border-left: 1px solid var(--color-accent);
-}
-.storyQuote::before {
-  content: '\201C';
-  position: absolute;
-  top: -0.15em;
-  left: var(--space-5);
-  font-family: var(--font-display);
-  font-size: 5rem;
-  line-height: 1;
-  color: rgb(227 165 75 / 0.35);
-  pointer-events: none;
-}
-.storyQuote blockquote {
-  margin: 0;
-}
-.storyQuote blockquote p {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.25;
-  color: var(--bone-100);
-}
-.storyQuote figcaption {
-  margin-top: var(--space-4);
-  font-family: var(--font-label);
-  font-size: var(--step-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: lowercase;
-  color: var(--color-accent);
-}
-.storyQuote figcaption::before {
-  content: '— ';
-}
-@media (min-width: 64em) {
-  .storyGrid {
-    grid-template-columns: 4fr 7fr;
-    gap: var(--space-10);
-  }
-}
-
-/* ---- 4b. The rooms (D94): a chapter per room, its photos large enough to look into. */
-.wall {
-  padding-block: var(--space-7) var(--section-pad);
-}
-.room {
-  padding-block: var(--space-9) var(--space-10);
-}
-.roomHeading {
-  margin-bottom: var(--space-6);
-  font-family: var(--font-display);
-  font-size: var(--step-h2);
-  font-weight: 300;
-  color: var(--bone-100);
-}
-.roomHeading::before {
-  content: '';
-  display: block;
-  width: 3rem;
-  height: 1px;
-  margin-bottom: var(--space-4);
-  background: var(--color-accent);
-}
-
-/* The hall: one wide window, its top the vault's own low curve. */
-.hall {
+/* ---- The entrance at the foot of the stairs (D124): a plain rectangle, no arch, a fine gold
+   edge and the cellar's shadow so it sits in the stone. */
+.door {
   position: relative;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 50% 50% 0.25rem 0.25rem / 18% 18% 0.25rem 0.25rem;
-  outline: 1px solid rgb(237 232 223 / 0.22);
-  outline-offset: 9px;
-  box-shadow:
-    0 0 0 10px rgb(12 11 10 / 0.45),
-    0 40px 80px -30px rgb(0 0 0 / 0.9);
+  border-radius: var(--radius-1);
+  outline: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  outline-offset: 6px;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.85);
 }
-.hall::after {
-  content: '';
+.door figure > div {
+  border-radius: var(--radius-1);
+}
+
+/* ---- The road photo's place on the stairs until Asif's comes (D125): the concrete, darkened,
+   with its label in the strip that stays overhead. */
+/* No display here: the layer stays hidden where the stairs are static. */
+.streetToCome {
+  background:
+    linear-gradient(to bottom, rgb(18 17 16 / 0.2), rgb(18 17 16 / 0.6)),
+    image-set(
+        url('/textures/concrete-1440.avif') type('image/avif'),
+        url('/textures/concrete-1440.webp') type('image/webp')
+      )
+      center / cover;
+}
+.streetToCome span {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 40px 60px -20px rgb(0 0 0 / 0.75);
-  pointer-events: none;
-}
-@media (min-width: 48em) {
-  .hall {
-    aspect-ratio: 16 / 9;
-    border-radius: 50% 50% 0.25rem 0.25rem / 30% 30% 0.25rem 0.25rem;
-  }
+  top: calc(var(--header-h) + var(--space-4));
+  inset-inline: var(--margin);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  text-align: center;
 }
 
-/* A row of large niches: a swipe row on phones, side by side from tablets up. */
-.row {
+/* ---- Our Restaurant (D124): the heading, then every photo in one reel. */
+.restaurant {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(78vw, 22rem);
-  gap: var(--space-7);
-  align-items: start;
-  margin-top: var(--space-9);
-  margin-inline: calc(var(--margin) * -1);
-  padding: var(--space-4) var(--margin) var(--space-5);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--margin);
-  scrollbar-width: thin;
+  gap: var(--space-6);
+  padding-block: var(--section-pad) var(--space-9);
 }
-.row > * {
-  scroll-snap-align: start;
-}
-@media (min-width: 48em) {
-  .row {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(var(--count), 1fr);
-    grid-auto-columns: auto;
-    gap: var(--space-8);
-    margin-inline: 0;
-    padding: var(--space-4) 0 0;
-    overflow: visible;
-  }
-  /* The middle niche sits lower, like niches cut at different heights. */
-  .row > :nth-child(2) {
-    margin-top: var(--space-10);
-  }
-  .row > :nth-child(3) {
-    margin-top: var(--space-7);
-  }
-}
-
-/* The stonework: the frieze wide, the helmet round beside it, the figures in tall arches. */
-.stonework {
-  display: grid;
-  gap: var(--space-9);
-  align-items: center;
-  padding-top: var(--space-4);
-}
-.niche-round {
-  width: min(80%, 24rem);
-  justify-self: center;
-}
-@media (min-width: 48em) {
-  .stonework {
-    grid-template-columns: repeat(12, 1fr);
-    gap: var(--space-10) var(--space-8);
-  }
-  .stonework > .niche-plaque {
-    grid-column: 1 / span 8;
-  }
-  .stonework > .niche-round {
-    grid-column: 9 / span 4;
-    width: 100%;
-  }
-  .stonework > .niche-arch:nth-of-type(3) {
-    grid-column: 2 / span 4;
-  }
-  .stonework > .niche-arch:nth-of-type(4) {
-    grid-column: 7 / span 4;
-    margin-top: var(--space-11);
-  }
-}
-
-/* The hall window opens as it scrolls in: from a narrow arch to the full vault. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hall {
-      animation: hall-opens linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 45%;
-    }
-    .hall picture {
-      animation: hall-settles linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 60%;
-    }
-  }
-}
-@keyframes hall-opens {
-  from {
-    clip-path: inset(0 22% 0 22%);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes hall-settles {
-  from {
-    transform: scale(1.18);
-    filter: brightness(0.55);
-  }
-  to {
-    transform: none;
-    filter: none;
-  }
-}
-
-/* Each niche lights up as it comes into view (CSS only, static where unsupported). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .arch picture,
-    .round picture,
-    .plaque picture {
-      animation: niche-lights linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-  }
-}
-@keyframes niche-lights {
-  from {
-    opacity: 0.15;
-    transform: scale(1.14);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.restaurant .heading {
+  margin-bottom: 0;
+  font-size: var(--step-h1);
 }
 
 /* ---- 5. Booking prompt */

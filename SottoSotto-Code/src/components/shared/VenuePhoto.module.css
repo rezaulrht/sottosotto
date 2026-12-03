@@ -66,6 +66,16 @@
   color: var(--bone-300);
 }
 
+/* The placeholder's small label above the planned subject. */
+.toCome {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
 /* Attribution for openly licensed photos (D63): small, but readable and linked. */
 .credit {
   display: block;

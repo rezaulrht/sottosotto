@@ -478,34 +478,16 @@ export const venueSchema = z.strictObject({
     lead: nonEmpty,
     fact: z.strictObject({ text: nonEmpty, needsVerification: z.boolean(), source: nonEmpty }),
     close: nonEmpty,
-    image: venueImage,
+    /** Asif's street photo (client meeting 2026-12-01, D124); null: words only until then. */
+    image: venueImage.nullable(),
   }),
-  /** The street seen as you go down the stairs (D80), and the entrance at their foot (D96). */
-  stairs: z.strictObject({ image: venueImage, entrance: venueImage }),
-  /** Our story, from the press pages the client sent (D97); the client confirms it (Q34). */
-  story: z.strictObject({
-    mock: z.boolean().optional(),
-    toConfirm: z.boolean().optional(),
-    heading: nonEmpty,
-    paragraphs: z.array(nonEmpty).min(1),
-    quote: z.strictObject({ text: nonEmpty, by: nonEmpty, source: nonEmpty }).optional(),
-    image: venueImage,
-  }),
-  /** The vault's stone wall and the rooms set into it, in chapters of large niches (D77, D94). */
-  wall: z.strictObject({
-    texture: venueImage,
-    rooms: z
-      .array(
-        z.strictObject({
-          id: z.string().regex(/^[a-z0-9-]+$/),
-          heading: nonEmpty,
-          /** hall: the first photo in one wide window, the rest in a row; row; stonework. */
-          layout: z.enum(['hall', 'row', 'stonework']),
-          images: z.array(venueImage.extend({ shape: z.enum(['arch', 'round', 'plaque']) })).min(1),
-        }),
-      )
-      .min(1),
-  }),
+  /** The street seen as you go down the stairs (D80; null until Asif's road photo, D124), and
+      the entrance at their foot (D96). */
+  stairs: z.strictObject({ image: venueImage.nullable(), entrance: venueImage }),
+  /** Our Restaurant (D124): every venue photo in one reel, in order, no names. */
+  restaurant: z.strictObject({ heading: nonEmpty, images: z.array(venueImage).min(1) }),
+  /** The vault's stone wall behind the lower half of the page (D77). */
+  wall: z.strictObject({ texture: venueImage }),
   bookingPrompt: z.strictObject({ heading: nonEmpty, button: nonEmpty }),
   /** Venue photos Home uses: beside the wine list and behind "Reserve your table" (D76). */
   home: z.strictObject({ wine: venueImage, booking: venueImage }),
