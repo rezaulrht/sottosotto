@@ -23,15 +23,20 @@ const ANNOUNCE_MS = 1600;
  *                      section's number and rolling name; it opens the list as a sheet
  *                      that rises out of it, numbered, the current one by a flame (D112)
  * The section in view is marked (aria-current) and its name shows briefly when it changes.
+ * `named` (Find Us, D126): on laptops and tablets every name shows at all times, on a dark
+ * shade from the right edge, so they read over the bright drone film.
  * Magnification writes one CSS variable per item in a rAF while hovered; nothing runs
  * while the page is still. Reduced motion: no transitions.
  */
 export function SectionIndex({
   sections,
   label = 'On this page',
+  named = false,
 }: {
   sections: SectionLink[];
   label?: string;
+  /** Show every name at all times on laptops and tablets (Find Us, D126). */
+  named?: boolean;
 }) {
   const ids = sections.map((s) => s.id);
   const active = useActiveSection(ids);
@@ -140,7 +145,7 @@ export function SectionIndex({
   const onPick = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     // Tablet: the first tap on the closed dock opens it to show every name.
-    if (window.matchMedia(DOCK).matches && pointerType.current === 'touch' && !open) {
+    if (!named && window.matchMedia(DOCK).matches && pointerType.current === 'touch' && !open) {
       e.preventDefault();
       setOpen(true);
       return;
@@ -157,6 +162,7 @@ export function SectionIndex({
       aria-label={label}
       className={styles.index}
       data-open={open ? '' : undefined}
+      data-named={named ? '' : undefined}
       style={{ '--count': sections.length } as CSSProperties}
     >
       <button

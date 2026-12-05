@@ -96,6 +96,24 @@ test('desktop: names show under the pointer, not at rest', async ({ page, isMobi
   await expect.poll(() => name.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
 });
 
+test('Find Us: every name shows at rest, on a dark shade (client meeting F1, D126)', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'desktop dock only');
+  await page.goto('/find-us/');
+  const nav = page.getByRole('navigation', { name: 'On this page' });
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(1800); // past the current section's moment
+  for (const name of ['Find Us', 'Enquiries', 'Parking', 'Careers']) {
+    const el = nav.locator('ol').getByText(name, { exact: true });
+    await expect(el).toBeVisible();
+    expect(Number(await el.evaluate((e) => getComputedStyle(e).opacity))).toBeGreaterThan(0.8);
+  }
+  const shade = await nav.evaluate((el) => getComputedStyle(el, '::before').backgroundImage);
+  expect(shade).toContain('radial-gradient');
+});
+
 test.describe('phone', () => {
   test.skip(({ isMobile }) => !isMobile, 'phone layout only');
 

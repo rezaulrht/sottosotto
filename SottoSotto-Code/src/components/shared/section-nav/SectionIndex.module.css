@@ -488,6 +488,49 @@
     transform: none;
   }
 
+  /*
+   * Named (Find Us, D126): every name at all times, no pill, on a soft dark shade that
+   * grows from the right edge, so the names read on every frame of the drone film and
+   * over the map. The name under the pointer brightens and grows a little; the current
+   * one is gold.
+   */
+  .index[data-named] {
+    --row: min(2.75rem, calc((100svh - 12rem) / var(--count, 8)));
+  }
+  .index[data-named]::before {
+    content: '';
+    position: absolute;
+    inset: -8rem calc(-1 * var(--margin)) -8rem -11rem;
+    z-index: -1;
+    background: radial-gradient(
+      ellipse 100% 62% at 100% 50%,
+      rgb(12 11 10 / 0.9),
+      rgb(12 11 10 / 0.78) 40%,
+      rgb(12 11 10 / 0.4) 68%,
+      transparent 88%
+    );
+    pointer-events: none;
+  }
+  .index[data-named] .name {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    color: var(--bone-100);
+    text-shadow:
+      0 1px 2px rgb(0 0 0 / 0.9),
+      0 0 14px rgb(0 0 0 / 0.7);
+    opacity: calc(0.82 + 0.18 * max(var(--mag), var(--on)));
+    transform: scale(calc(1 + 0.06 * var(--mag)));
+  }
+  .index[data-named] .name::before {
+    color: var(--bone-300);
+  }
+  .index[data-named] .link[aria-current] .name {
+    color: var(--amber-300);
+  }
+
   /* Tablet: the opened dock shows every name, the current one brightest. */
   .index[data-open] .item {
     --mag: 0.75;
