@@ -85,7 +85,7 @@ export default function VenuePage() {
       </section>
 
       {/* 3. The stairs: the street closes overhead as you go down, and the door rises (CSS scroll timeline). */}
-      <div className={styles.stairs} data-venue-stairs="">
+      <div className={styles.stairs} data-venue-stairs="" data-index-quiet="">
         <div className={styles.stairsStage}>
           {stone ? (
             <div className={styles.stairsStone} aria-hidden="true">

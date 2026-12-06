@@ -57,8 +57,7 @@ export default function FindUsPage() {
   return (
     <MotionScope>
       <div className={styles.page}>
-        {/* Names always shown over the bright film (client meeting 2026-12-01, F1, D126). */}
-        <SectionIndex sections={index} named />
+        <SectionIndex sections={index} />
         <LandingStage className={landing.landing} labelledBy="find-title">
           <div className={landing.stage}>
             <div className={landing.clip}>

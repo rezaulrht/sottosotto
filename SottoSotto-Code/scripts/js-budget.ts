@@ -20,7 +20,7 @@ const out = fileURLToPath(new URL('../out', import.meta.url));
 export const BUDGETS: Record<string, number> = {
   '/': 152, // D129: ~150 of it is React and Next.js; Home's own code (press film) is ~9 KB
   '/menu/': 152, // D105 film player; D116 hours on every page, allergen summary
-  '/venue/': 145,
+  '/venue/': 146, // D130: the gold-thread index (~0.7 KB on every page)
   '/find-us/': 147, // D116: the hours in the phone menu and footer
   '/book/': 150,
   '/privacy/': 144,

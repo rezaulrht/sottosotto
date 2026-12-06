@@ -19,7 +19,7 @@ Route names are a proposal. Copy for every section is in `CONTENT.md`; business 
 | Header | Logo centred, nav left, "Book a Table" right. Transparent over the hero; turns solid and shrinks on scroll. |
 | Mobile nav | Full-screen overlay menu. "Book a Table" stays visible. |
 | Booking modal | Opens from every "Book a Table" button. |
-| Section navigation (D86) | Home, Venue, Menu and Find Us: a floating section index at the right edge (ticks that magnify and name themselves under the pointer, the current one amber; a "Sections" button on phones). On Find Us the names show at all times on laptops and tablets, on a dark shade from the right edge, so they read over the drone film (D126). |
+| Section navigation (D86, D130) | Home, Venue, Menu and Find Us. Tablets and laptops: the section names at the right edge on a gold thread, the one in view large and gold on a gold bead, its neighbours a little larger; the Menu's groups fold into chapters (Food, Dessert & cheese, Wine, Bar), the one you are in open. A soft dark band keeps it readable over films; nothing on the page moves for it; a Menu price under it turns gold. Phones: a "Sections" button that opens the list (D112). Every index ends with "Info", the footer (D131). |
 | Motion | Smooth scrolling, line-by-line text reveals, images that unmask on entry, gentle parallax. Slow and deliberate, never bouncy. |
 | Reduced motion | `prefers-reduced-motion` respected everywhere. Every effect has a static fallback. |
 | Footer | Short philosophy line, hours, address, phone, info@ email, privacy policy link, social links. No careers link. |

@@ -11,6 +11,13 @@ export interface SectionLink {
   group?: string;
 }
 
+/**
+ * The footer (hours, address, phone, email), the last entry of every page's index (D131).
+ * Called "Info" for guests, not "Footer".
+ */
+export const INFO_LABEL = 'Info';
+export const infoSection: SectionLink = { id: 'footer-info', label: INFO_LABEL };
+
 /** Home (PAGES.md order). */
 export const homeSections: SectionLink[] = [
   { id: 'home-title', label: 'Welcome' },

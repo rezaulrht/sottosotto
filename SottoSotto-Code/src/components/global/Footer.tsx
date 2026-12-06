@@ -9,6 +9,7 @@ import {
   XLogoIcon,
 } from '@phosphor-icons/react/dist/ssr';
 import { weeklySummary } from '@/lib/hours';
+import { INFO_LABEL } from '@/lib/sections';
 import { OpenNow } from './OpenNow';
 import styles from './Footer.module.css';
 
@@ -27,7 +28,11 @@ const SOCIAL: Record<string, { name: string; Icon: typeof FacebookLogoIcon }> = 
 export function Footer() {
   const { address, contact, copy, hours, social } = site;
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} aria-labelledby="footer-info">
+      {/* The section index's last entry, "Info", jumps here (D131). */}
+      <h2 id="footer-info" className="sr-only" tabIndex={-1}>
+        {INFO_LABEL}
+      </h2>
       <div className={`container ${styles.grid}`} data-rise="">
         <div className={styles.lead}>
           <p className={styles.name}>
@@ -74,11 +79,15 @@ export function Footer() {
           <ul className={styles.list}>
             <li>
               <span className={styles.muted}>{contact.phoneLabel}: </span>
-              <a href={`tel:${contact.phoneE164}`}>{contact.phone}</a>
+              <a href={`tel:${contact.phoneE164}`} data-index-watch="">
+                {contact.phone}
+              </a>
             </li>
             <li>
               <span className={styles.muted}>{contact.emailLabel}: </span>
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={`mailto:${contact.email}`} data-index-watch="">
+                {contact.email}
+              </a>
             </li>
           </ul>
         </section>

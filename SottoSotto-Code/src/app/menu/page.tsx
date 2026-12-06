@@ -80,7 +80,9 @@ function DishRow({ dish }: { dish: Dish }) {
         {dish.name}
         <TagMarks tags={dish.tags} />
       </h4>
-      <span className={styles.price}>{formatPrice(dish.price)}</span>
+      <span className={styles.price} data-index-watch="">
+        {formatPrice(dish.price)}
+      </span>
       {dish.description ? <p className={styles.rowDetail}>{dish.description}</p> : null}
       <AllergenLines item={dish} />
       {image ? (
@@ -213,7 +215,7 @@ function DrinkRows({ section }: { section: DrinkSection }) {
                     {item.name}
                     {item.abv !== null ? <span className={styles.muted}> {item.abv}%</span> : null}
                   </span>
-                  <span className={styles.rowPrices}>
+                  <span className={styles.rowPrices} data-index-watch="">
                     {section.priceColumns.map((c) => {
                       const p = item.prices[c.id];
                       return (
@@ -243,7 +245,9 @@ function DrinkRows({ section }: { section: DrinkSection }) {
           <li key={item.id} className={styles.row} data-candle-item="" data-item={item.id}>
             <span>{item.name}</span>
             {section.shape === 'price' ? (
-              <span className={styles.price}>{formatPrice(item.price)}</span>
+              <span className={styles.price} data-index-watch="">
+                {formatPrice(item.price)}
+              </span>
             ) : (
               <span />
             )}
@@ -338,7 +342,7 @@ export default function MenuPage() {
                         {w.name}
                         {w.vintage ? <span className={styles.muted}> {w.vintage}</span> : null}
                       </span>
-                      <span className={styles.rowPrices}>
+                      <span className={styles.rowPrices} data-index-watch="">
                         <span>
                           {w.glass !== null ? (
                             <>

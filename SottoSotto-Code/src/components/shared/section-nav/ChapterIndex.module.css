@@ -1,0 +1,246 @@
+/*
+ * The desktop section index (D130): section names on a gold thread at the right edge.
+ * Hidden on phones and small tablets, which keep the Sections pill (SectionIndex).
+ */
+
+.index,
+.shade {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  /* A band down the right edge, dark behind the names and fading into the page, so they
+     read over the brightest frame of a film or photo. It takes no space: nothing moves. */
+  .index {
+    position: fixed;
+    /* Above a lifted price row (z - 2) and the shade (z - 3). */
+    z-index: calc(var(--z-header) - 1);
+    top: var(--header-h);
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    width: min(20rem, 28vw);
+    padding: 1rem calc(var(--margin) * 0.6) 1.5rem 0;
+    font-family: var(--font-display);
+    pointer-events: none;
+  }
+  .shade {
+    position: fixed;
+    z-index: calc(var(--z-header) - 3);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: min(20rem, 28vw);
+    background: linear-gradient(
+      to left,
+      rgb(12 11 10 / 0.88),
+      rgb(12 11 10 / 0.62) 35%,
+      rgb(12 11 10 / 0.2) 70%,
+      transparent
+    );
+    pointer-events: none;
+    transition: opacity 500ms var(--ease-out);
+  }
+  .index ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .index a {
+    color: var(--bone-100);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.15;
+    text-align: right;
+    text-decoration: none;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.85);
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+  .index a:hover,
+  .index a:focus-visible,
+  .index a[aria-current] {
+    color: var(--amber-300);
+  }
+
+  /* ---- The names. The section in view large, its neighbours a little larger. */
+  .rail {
+    position: relative;
+    padding-right: 1.15rem;
+  }
+  .list {
+    display: grid;
+    justify-items: end;
+    gap: 0.45rem;
+  }
+  .item a {
+    position: relative;
+    display: block;
+    padding: 0.1rem 0;
+    font-size: 1.05rem;
+    opacity: 0.72;
+    transition:
+      font-size 480ms var(--ease-out),
+      opacity 480ms var(--ease-out),
+      color 220ms var(--ease-out);
+  }
+  .item[data-step='1'] a {
+    font-size: 1.3rem;
+    opacity: 0.9;
+  }
+  .item[data-step='0'] a {
+    font-size: 1.75rem;
+    opacity: 1;
+  }
+  /* Short pages: the same steps, set larger. */
+  .index[data-few] .list {
+    gap: 0.75rem;
+  }
+  .index[data-few] .item a {
+    font-size: 1.3rem;
+  }
+  .index[data-few] .item[data-step='1'] a {
+    font-size: 1.55rem;
+  }
+  .index[data-few] .item[data-step='0'] a {
+    font-size: 2.35rem;
+  }
+
+  /* ---- Chapters (the Menu): one line each; the one you are in opens. */
+  .chapter {
+    display: grid;
+    justify-items: end;
+  }
+  .index .chapterTitle {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.15rem 0;
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    font-style: normal;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--bone-300);
+  }
+  .index .chapterTitle:hover {
+    color: var(--amber-300);
+  }
+  .index .chapter[data-open] .chapterTitle {
+    color: var(--color-accent);
+  }
+  .chapterCount {
+    font-size: 0.65rem;
+    color: var(--bone-500);
+  }
+  .chapterBody {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 480ms var(--ease-out);
+  }
+  .chapterBody > ol {
+    display: grid;
+    justify-items: end;
+    gap: 0.3rem;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .chapter[data-open] .chapterBody {
+    grid-template-rows: 1fr;
+  }
+  .chapter[data-open] .chapterBody > ol {
+    margin: 0.35rem 0 0.5rem;
+    padding-block: 0.2rem;
+  }
+
+  /* ---- The gold thread: from the first name to the last, filled to the section in view,
+     where the bead sits. Positions (--first, --last, --bead) are measured from the names. */
+  .thread,
+  .threadFill {
+    position: absolute;
+    right: 0;
+    top: var(--first, 0);
+    width: 1px;
+  }
+  .thread {
+    height: calc(var(--last, 0) - var(--first, 0));
+    background: rgb(237 232 223 / 0.34);
+  }
+  .threadFill {
+    height: calc(var(--bead, 0) - var(--first, 0));
+    background: linear-gradient(to bottom, rgb(242 201 133 / 0.25), var(--color-accent));
+    transition: height 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .threadBead {
+    position: absolute;
+    right: -4px;
+    top: var(--bead, 0);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--amber-300);
+    box-shadow: 0 0 14px rgb(242 201 133 / 0.65);
+    transform: translateY(-50%);
+    transition: top 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* A short tick from each name to the thread; gold for the section in view. */
+  .item a::after,
+  .chapterTitle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -1.15rem;
+    width: 0.75rem;
+    height: 1px;
+    background: rgb(237 232 223 / 0.3);
+    transition:
+      width 400ms var(--ease-out),
+      background-color 400ms var(--ease-out);
+  }
+  .item a[aria-current]::after {
+    width: 0.95rem;
+    background: var(--color-accent);
+  }
+  .chapter[data-open] .chapterTitle::after {
+    background: rgb(201 151 79 / 0.6);
+  }
+
+  /* ---- Quiet over a feature photo: names and band fade, the thread and bead stay. */
+  .index[data-quiet]:not(:hover):not(:focus-within) a {
+    opacity: 0;
+  }
+  .index[data-quiet]:not(:hover):not(:focus-within) + .shade {
+    opacity: 0;
+  }
+
+  /* A name on top of a gold price softens, so the price reads; the tick stays. */
+  .index a[data-yield] {
+    color: rgb(237 232 223 / 0.22) !important;
+    text-shadow: none;
+  }
+
+  /* ---- A price under a name turns gold and rises above the band, so it stays readable. */
+  :global([data-under-index-row]) {
+    position: relative;
+    z-index: calc(var(--z-header) - 2);
+  }
+  :global([data-index-watch][data-under-index]) {
+    position: relative;
+    color: var(--amber-300) !important;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.9);
+    transition: color 250ms var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index *,
+  .index *::after,
+  .shade {
+    transition: none !important;
+  }
+}
