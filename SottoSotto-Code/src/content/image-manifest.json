@@ -1992,51 +1992,6 @@
       ]
     }
   },
-  "venue-client-2026-11-19-32-wall-texture-9": {
-    "source": "client-2026-11-19/32-wall-texture-9.jpg",
-    "sourceHash": "84585690609f2be5463e677fb09f63b1fc35445067fd18cb08a0b6b6e523eb18",
-    "width": 1600,
-    "height": 1200,
-    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASoYABIAPu1cqU4ppKOiMBgMATAdiWUAzcAOxjH4higQZRIb3QyRMIkzgAD9mkKR4extMcY/HGvikmg5gh+sW9mnVbDp2GEwTqdj34LKTn6hBe3oJcicC3zWV5H5WGdMv6wGRs42rttxmv5FQAAAAA==",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-1200.avif"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-1600.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-1200.webp"
-        },
-        {
-          "width": 1600,
-          "src": "/img/venue/venue-client-2026-11-19-32-wall-texture-9-1600.webp"
-        }
-      ]
-    }
-  },
   "venue-client-2026-11-30-01-bacchus-railings": {
     "source": "client-2026-11-30/01-bacchus-railings.png",
     "sourceHash": "0790027fff0fe4899906be0db1513043d231cf755bd56c7614daa4514953e469",
@@ -2492,43 +2447,6 @@
       ]
     }
   },
-  "venue-client-2026-11-30-13-golden-torso": {
-    "source": "client-2026-11-30/13-golden-torso.png",
-    "sourceHash": "a08fc031a9441d3ee106be91e9051a3a25c942e5930ca002becba9f44480087b",
-    "width": 1025,
-    "height": 1534,
-    "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAQBgCdASoYACQAPu1urlCppqQiqqgBMB2JYgCnFA35HlRz+HGujiVBWh0xI8ULytaXjjeeqARDWQAA4Rm9IKHrNCJgeeQhLwDDhHbpYz3G1uGAYPf0+xxLokpZ+1lxr75w3N161u7NYcGodUmw23I33MNeA7OCWfb+ciNLZA+bJmt+ybzbo6641OR6pSBocT25khQ1RcWLWmXTmp6fzusBlYNZx1vx4zvKge0It8zGCIFzkhS0WdHiHq8mEhaSWUCKjAwj59O1Sq1m6XCXRSiw4XgAAA==",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-800.avif"
-        },
-        {
-          "width": 1025,
-          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-1025.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-800.webp"
-        },
-        {
-          "width": 1025,
-          "src": "/img/venue/venue-client-2026-11-30-13-golden-torso-1025.webp"
-        }
-      ]
-    }
-  },
   "venue-client-2026-11-30-14-lion-relief": {
     "source": "client-2026-11-30/14-lion-relief.png",
     "sourceHash": "f4f7ffe7ca9e3494da618aeda3f850349aefd469478d621d94735db4442470a7",
@@ -2910,129 +2828,579 @@
       ]
     }
   },
-  "venue-commons-bath-cricket-club-2026": {
-    "source": "commons/Bath Cricket Club, 2026.jpg",
-    "sourceHash": "80b97c593a44b7e02d7424c8ac4e742be2011f0dca23544c8bd1f41ac73be5c4",
+  "venue-client-2026-12-04-bronze-torso": {
+    "source": "client-2026-12-04/bronze-torso.jpg",
+    "sourceHash": "a5306f3ddd51aa0b11c5b779047c25da7fd8c99569e2700ff864393b11dd62db",
+    "width": 2400,
+    "height": 3381,
+    "lqip": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAQBgCdASoYACIAPu1mqU6ppaOiKqwBMB2JZQC7AAi97vnWE+YhxO0tsNFVkmPsGGCsdRuUVJh45DAA/RxrlBT1iu1YcP6Yo1ixNYDRnKtYMMF9X58gSnLdaE4h11z6n7cLorHUcn6yDBltsMUcBamxfWcgDWJ7Pg7AUUO57b/cU0eXPBLkqi2JsHMFg03j7DFXXepn/RLT8DwLZw1GrSbIjGnlPwitAb1Nur6156NbpLcRgr/NN0GWDdwZ58CUw6XcBvYWCo2kAAAA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-bronze-torso-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-bronze-torso-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-bronze-torso-1200.avif"
+        },
+        {
+          "width": 2400,
+          "src": "/img/venue/venue-client-2026-12-04-bronze-torso-2400.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-bronze-torso-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-bronze-torso-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-bronze-torso-1200.webp"
+        },
+        {
+          "width": 2400,
+          "src": "/img/venue/venue-client-2026-12-04-bronze-torso-2400.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-north-parade-night": {
+    "source": "client-2026-12-04/north-parade-night.png",
+    "sourceHash": "f524e070d88f9ca01d6d4589d84bf3c775ae7f443125c7e6d13b7a8e7e4e5811",
+    "width": 1535,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JQBdgBDvprc7kDjIxXVgA/vQbU1WOy4+vx7S3K7P9lOpR/qL9hcAVnVvv4mGxHUeUbKrKJRd0DDvjkyl7/tjYBiE18gO3cxblZulVdwtkcVZptZZbi1uBtyFDcgRlt23oBxsdxmL8jSwMgAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-north-parade-night-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-north-parade-night-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-north-parade-night-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-north-parade-night-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-north-parade-night-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-north-parade-night-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-north-parade-night-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-north-parade-night-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-parking-cricket-club": {
+    "source": "client-2026-12-04/parking-cricket-club.jpg",
+    "sourceHash": "104c0983607322db3cad2f5caf0d27114b29cb4a88215b7ec4707baa0ab4742a",
+    "width": 2400,
+    "height": 1603,
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdAA8A+zrXvESoQz8AAP7FG7zCRZMvPdARC2CcSnKXD4qafDJeX0ujrU7Ss3dKFGyLXlb+jy/waGG5uEW+rtoDp4gfKg4+7eXgWj7mfwple/d+6cKB95yLM2C65n8bd+e8eAEE2LQPmYWKdbsLDyQ5tX/NLMMcwHUN0qaj4fXQBNaf6qzAAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-parking-cricket-club-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-parking-cricket-club-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-parking-cricket-club-1200.avif"
+        },
+        {
+          "width": 2400,
+          "src": "/img/venue/venue-client-2026-12-04-parking-cricket-club-2400.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-parking-cricket-club-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-parking-cricket-club-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-parking-cricket-club-1200.webp"
+        },
+        {
+          "width": 2400,
+          "src": "/img/venue/venue-client-2026-12-04-parking-cricket-club-2400.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-parking-leisure-centre": {
+    "source": "client-2026-12-04/parking-leisure-centre.png",
+    "sourceHash": "52ad6a39479a1c50175b04d5afa085b7bb8d1ca635f7033e20668d2cd3360a7e",
+    "width": 1536,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgtQAz8cK1oyvRO0KKiBFUAAD9mtrv1RwwG3UZkripYbyPO+hh8LgJbjquBqr7kvjZLjb7+ZORSySG8HfjFlL/oQP7tqWyxyC1bMfyyL+J9oKzb7KDgLypsz0/CwkLoBDsvL6kpY8s3FjYsUippxhlwOnptNrmuRLgWDxFwAAA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-parking-leisure-centre-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-parking-leisure-centre-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-parking-leisure-centre-1200.avif"
+        },
+        {
+          "width": 1536,
+          "src": "/img/venue/venue-client-2026-12-04-parking-leisure-centre-1536.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-parking-leisure-centre-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-parking-leisure-centre-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-parking-leisure-centre-1200.webp"
+        },
+        {
+          "width": 1536,
+          "src": "/img/venue/venue-client-2026-12-04-parking-leisure-centre-1536.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-parking-manvers-street": {
+    "source": "client-2026-12-04/parking-manvers-street.png",
+    "sourceHash": "9fa89b0f8f812213dbc636d77ad3f84518e9cff01e04079d0d04a3cde75c1101",
+    "width": 1535,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdACHeipIEAiMeW9KX+gAA/sSgGilJnuBFj4QVSvOgHDOTRcZ/gMoEhySsSk8jzit08XjRn/K9O98dnvyc7PJUan5zBQMAJzqk9lXqlcEI2MMURNaDFOtKcI9N0yr2eQTCkwpgAA==",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-parking-manvers-street-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-parking-manvers-street-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-parking-manvers-street-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-parking-manvers-street-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-parking-manvers-street-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-parking-manvers-street-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-parking-manvers-street-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-parking-manvers-street-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-river-avon-pulteney": {
+    "source": "client-2026-12-04/river-avon-pulteney.png",
+    "sourceHash": "ff5ed36f3b9df53dd1ddd368b0580b7df8a911b8c70db97b0c8a94da029d2114",
+    "width": 1535,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCAAAemdXRoUV1wGvxIAN5XfQcMZD4mvc8nKfEm5kf+y9kQy3FFHx6IeIBWrIdVRHm+iAig3712Gv69Tlr9EOKwVuEcKG/1O6heV6MNHb6L20FQKZzh8cuoWMHUzWRw6jpjAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-river-avon-pulteney-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-river-avon-pulteney-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-river-avon-pulteney-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-river-avon-pulteney-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-river-avon-pulteney-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-river-avon-pulteney-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-river-avon-pulteney-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-river-avon-pulteney-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-special-fish-peppers": {
+    "source": "client-2026-12-04/special-fish-peppers.png",
+    "sourceHash": "aafeb5be33f99d29d7ba76f0d8ca878808900b99b872a88a77cf8aa00a32b4c8",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoRwIr+G5+QaCBJSksoWu8OovcYAAAD+9CqPDaevDcYUh1Y3+wgvqI96+XC8dDz3x7+zJQFLK1OALBe98duAhktnrcQXxkgr6c//X7u0gkLeq8J73X2DtXftd2vRG4CElnLfNng70UITcyC/+Ddz+SaLWmGtHmhl5DGJMNh8uVgIPjMno36O59/HUHwANQrdKa58QAAA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-special-fish-peppers-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-special-fish-peppers-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-special-fish-peppers-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-special-fish-peppers-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-special-fish-peppers-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-special-fish-peppers-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-special-fish-peppers-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-special-fish-peppers-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-special-prawn-linguine": {
+    "source": "client-2026-12-04/special-prawn-linguine.png",
+    "sourceHash": "6e47fa19e189a4d3619a7321cd65d5a8ed03e9da367d6a2496ea584c017fa384",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaAC2yYwS33Z9f6mTGWPDNXaAAP7yrDlBJNooeY7/bwbbCy8iB21BolsLGUKasjyTlChV4rGOsOeQ6eNE8LFvB+hk1GRgSGZjeyuXCCroracLV4YWNMIaZ3JDR29XanJrEJ9k9+wgHz9yApZUbXjGdOg/GRdwAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-special-prawn-linguine-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-special-prawn-linguine-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-special-prawn-linguine-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-special-prawn-linguine-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-special-prawn-linguine-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-special-prawn-linguine-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-special-prawn-linguine-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-special-prawn-linguine-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-special-ragu-polenta": {
+    "source": "client-2026-12-04/special-ragu-polenta.png",
+    "sourceHash": "d9275b067db7e45701ab0bcc2894bd3525b0c09949a4475c1219ce687066aec3",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoADTUnWE7FhWZ2oySByAAD+9CN+RaRVPWZcSv9ahCXAXe2PauyJiQZKhd4RFLl6pfjEaGdOK91gt04UEVAkepb2zB1N2O0zLabo+UG9QomcL+h4TRZD99evcuRoocjDSkoAAAAA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-special-ragu-polenta-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-special-ragu-polenta-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-special-ragu-polenta-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-special-ragu-polenta-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-special-ragu-polenta-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-special-ragu-polenta-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-special-ragu-polenta-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-special-ragu-polenta-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-special-steak-leek": {
+    "source": "client-2026-12-04/special-steak-leek.png",
+    "sourceHash": "f3f391a594d3c5106e0464b14d69d85436631c050ebb6df3b306a850c3831a8c",
+    "width": 1535,
+    "height": 1024,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBWABDeUcbt9jRQTR1LJQAAA/vQk7JxkOxEGhRQYGbOzMOMv11FZZhjY5DNU3/1mAtynK8/d4ik0qiDKzrLxt7G6ko26fOfKm8oQIWPfbT4isbpnnZeiJ94zG5i8mgUwAAAA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-special-steak-leek-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-special-steak-leek-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-special-steak-leek-1200.avif"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-special-steak-leek-1535.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-special-steak-leek-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-special-steak-leek-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-special-steak-leek-1200.webp"
+        },
+        {
+          "width": 1535,
+          "src": "/img/venue/venue-client-2026-12-04-special-steak-leek-1535.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-stone-wall": {
+    "source": "client-2026-12-04/stone-wall.jpg",
+    "sourceHash": "4005958a13fd41ca4321973f70b81c4324cf5c087fc4ac8c6e12d05c4a4aae7c",
+    "width": 2400,
+    "height": 1626,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOg9QEzwBAy5b7znwAA/iansCyzf5dHqpL2cGyhckssMoo0AD9zIMZP6v24wmknQ2UDXLLmWnOIjCjCPRK8cfvW/QKwsJGv9g7KcvLHCs0GtZDV9yYyicWGNR/yg6hJ+d6AAAA=",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-1200.avif"
+        },
+        {
+          "width": 2400,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-2400.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-1200.webp"
+        },
+        {
+          "width": 2400,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-2400.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-stone-wall-warm": {
+    "source": "client-2026-12-04/stone-wall-warm.png",
+    "sourceHash": "293a9821cf7025402a71256407d027dbb2b9283d299f34dc0318da5516eeab53",
+    "width": 1594,
+    "height": 986,
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdMoADTlUQFdPWd/zoAAD+GUj115Fn1Sztevxujj8Q3cAMf92QsDr8BcA9PN1J6KRBVC9YlL+HnRgV+LwsRAELq2a4qtyRc40pF1HDsJZ0y08uu3X4ESJtAAAA",
+    "sources": {
+      "avif": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-warm-480.avif"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-warm-800.avif"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-warm-1200.avif"
+        },
+        {
+          "width": 1594,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-warm-1594.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 480,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-warm-480.webp"
+        },
+        {
+          "width": 800,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-warm-800.webp"
+        },
+        {
+          "width": 1200,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-warm-1200.webp"
+        },
+        {
+          "width": 1594,
+          "src": "/img/venue/venue-client-2026-12-04-stone-wall-warm-1594.webp"
+        }
+      ]
+    }
+  },
+  "venue-client-2026-12-04-wine-cellar-trophy": {
+    "source": "client-2026-12-04/wine-cellar-trophy.png",
+    "sourceHash": "5f70a2dd5b1d9ff9b8128b6def7f9f36ddfe0637e6b70a0bf3a95992b667d449",
     "width": 1024,
-    "height": 683,
-    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagC7MoADX0Iu6orU6f+dVgQAAP69u2N5tZ/2a1s1kkgwDfKQHwwOzhGsWlal9GbSLttey6og7uS8S0uZL+yCqk4euU7FL0RK6T8oscFhAyda6YuSe//29UzVM1w0uGK80IAA",
+    "height": 1535,
+    "lqip": "data:image/webp;base64,UklGRjQBAABXRUJQVlA4ICgBAACQBwCdASoYACQAPu1op1AppaMiqqoBMB2JYgC1G5gHCaAMmJkGDx8fusGkHlDD1U3v/V7rAk8xLw85l3d9Yps6t2uCVwAA/LCGzlecttlTMdgQvC238ejFxYy9BzQW+ER3lQqKhHncz7WagqgENmpJcenu1U+7zcKv/MlGkmUPpLsq17LdN+wdWVh07gyTgHABpvB5uzTOO4EruESGksGItSX22MIzkLNFOKqgnNbkuqzGXDwvHN6SCOUMUNXJugAuh8Mp3PxdzclSvyZquEJungTi14IwnH6fBEDLTQlk/FYN+dAj9eMWi7S3/x+9YhA3QJaU4uYZ0fgenF0e1hIh8gRgwjwFt8BxkN4CTbAzaoCfQN98Di7XwNzmhXgBTCG6lT2HDYAAAA==",
     "sources": {
       "avif": [
         {
           "width": 480,
-          "src": "/img/venue/venue-commons-bath-cricket-club-2026-480.avif"
+          "src": "/img/venue/venue-client-2026-12-04-wine-cellar-trophy-480.avif"
         },
         {
           "width": 800,
-          "src": "/img/venue/venue-commons-bath-cricket-club-2026-800.avif"
+          "src": "/img/venue/venue-client-2026-12-04-wine-cellar-trophy-800.avif"
         },
         {
           "width": 1024,
-          "src": "/img/venue/venue-commons-bath-cricket-club-2026-1024.avif"
+          "src": "/img/venue/venue-client-2026-12-04-wine-cellar-trophy-1024.avif"
         }
       ],
       "webp": [
         {
           "width": 480,
-          "src": "/img/venue/venue-commons-bath-cricket-club-2026-480.webp"
+          "src": "/img/venue/venue-client-2026-12-04-wine-cellar-trophy-480.webp"
         },
         {
           "width": 800,
-          "src": "/img/venue/venue-commons-bath-cricket-club-2026-800.webp"
+          "src": "/img/venue/venue-client-2026-12-04-wine-cellar-trophy-800.webp"
         },
         {
           "width": 1024,
-          "src": "/img/venue/venue-commons-bath-cricket-club-2026-1024.webp"
-        }
-      ]
-    }
-  },
-  "venue-commons-bath-manvers-street-night": {
-    "source": "commons/Bath, Manvers Street - night.jpg",
-    "sourceHash": "2e30cba21273013912300711a6305e22edc59357969678dd5134b041fe8be45a",
-    "width": 2400,
-    "height": 1600,
-    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdOUE4AAwkJNjT6zYVpkPuPwAA/uUdnpOiK2fhBJFOAQLoTFEONSHyjZrG86FskCxzQoXB9WQY30X36AHuiEcG0z8q/OFjYg9QLO3xkN5YTIOT4kik7i/2JdZT6B/c0SjHvQfm7ucl9u9/FQeHZ3z4C42CA5fH5/StQgAAAA==",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-commons-bath-manvers-street-night-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-commons-bath-manvers-street-night-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-commons-bath-manvers-street-night-1200.avif"
-        },
-        {
-          "width": 2400,
-          "src": "/img/venue/venue-commons-bath-manvers-street-night-2400.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-commons-bath-manvers-street-night-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-commons-bath-manvers-street-night-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-commons-bath-manvers-street-night-1200.webp"
-        },
-        {
-          "width": 2400,
-          "src": "/img/venue/venue-commons-bath-manvers-street-night-2400.webp"
-        }
-      ]
-    }
-  },
-  "venue-commons-bath-sports-and-leisure-centre-2015": {
-    "source": "commons/Bath Sports and Leisure Centre, 2015.jpg",
-    "sourceHash": "11192e3660ae5adf7c2a6ec918fa57bb9a40c378c73d338841f7f013a975820c",
-    "width": 2400,
-    "height": 1596,
-    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JbACdEf/i2InNZPTsgujzauHOQAD+xYNAkGNY//zdAQK9VSHGravS/pb6nHn6TWLH+nOGR+fEzxtrN227DycCNwl7LjfDclo5B7y2q1yph26eQq8Qf5zIfwQoTQvWbEV/vjEk546Fag2w2/Wci/KEG0SVDjs2mBqvvdi4J1nYcIYXr6r5VDyvreuMZx9WcAAAAA==",
-    "sources": {
-      "avif": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-commons-bath-sports-and-leisure-centre-2015-480.avif"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-commons-bath-sports-and-leisure-centre-2015-800.avif"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-commons-bath-sports-and-leisure-centre-2015-1200.avif"
-        },
-        {
-          "width": 2400,
-          "src": "/img/venue/venue-commons-bath-sports-and-leisure-centre-2015-2400.avif"
-        }
-      ],
-      "webp": [
-        {
-          "width": 480,
-          "src": "/img/venue/venue-commons-bath-sports-and-leisure-centre-2015-480.webp"
-        },
-        {
-          "width": 800,
-          "src": "/img/venue/venue-commons-bath-sports-and-leisure-centre-2015-800.webp"
-        },
-        {
-          "width": 1200,
-          "src": "/img/venue/venue-commons-bath-sports-and-leisure-centre-2015-1200.webp"
-        },
-        {
-          "width": 2400,
-          "src": "/img/venue/venue-commons-bath-sports-and-leisure-centre-2015-2400.webp"
+          "src": "/img/venue/venue-client-2026-12-04-wine-cellar-trophy-1024.webp"
         }
       ]
     }

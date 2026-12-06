@@ -52,21 +52,23 @@
     },
     "close": "Leave the street, take the stairs, and step inside.",
     "image": {
-      "mock": true,
-      "src": null,
-      "alt": "North Parade from the street, the way down to the restaurant",
-      "caption": null
+      "mock": false,
+      "src": "client-2026-12-04/river-avon-pulteney.png",
+      "alt": "The River Avon below North Parade: Pulteney Bridge and the weir under a grey sky, narrowboats moored along the bank",
+      "caption": null,
+      "_note": "Sent by the client (Asif) on 2026-12-04; original in sotto sotto assets/client-2026-12-04/ (D127). Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127)."
     },
     "_leadNote": "Antonio's words in the client meeting, 2026-12-01 (Part 2, 19:05; Part 3, 00:44): the restaurant is a cellar under the road, not in a building's basement (D124).",
-    "_imageNote": "Asif's photo of North Parade from the street goes here (night is fine; client meeting 2026-12-01, V5). Until it comes, a marked placeholder holds its place (user, 2026-12-03, D125). When it comes: set src, mock: false and a real alt, run npm run images. If it never comes, see _fallbacks."
+    "_imageNote": "Asif's view of the river from North Parade (client meeting 2026-12-01, V5; D127)."
   },
   "stairs": {
     "_note": "The street as you go down the stairs (D80): a different photo from the street section above it. At the foot of the stairs, the entrance: the door you reach as the line ends (D96).",
     "image": {
-      "mock": true,
-      "src": null,
-      "alt": "The road above the stairs down to Sotto Sotto",
-      "caption": null
+      "mock": false,
+      "src": "client-2026-12-04/north-parade-night.png",
+      "alt": "North Parade at night after rain: street lamps on the wet road, the stone balustrade and the Georgian terrace",
+      "caption": null,
+      "_note": "Sent by the client (Asif) on 2026-12-04; original in sotto sotto assets/client-2026-12-04/ (D127). Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127)."
     },
     "entrance": {
       "mock": false,
@@ -75,7 +77,7 @@
       "caption": null,
       "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
     },
-    "_imageNote": "The street overhead as you go down the stairs: Asif's road photo when it comes (V5). Until then a marked placeholder holds its place (D125). When it comes: set src, mock: false and a real alt, run npm run images."
+    "_imageNote": "The street overhead as you go down the stairs: Asif's North Parade at night (V5; D127)."
   },
   "restaurant": {
     "_note": "Our Restaurant (client meeting 2026-12-01, D124): every venue photo in one reel, no names or captions. The dining room and vault, then the bar, the drinks right after the bar (client), the cellar, the stonework.",
@@ -160,6 +162,13 @@
       },
       {
         "mock": false,
+        "src": "client-2026-12-04/wine-cellar-trophy.png",
+        "alt": "The wine cellar under the vault: bottles racked on every wall, a twisting tower of wooden blocks, and a Bath Awards trophy reading Winner Best Italian on a glass table",
+        "caption": null,
+        "_note": "Sent by the client (Asif) on 2026-12-04; original in sotto sotto assets/client-2026-12-04/ (D127). Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127). Shows an award trophy: placed on the user's instruction (2026-12-04); no award claim is written in our own copy (D127)."
+      },
+      {
+        "mock": false,
         "src": "client-2026-11-30/10-urn-etching.png",
         "alt": "An urn etched into frosted glass, dated MMXI, with the cellar glowing behind",
         "caption": null,
@@ -209,21 +218,21 @@
       },
       {
         "mock": false,
-        "src": "client-2026-11-30/13-golden-torso.png",
-        "alt": "A golden classical torso on a plinth against the stone wall",
+        "src": "client-2026-12-04/bronze-torso.jpg",
+        "alt": "A bronze classical torso against the stone wall, lit warm from one side",
         "caption": null,
-        "_note": "Camera photo sent by the client on 2026-11-30 (D94). Original in sotto sotto assets/client-2026-11-30/."
+        "_note": "Sent by the client (Asif) on 2026-12-04; original in sotto sotto assets/client-2026-12-04/ (D127). Camera photo; the same sculpture as the earlier 13-golden-torso (with Christmas tinsel), which it replaces."
       }
     ]
   },
   "wall": {
-    "_note": "The stone wall behind the lower half of the Venue page (D77). Asif is sending a newer stone photo (V9).",
+    "_note": "The stone wall behind the stairs and the lower half of the Venue page (D77): Asif's second stone photo (D128).",
     "texture": {
       "mock": false,
-      "src": "client-2026-11-19/32-wall-texture-9.jpg",
-      "alt": "The stone wall of the vault, lit from one side",
+      "src": "client-2026-12-04/stone-wall-warm.png",
+      "alt": "The stone wall of the vault, close up, its blocks tooled by hand",
       "caption": null,
-      "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+      "_note": "Asif's stone photo, sent 2026-12-04; original in sotto sotto assets/client-2026-12-04/. Made with ChatGPT from his camera photo (C2PA label), 1594 x 986; used as sent, on the user's word (D127, D128). Replaces the client's 2026-11-19 wall close-up (32-wall-texture-9.jpg). The camera version, stone-wall.jpg, is behind the press on Home."
     }
   },
   "bookingPrompt": {
@@ -231,7 +240,7 @@
     "button": "Book a Table"
   },
   "home": {
-    "_note": "Venue photos used on Home: the wine list and the Reserve your table band (D76).",
+    "_note": "Venue photos used on Home: the wine list and the Reserve your table band (D76), and the stone behind the press (V9, D127).",
     "wine": {
       "mock": false,
       "src": "client-2026-11-19/12-wine-barrels-wall.jpg",
@@ -245,10 +254,17 @@
       "alt": "Tables set for dinner beside a leather banquette, candles lit, under the stone wall",
       "caption": null,
       "_note": "Sent by the client on 2026-11-19 (WhatsApp, 1600 x 1200). Original in sotto sotto assets/client-2026-11-19/ (D76)."
+    },
+    "press": {
+      "mock": false,
+      "src": "client-2026-12-04/stone-wall.jpg",
+      "alt": "The stone wall of the vault, close up",
+      "caption": null,
+      "_note": "Asif's new stone photo, sent 2026-12-04 for the press background (client meeting V9); camera photo (Sony FX3, 3568 x 2418), original in sotto sotto assets/client-2026-12-04/. Darkened behind the press film so the cuttings stay readable (Naim's concern); a mock-up for the client to judge (D127). Its warmer ChatGPT version, stone-wall-warm.png, is the Venue wall (D128)."
     }
   },
   "_fallbacks": {
-    "_note": "The two Wikimedia Commons photos taken off the Venue page after the client meeting (2026-12-01, D124): the restaurant does not own them. Kept here, unused and not built, in case Asif cannot send his own. To use one again: move it back to setting.image or stairs.image; its credit line then shows under it automatically.",
+    "_note": "The two Wikimedia Commons photos taken off the Venue page (D124). Asif's own photos replaced them on 2026-12-04 (D127); kept here, unused and not built, only as a record.",
     "river": {
       "mock": false,
       "src": "commons/Bath, Somerset - 01.jpg",

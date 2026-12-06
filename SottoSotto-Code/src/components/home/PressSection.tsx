@@ -1,4 +1,4 @@
-import { press, pressImage, site } from '@/content';
+import { press, pressImage, site, venue, venuePhoto } from '@/content';
 import type { ManifestEntry, PressItem } from '@/content/schemas';
 import { PressFilm, type FilmItem } from './PressFilm';
 import { PressReader, type ReaderItem } from './PressReader';
@@ -68,6 +68,7 @@ export function PressSection() {
       ) : null}
       <PressFilm
         items={items}
+        stone={venuePhoto(venue.home.press)}
         copy={{
           heading: copy.heading,
           intro: copy.intro,

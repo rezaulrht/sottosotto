@@ -7,7 +7,16 @@ import { DishViewer, type ViewerDish } from '@/components/menu/DishViewer';
 import { SectionIndex } from '@/components/shared/section-nav/SectionIndex';
 import { SectionTabs } from '@/components/shared/section-nav/SectionTabs';
 import { Picture } from '@/components/shared/Picture';
-import { allergens, desserts, imageFor, menu, pageMetadata, site, videoFor, wine } from '@/content';
+import {
+  allergens,
+  desserts,
+  imageFor,
+  menu,
+  pageMetadata,
+  site,
+  venuePhoto,
+  wine,
+} from '@/content';
 import type { Dish, DishSection, DrinkSection } from '@/content/schemas';
 import { formatPrice } from '@/lib/prices';
 import { menuSections } from '@/lib/sections';
@@ -117,24 +126,18 @@ const viewerDishes: ViewerDish[] = [...menu.sections, ...desserts.sections].flat
  * gold hairlines that draw out from a star. Behind it the dish-photo loop (D106) plays
  * slowly, barely there: near dark in the middle, a little stronger toward the sides.
  */
-/** The dish loop's five shots (D51), for the laptop slideshow (D107): photo and camera move. */
-const FILM_SHOTS: Array<[string, Still['move']]> = [
-  ['cicchetti-della-casa', 'in'],
-  ['fettucce-alla-crema-di-zucca', 'right'],
-  ['linguine-con-gamberi', 'out'],
-  ['filetto-di-manzo-in-crosta-di-pistacchi', 'left'],
-  ['tiramisu', 'in'],
-];
+/** The camera move for each special, in turn (D127). */
+const MOVES: Still['move'][] = ['in', 'right', 'out', 'left'];
 
 function MenuCover() {
-  const film = videoFor(site.media.menuVideo.src);
-  const stills = FILM_SHOTS.flatMap(([key, move]) => {
-    const image = imageFor(key);
-    return image ? [{ image, move }] : [];
+  // The four specials Asif sent (client meeting M1, D127), one after another.
+  const stills: Still[] = site.media.menuSpecials.images.flatMap((img, i) => {
+    const image = venuePhoto(img);
+    return image ? [{ image, move: MOVES[i % MOVES.length]! }] : [];
   });
   return (
     <header className={styles.cover} aria-labelledby="menu-title">
-      {film ? <MenuFilm video={film} stills={stills} /> : null}
+      {stills.length ? <MenuFilm stills={stills} /> : null}
       <div className={`container ${styles.coverInner}`}>
         <p className={`label ${styles.coverEyebrow}`}>{site.copy.philosophyHeading}</p>
         <h1 id="menu-title" className={styles.coverTitle}>

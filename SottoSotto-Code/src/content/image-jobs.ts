@@ -29,7 +29,7 @@ export interface VenueImages {
   restaurant: { images: VenueImageRef[] };
   wall: { texture: VenueImageRef };
   /** Venue photos used on Home (D76). */
-  home?: { wine: VenueImageRef; booking: VenueImageRef };
+  home?: { wine: VenueImageRef; booking: VenueImageRef; press?: VenueImageRef };
 }
 
 /** "Stairs at night.JPG" → "venue-stairs-at-night". */
@@ -53,6 +53,7 @@ export function venueImageRefs(venue: VenueImages): VenueImageRef[] {
     ...venue.restaurant.images,
     venue.wall.texture,
     ...(venue.home ? [venue.home.wine, venue.home.booking] : []),
+    ...(venue.home?.press ? [venue.home.press] : []),
   ];
 }
 

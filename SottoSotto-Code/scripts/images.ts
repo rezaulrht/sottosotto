@@ -38,7 +38,11 @@ const WARN_BYTES_AT_1200 = 300 * 1024;
 type Item = { id: string; image: string | null };
 const items: Item[] = [...menu.sections, ...desserts.sections].flatMap((s) => s.items as Item[]);
 // Dish photos and venue photos (M5): see src/content/image-jobs.ts.
-const places = site.parking.flatMap((p) => ('image' in p && p.image ? [p.image] : []));
+const places = [
+  ...site.parking.flatMap((p) => ('image' in p && p.image ? [p.image] : [])),
+  // The Menu opening's specials (D127), built like venue photos.
+  ...site.media.menuSpecials.images,
+];
 const wanted = imageJobs(items, venue, press.items, places);
 
 const previous: ImageManifest = manifestSchema.parse(

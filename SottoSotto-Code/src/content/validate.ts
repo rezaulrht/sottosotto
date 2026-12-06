@@ -111,7 +111,10 @@ export function validateContent(raw: RawFiles): Content {
   // in Our Restaurant, which shows every photo (client meeting 2026-12-01, D124).
   if (venue && site) {
     const seen = new Set<string>();
-    const places = site.parking.flatMap((p) => (p.image?.src ? [p.image] : []));
+    const places = [
+      ...site.parking.flatMap((p) => (p.image?.src ? [p.image] : [])),
+      ...site.media.menuSpecials.images,
+    ];
     const preview = new Set(venue.descent.images.map((i) => i.src));
     const refs = venueImageRefs(venue).filter(
       (ref) => !venue.descent.images.includes(ref as never),
@@ -165,6 +168,15 @@ export function validateContent(raw: RawFiles): Content {
         });
       }
     }
+    for (const [i, img] of site.media.menuSpecials.images.entries()) {
+      if (img.src && manifest[venueImageKey(img.src)]?.source !== img.src) {
+        issues.push({
+          file: 'site.json',
+          path: `media.menuSpecials.images[${i}]`,
+          message: `No processed photo for "${img.src}". Put it in the assets folder and run \`npm run images\`.`,
+        });
+      }
+    }
   }
 
   if (press && manifest) {
@@ -182,6 +194,8 @@ export function validateContent(raw: RawFiles): Content {
 
   if (site && videos) {
     for (const [name, media] of Object.entries(site.media)) {
+      // Photos (the Menu specials) are checked with the other images, not here.
+      if (!('src' in media)) continue;
       for (const field of ['src', 'poster'] as const) {
         const key = media[field];
         if (key !== null && !videos[key]) {

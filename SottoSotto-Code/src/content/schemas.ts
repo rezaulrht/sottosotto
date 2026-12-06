@@ -168,11 +168,8 @@ export const siteSchema = z.strictObject({
       /** The 9:16 cut for phones held upright (D88): a video-manifest key. */
       portrait: nonEmpty.nullable().optional(),
     }),
-    /** Behind the Menu page's opening (D106): the dish-photo loop that was the first hero (D51). */
-    menuVideo: z.strictObject({
-      src: nonEmpty,
-      poster: nonEmpty,
-    }),
+    /** Behind the Menu page's opening (client meeting M1, D127): the four specials' photos. */
+    menuSpecials: z.strictObject({ images: z.array(venueImage).min(1) }),
     findUsVideo: z.strictObject({
       mock: z.boolean().optional(),
       src: nonEmpty.nullable(),
@@ -490,7 +487,8 @@ export const venueSchema = z.strictObject({
   wall: z.strictObject({ texture: venueImage }),
   bookingPrompt: z.strictObject({ heading: nonEmpty, button: nonEmpty }),
   /** Venue photos Home uses: beside the wine list and behind "Reserve your table" (D76). */
-  home: z.strictObject({ wine: venueImage, booking: venueImage }),
+  /** Home: the wine list, the booking band and the stone behind the press (V9, D127). */
+  home: z.strictObject({ wine: venueImage, booking: venueImage, press: venueImage }),
 });
 
 // ---------------------------------------------------------------- seo.json

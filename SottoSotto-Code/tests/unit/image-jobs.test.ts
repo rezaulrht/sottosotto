@@ -22,9 +22,9 @@ describe('image jobs (M5)', () => {
   });
 
   it('lists every venue image in page order', () => {
-    // Opening, Home reel 4, the street and road slots (placeholders, D125), the entrance,
-    // Our Restaurant 19, the stone, Home 2 (D124).
-    expect(venueImageRefs(venue)).toHaveLength(1 + 4 + 2 + 1 + 19 + 1 + 2);
+    // Opening, Home reel 4, Asif's street and road photos (D127), the entrance, Our
+    // Restaurant 20, the stone, Home 3 (wine, booking, the press stone, D127).
+    expect(venueImageRefs(venue)).toHaveLength(1 + 4 + 2 + 1 + 20 + 1 + 3);
   });
 
   it('builds every dish photo and only the venue photos that have a src', () => {
@@ -33,15 +33,18 @@ describe('image jobs (M5)', () => {
     // The client's photos only (D76, D124): the Wikimedia ones are parked, not built.
     const withSrc = [
       venue.opening.image,
+      venue.setting.image,
+      venue.stairs.image,
       ...venue.restaurant.images,
       venue.stairs.entrance,
       venue.wall.texture,
       venue.home.wine,
       venue.home.booking,
+      venue.home.press,
     ]
       .map((i) => i.src)
       .filter((s): s is string => s !== null);
-    expect(withSrc).toHaveLength(24);
+    expect(withSrc).toHaveLength(28);
     // Each photo is used once across the site (D94).
     expect(new Set(withSrc).size).toBe(withSrc.length);
     expect(

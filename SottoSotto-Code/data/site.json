@@ -164,16 +164,10 @@
       },
       "image": {
         "mock": false,
-        "src": "commons/Bath Sports and Leisure Centre, 2015.jpg",
-        "alt": "The entrance of Bath Sports and Leisure Centre, reached by a walkway between autumn trees",
+        "src": "client-2026-12-04/parking-leisure-centre.png",
+        "alt": "Bath Sports and Leisure Centre on an autumn day, cars parked under birch trees and a Leisure Centre Parking sign pointing to the car park beneath",
         "caption": null,
-        "credit": {
-          "author": "Rwendland",
-          "license": "CC BY-SA 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath_Sports_and_Leisure_Centre,_2015.jpg"
-        },
-        "_note": "Openly licensed photo from Wikimedia Commons, downloaded with the user's OK on 2026-11-19 (D80). Original (2400 px copy) in sotto sotto assets/commons/. The credit line must stay with the photo."
+        "_note": "Sent by the client (Asif) on 2026-12-04; original in sotto sotto assets/client-2026-12-04/ (D127). Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127)."
       }
     },
     {
@@ -186,16 +180,10 @@
       },
       "image": {
         "mock": false,
-        "src": "commons/Bath, Manvers Street - night.jpg",
-        "alt": "Manvers Street in Bath at night, lit by street lamps",
+        "src": "client-2026-12-04/parking-manvers-street.png",
+        "alt": "The entrance of Manvers Street car park: a blue car park sign, a yellow height barrier and the tower of St John's church behind",
         "caption": null,
-        "credit": {
-          "author": "Lewis Clarke",
-          "license": "CC BY-SA 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath_,_Manvers_Street_-_geograph.org.uk_-_7905096.jpg"
-        },
-        "_note": "Openly licensed photo from Wikimedia Commons, downloaded with the user's OK on 2026-11-19 (D80). Original (2400 px copy) in sotto sotto assets/commons/. The credit line must stay with the photo."
+        "_note": "Sent by the client (Asif) on 2026-12-04; original in sotto sotto assets/client-2026-12-04/ (D127). Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127)."
       }
     },
     {
@@ -209,16 +197,10 @@
       },
       "image": {
         "mock": false,
-        "src": "commons/Bath Cricket Club, 2026.jpg",
-        "alt": "Bath Cricket Club ground on a sunny day, the pavilion beyond the trees",
+        "src": "client-2026-12-04/parking-cricket-club.jpg",
+        "alt": "The Bath Cricket Club long stay public car park: its blue sign beside the stone wall and the entrance under the building",
         "caption": null,
-        "credit": {
-          "author": "DS Pugh",
-          "license": "CC BY-SA 2.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bath_Cricket_Club_-_geograph.org.uk_-_8287095.jpg"
-        },
-        "_note": "Openly licensed photo from Wikimedia Commons, downloaded with the user's OK on 2026-11-19 (D80). Original (2400 px copy) in sotto sotto assets/commons/. The credit line must stay with the photo."
+        "_note": "Sent by the client (Asif) on 2026-12-04; original in sotto sotto assets/client-2026-12-04/ (D127). Camera photo."
       }
     }
   ],
@@ -275,10 +257,38 @@
       "_portraitNote": "Phones held upright (D88): the same film cut to 9:16 from the 4K original, each clip framed on its subject. ORIENT=portrait npm run video:hero-cut, then CLIP_NAME=hero-portrait ORIENT=portrait SIZES=1280 HERO_SRC=.cache/video/hero-cut-portrait.mp4 CLIP_FPS=48 MAX_MP4_MB=6 VP9_CRF=44 npm run video.",
       "_note": "Key in src/content/video-manifest.json. The client's full restaurant film as a 39.8 s loop, black dips replaced by crossfades, 48 fps (D85): npm run video:hero-cut, then HERO_SRC=.cache/video/hero-cut.mp4 CLIP_FPS=48 MAX_MP4_MB=12 VP9_CRF=44 npm run video."
     },
-    "menuVideo": {
-      "src": "dishes",
-      "poster": "dishes",
-      "_note": "The dish-photo loop that was the first hero (D51), restored from git for the Menu page's opening (D106): 22.5 s, five of the client's dish photos with slow push-ins, pans and crossfades. 720p only; it is shown faint."
+    "menuSpecials": {
+      "_note": "Behind the Menu page's opening (client meeting 2026-12-01, M1; D127): the four specials, one after another with slow camera moves. Replaces the dish-photo video (D106). Which dishes they are is not named on the page.",
+      "images": [
+        {
+          "mock": false,
+          "src": "client-2026-12-04/special-ragu-polenta.png",
+          "alt": "Ragù set on a disc of polenta, topped with a cherry tomato and a sprig of rosemary, in a wide black bowl",
+          "caption": null,
+          "_note": "Asif's photo of one of the specials, sent 2026-12-04 (client meeting M1); original in sotto sotto assets/client-2026-12-04/. Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127)."
+        },
+        {
+          "mock": false,
+          "src": "client-2026-12-04/special-steak-leek.png",
+          "alt": "Grilled steak with a cream sauce, roast potatoes and a tuft of fine-cut leek on a black plate",
+          "caption": null,
+          "_note": "Asif's photo of one of the specials, sent 2026-12-04 (client meeting M1); original in sotto sotto assets/client-2026-12-04/. Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127)."
+        },
+        {
+          "mock": false,
+          "src": "client-2026-12-04/special-fish-peppers.png",
+          "alt": "A fish fillet in herb butter sauce with capers and ribbons of roasted red and yellow pepper on a white plate",
+          "caption": null,
+          "_note": "Asif's photo of one of the specials, sent 2026-12-04 (client meeting M1); original in sotto sotto assets/client-2026-12-04/. Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127)."
+        },
+        {
+          "mock": false,
+          "src": "client-2026-12-04/special-prawn-linguine.png",
+          "alt": "Linguine with prawns in tomato sauce, served in baking parchment with fresh parsley",
+          "caption": null,
+          "_note": "Asif's photo of one of the specials, sent 2026-12-04 (client meeting M1); original in sotto sotto assets/client-2026-12-04/. Made with ChatGPT from the client's photo (C2PA label); used as sent, on the user's word (D127)."
+        }
+      ]
     },
     "findUsVideo": {
       "mock": false,

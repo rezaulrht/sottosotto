@@ -36,7 +36,7 @@ test('the map makes no third-party request; Get directions opens Google Maps at 
   expect(report().flags.map((f) => `${f.file}:${f.path}`)).not.toContain('site.json:geo');
 });
 
-test('parking rows: real names and addresses, measured walks, a credited photo each', async ({
+test('parking rows: real names and addresses, measured walks, a photo each (D127)', async ({
   page,
 }) => {
   await page.goto('/find-us/');
@@ -60,7 +60,8 @@ test('parking rows: real names and addresses, measured walks, a credited photo e
     if (!p.image) continue;
     const card = cards.nth(i);
     await expect(card.getByRole('img', { name: p.image.alt })).toBeAttached();
-    await expect(card).toContainText(`Photo: ${p.image.credit!.author}`);
+    // Asif's own photos (D127): no credit line, no Wikimedia.
+    await expect(card).not.toContainText('Wikimedia');
   }
 });
 

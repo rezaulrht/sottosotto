@@ -1,5 +1,5 @@
 /*
- * Film behind the Menu opening (D105). Full bleed, from the top of the page (under the
+ * Film behind the Menu opening (D105; the four specials since D127). Full bleed, from the top of the page (under the
  * header) to the foot of the opening. Two masks, intersected: a dark heart in the middle
  * where the words are, and a fade into the page at the foot. Opacity only for the reveal.
  */
@@ -30,34 +30,9 @@
     linear-gradient(to bottom, #000 40%, transparent 92%);
   mask-composite: intersect;
 }
-.poster,
-.video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.poster :is(picture, img),
-.poster img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.video {
-  object-fit: cover;
-  opacity: 0;
-  /* A touch softer and warmer than on Home: it is atmosphere here, not the subject. */
-  filter: saturate(0.85);
-}
-.film[data-playing] .video {
-  opacity: 1;
-}
 @media (prefers-reduced-motion: no-preference) {
   .film {
     animation: film-in 1800ms var(--ease-out) 200ms both;
-  }
-  .video {
-    transition: opacity 1200ms var(--ease-out);
   }
 }
 @keyframes film-in {
@@ -73,37 +48,28 @@
   }
 }
 
-/* ---- Laptops (D107): the dishes as a CSS slideshow instead of the video. Each layer holds
-   for --slot, crossfades over the first and last 4% of the cycle, and moves the whole time
-   it is seen (push in, pull back, pan): transform and opacity only, on the compositor. */
+/* ---- The specials (D127): each layer holds for --slot, crossfades over 4% of the cycle at
+   each end, and moves the whole time it is seen (push in, pull back, pan): transform and
+   opacity only, on the compositor. Every screen size. */
 .stills {
-  display: none;
-  --slot: 7s;
+  --slot: 6s;
+  position: absolute;
+  inset: 0;
 }
-@media (min-width: 64em) {
-  .video {
-    display: none;
-  }
-  .stills {
-    display: block;
-    position: absolute;
-    inset: 0;
-  }
-  .still {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-  }
-  .still :is(picture, img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .still:first-child {
-    opacity: 1;
-  }
+.still {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
-@media (min-width: 64em) and (prefers-reduced-motion: no-preference) {
+.still :is(picture, img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.still:first-child {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
   .still {
     animation-duration: calc(var(--slot) * var(--count));
     animation-delay: calc(var(--slot) * var(--i));
@@ -128,17 +94,17 @@
     animation-name: still-right;
   }
 }
-/* 5 slots: a slot is 20% of the cycle; each layer is seen for 24% (the fades overlap). */
+/* 4 slots: a slot is 25% of the cycle; each layer is seen for 29% (the fades overlap). */
 @keyframes still-in {
   0% {
     opacity: 0;
     transform: scale(1.04);
   }
   4%,
-  20% {
+  25% {
     opacity: 1;
   }
-  24% {
+  29% {
     opacity: 0;
     transform: scale(1.14);
   }
@@ -153,10 +119,10 @@
     transform: scale(1.14);
   }
   4%,
-  20% {
+  25% {
     opacity: 1;
   }
-  24% {
+  29% {
     opacity: 0;
     transform: scale(1.04);
   }
@@ -171,10 +137,10 @@
     transform: scale(1.1) translateX(3%);
   }
   4%,
-  20% {
+  25% {
     opacity: 1;
   }
-  24% {
+  29% {
     opacity: 0;
     transform: scale(1.1) translateX(-3%);
   }
@@ -189,10 +155,10 @@
     transform: scale(1.1) translateX(-3%);
   }
   4%,
-  20% {
+  25% {
     opacity: 1;
   }
-  24% {
+  29% {
     opacity: 0;
     transform: scale(1.1) translateX(3%);
   }

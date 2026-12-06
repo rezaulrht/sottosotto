@@ -23,11 +23,9 @@ test('the North Parade sentence is exactly as in venue.json and flagged for veri
 
 test("only the restaurant's own photos: no Wikimedia, no Our Story (D124)", async ({ page }) => {
   await page.goto('/venue/');
-  // Asif's two photos have their places kept, marked "Photo to come" (D125).
-  await expect(page.locator('main [data-placeholder]')).toHaveCount(2);
-  await expect(page.locator('#venue-street').locator('xpath=ancestor::section')).toContainText(
-    'Photo to come',
-  );
+  // Asif's street and road photos are in (D127): no placeholders left.
+  await expect(page.locator('main [data-placeholder]')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: venue.setting.image.alt })).toBeAttached();
   await expect(page.locator('main')).not.toContainText('Wikimedia');
   await expect(page.locator('main')).not.toContainText(/Lewis Clarke|Benjamin Smith/);
   await expect(page.getByRole('heading', { name: 'Our story' })).toHaveCount(0);
@@ -39,13 +37,7 @@ test("only the restaurant's own photos: no Wikimedia, no Our Story (D124)", asyn
   const { flags } = JSON.parse(readFileSync('content-report.json', 'utf8')) as {
     flags: Array<{ file: string; path: string; reasons: string[] }>;
   };
-  // The only flagged photos are the two placeholders, so production waits for them.
-  expect(
-    flags
-      .filter((f) => f.file === 'venue.json' && /image/.test(f.path))
-      .map((f) => f.path)
-      .sort(),
-  ).toEqual(['setting.image', 'stairs.image']);
+  expect(flags.filter((f) => f.file === 'venue.json' && /image/.test(f.path))).toEqual([]);
 });
 
 test('Our Restaurant: every photo in one reel, no names, no shaped frames (D124)', async ({

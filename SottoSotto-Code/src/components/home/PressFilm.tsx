@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Picture } from '@/components/shared/Picture';
+import type { ManifestEntry } from '@/content/schemas';
 import styles from './PressFilm.module.css';
 
 export interface FilmItem {
@@ -221,7 +223,16 @@ function zoomScale([, , w, h]: FilmItem['box']) {
   return Math.min(1.9, Math.max(1.15, Math.min(0.62 / w, 0.42 / h)));
 }
 
-export function PressFilm({ items, copy }: { items: FilmItem[]; copy: FilmCopy }) {
+export function PressFilm({
+  items,
+  copy,
+  stone,
+}: {
+  items: FilmItem[];
+  copy: FilmCopy;
+  /** Asif's stone photo behind the cuttings, darkened (client meeting V9, D127). */
+  stone?: ManifestEntry;
+}) {
   const last = items.length - 1;
   // Still until JS knows motion is welcome (and the no-JS fallback).
   const [moving, setMoving] = useState(false);
@@ -374,6 +385,11 @@ export function PressFilm({ items, copy }: { items: FilmItem[]; copy: FilmCopy }
       <h2 id="home-press" className="sr-only">
         {copy.heading}
       </h2>
+      {stone ? (
+        <div className={styles.stone} aria-hidden="true">
+          <Picture image={stone} alt="" sizes="100vw" />
+        </div>
+      ) : null}
       <div className={`${styles.bar} ${styles.top}`} aria-hidden="true" />
       <div className={`${styles.bar} ${styles.bottom}`} aria-hidden="true" />
 

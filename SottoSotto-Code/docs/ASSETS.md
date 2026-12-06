@@ -82,7 +82,7 @@ Total: 27 assigned + 8 spare = 35.
 | Logo in vector format (SVG/AI/EPS) | Header, footer, favicon, social image | Placeholder **(MOCK)**. The current site has only a 300 × 115 PNG |
 | Brand colours and fonts | Whole site | Placeholders **(MOCK)** from `DESIGN_SYSTEM.md` |
 | Bar menu images | — | Not needed: the Wine tab, bar menu included, is text only |
-| Street and river photos (Venue) | Venue "On North Parade" and the stairs | Asif is sending his own (client meeting 2026-12-01, D124). The two Wikimedia Commons photos (Benjamin Smith's river, CC BY-SA 4.0; Lewis Clarke's North Parade at night, CC BY-SA 2.0) are off the site and parked in `venue.json` `_fallbacks`, credits included, in case his do not come. Until his arrive, a marked "Photo to come" placeholder holds each place (`setting.image`, `stairs.image`, mock, D125) |
+| Street and river photos (Venue) | Venue "On North Parade" and the stairs | Asif's river and North Parade at night (D127). The two Wikimedia photos stay in `venue.json` `_fallbacks` as a record only, unused |
 | Find Us map | Find Us, Home teaser | Drawn by `npm run map` from an OpenStreetMap extract (Overpass API, 2026-11-16, ODbL, "© OpenStreetMap contributors"). The raw extract is in `.cache/map/osm.json` (not in git); to refresh it, re-run the Overpass query in `scripts/map.ts`'s box (D64) |
 | Concrete texture | Site background | From the current site: `sottosottobackground2.jpg` (2879 × 1391), kept in `sotto sotto assets/old-site/`; web copy `public/textures/concrete-1440.*` (D55) |
 | Social share image | Link previews | To be made once photos and logo arrive |
@@ -126,7 +126,19 @@ No new photos or video came with this update. The dish-to-photo map in section 1
 | Asset | Where | Source |
 |---|---|---|
 | Logo (`public/brand/sotto-sotto-logo.png`) | Header, footer | sottosotto.co.uk `images/sottosottologo.png`, 300 × 115 PNG; vector wanted (Q9) |
-| North Parade at night | Venue stairs | Commons, Lewis Clarke, CC BY-SA 2.0 |
-| Bath Sports and Leisure Centre | Find Us parking | Commons, Rwendland, CC BY-SA 4.0 |
-| Manvers Street at night | Find Us parking | Commons, Lewis Clarke, CC BY-SA 2.0 |
-| Bath Cricket Club | Find Us parking | Commons, DS Pugh, CC BY-SA 2.0 |
+
+## Asif's photos (2026-12-04, D127)
+
+In `sotto sotto assets/client-2026-12-04/`. "AI" = carries a ChatGPT C2PA label; used as sent on the user's word.
+
+| File | Where | Source |
+|---|---|---|
+| special-ragu-polenta, special-steak-leek, special-fish-peppers, special-prawn-linguine | Menu opening (M1) | AI |
+| river-avon-pulteney | Venue, On North Parade | AI |
+| north-parade-night | Venue, the stairs | AI |
+| wine-cellar-trophy | Venue, Our Restaurant | AI |
+| bronze-torso | Venue, Our Restaurant | Camera |
+| stone-wall | Home, behind the press (V9) | Camera |
+| stone-wall-warm | Venue stone wall, behind the stairs and the lower page (D128) | AI |
+| parking-leisure-centre, parking-manvers-street | Find Us parking | AI |
+| parking-cricket-club | Find Us parking | Camera |
