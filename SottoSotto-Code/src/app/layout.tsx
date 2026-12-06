@@ -32,7 +32,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={fontVariables}>
+    // data-scroll-behavior: Next turns smooth scrolling off while it changes pages, so a new
+    // page starts at its top instead of gliding up to it (D129). In-page jumps stay smooth.
+    <html lang="en-GB" className={fontVariables} data-scroll-behavior="smooth">
       <head>
         {/* Old `/?p=menu` style links (D43): inline so they move on before first paint. In
             the layout, not the Home page: a page re-renders on the client when visited from

@@ -25,7 +25,12 @@ export function HoursChip({ hours, summary }: Props) {
       if (document.visibilityState === 'visible') update();
     };
     document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
+    // Also every minute, so a page left open turns "Open today" into "Closed now" at 10 pm.
+    const timer = window.setInterval(update, 60_000);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.clearInterval(timer);
+    };
   }, [hours]);
 
   // "Open today · 12–2 & 5–10" → state, then detail. The separator stays in the text (read

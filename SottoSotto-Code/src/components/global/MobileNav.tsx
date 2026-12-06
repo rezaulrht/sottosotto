@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { isCurrent } from '@/lib/nav';
 import { NavLinks } from './NavLinks';
 import styles from './MobileNav.module.css';
 
@@ -18,12 +19,23 @@ export function MobileNav({ book, hours }: { book: ReactNode; hours?: ReactNode 
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  /** Closed because a link was followed: focus stays with the new page, not the button. */
+  const leaving = useRef(false);
 
   const close = () => dialog.current?.close();
+  // Following a link to another page: close without handing focus back to the button.
+  const navigate = (href: string) => {
+    leaving.current = !isCurrent(href, pathname);
+    close();
+  };
 
-  // Close when the route changes (e.g. after following a link).
+  // Close when the route changes (e.g. after following a link). Focus is not handed back to
+  // the menu button there: it would keep the header from tucking away on scroll (D129).
   useEffect(() => {
-    dialog.current?.close();
+    const d = dialog.current;
+    if (!d?.open) return;
+    leaving.current = true;
+    d.close();
   }, [pathname]);
 
   return (
@@ -42,7 +54,16 @@ export function MobileNav({ book, hours }: { book: ReactNode; hours?: ReactNode 
         ref={dialog}
         className={styles.dialog}
         aria-label="Site menu"
-        onClose={() => opener.current?.focus()}
+        onClose={() => {
+          if (!leaving.current) {
+            opener.current?.focus();
+            return;
+          }
+          // Going to another page: the browser has just put focus back on the menu button;
+          // let it go, so the header can tuck away as the new page is read (D129).
+          leaving.current = false;
+          if (document.activeElement === opener.current) opener.current?.blur();
+        }}
       >
         <div className={styles.inner}>
           <button type="button" className={styles.close} onClick={close}>
@@ -50,7 +71,7 @@ export function MobileNav({ book, hours }: { book: ReactNode; hours?: ReactNode 
             Close
           </button>
           <nav aria-label="Main" className={styles.nav}>
-            <NavLinks className={styles.list} linkClassName={styles.link} onNavigate={close} />
+            <NavLinks className={styles.list} linkClassName={styles.link} onNavigate={navigate} />
           </nav>
           <div className={styles.foot}>
             {hours}

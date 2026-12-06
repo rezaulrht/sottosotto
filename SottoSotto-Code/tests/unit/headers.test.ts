@@ -25,6 +25,14 @@ describe('security headers', () => {
     expect(csp).not.toContain('unsafe-eval');
   });
 
+  it('upgrade-insecure-requests only where the CSP is enforced (browsers ignore it in report-only, D129)', () => {
+    const value = (env: Parameters<typeof securityHeaders>[0]) =>
+      securityHeaders(env).find(([name]) => name.startsWith('Content-Security-Policy'))![1];
+    expect(value('production')).toContain('upgrade-insecure-requests');
+    expect(value('staging')).not.toContain('upgrade-insecure-requests');
+    expect(value('demo')).not.toContain('upgrade-insecure-requests');
+  });
+
   it('old PDF links redirect to the menu tabs', () => {
     expect(REDIRECTS.map((r) => r.to)).toEqual(['/menu/#menu', '/menu/#dessert', '/menu/#wine']);
   });

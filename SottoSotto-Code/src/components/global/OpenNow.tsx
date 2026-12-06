@@ -7,8 +7,8 @@ import styles from './Footer.module.css';
 /**
  * Today's state under the footer's hours (D116, D117): "Open today · 12–2 & 5–10" or
  * "Closed today, we reopen Tuesday", as plain text (no glow, user). Worked out in
- * Europe/London after load (the weekly list above is always right without JS), and again
- * when the tab is shown. Its line keeps its height, so nothing moves when it appears.
+ * Europe/London after load (the weekly list above is always right without JS), again
+ * when the tab is shown, and every minute (D129). Its line keeps its height, so nothing moves when it appears.
  */
 export function OpenNow({ hours }: { hours: HoursData }) {
   const [state, setState] = useState<{ open: boolean; text: string } | null>(null);
@@ -23,7 +23,12 @@ export function OpenNow({ hours }: { hours: HoursData }) {
       if (document.visibilityState === 'visible') update();
     };
     document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
+    // Also every minute, so a page left open turns "Open today" into "Closed now" at 10 pm.
+    const timer = window.setInterval(update, 60_000);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.clearInterval(timer);
+    };
   }, [hours]);
 
   return (

@@ -36,8 +36,13 @@ export const CSP_DIRECTIVES: Record<string, string[]> = {
   'upgrade-insecure-requests': [],
 };
 
-export function contentSecurityPolicy(): string {
+/**
+ * The policy as one header value. `upgrade-insecure-requests` is left out of the
+ * report-only policy (staging, demo): browsers ignore it there and log an error (D129).
+ */
+export function contentSecurityPolicy(enforce = true): string {
   return Object.entries(CSP_DIRECTIVES)
+    .filter(([name]) => enforce || name !== 'upgrade-insecure-requests')
     .map(([name, values]) => [name, ...values].join(' '))
     .join('; ');
 }
@@ -48,7 +53,7 @@ export function securityHeaders(env: SiteEnv): Header[] {
   const headers: Header[] = [
     [
       enforce ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only',
-      contentSecurityPolicy(),
+      contentSecurityPolicy(enforce),
     ],
     // Start without includeSubDomains; add it after checking every subdomain serves HTTPS (§13 step 7).
     ['Strict-Transport-Security', 'max-age=31536000'],

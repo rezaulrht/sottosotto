@@ -7,7 +7,8 @@ import { isCurrent, NAV_LINKS } from '@/lib/nav';
 interface Props {
   className?: string;
   linkClassName?: string;
-  onNavigate?: () => void;
+  /** Called with the link followed. */
+  onNavigate?: (href: string) => void;
 }
 
 /** Main nav links with `aria-current="page"` on the current route. */
@@ -21,7 +22,7 @@ export function NavLinks({ className, linkClassName, onNavigate }: Props) {
             href={link.href}
             className={linkClassName}
             aria-current={isCurrent(link.href, pathname) ? 'page' : undefined}
-            onClick={onNavigate}
+            onClick={onNavigate ? () => onNavigate(link.href) : undefined}
           >
             {link.label}
           </Link>

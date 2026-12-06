@@ -14,10 +14,14 @@ test.beforeEach(async ({ context }) => {
 
 async function headerBook(page: Page, isMobile: boolean) {
   if (isMobile) {
-    await page.getByRole('button', { name: 'Open menu' }).click();
-    return page
-      .getByRole('dialog', { name: 'Site menu' })
-      .getByRole('link', { name: /Book a Table/ });
+    // A tap before the page's scripts have loaded opens nothing: tap again until the menu
+    // is open (D129: this raced on a busy machine).
+    const menu = page.getByRole('dialog', { name: 'Site menu' });
+    await expect(async () => {
+      if (!(await menu.isVisible())) await page.getByRole('button', { name: 'Open menu' }).click();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
+    return menu.getByRole('link', { name: /Book a Table/ });
   }
   return page.getByRole('banner').getByRole('link', { name: /Book a Table/ });
 }

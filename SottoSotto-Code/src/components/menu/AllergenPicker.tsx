@@ -152,8 +152,9 @@ export function AllergenEcho({
   note?: string;
 }) {
   const slugs = usePicked();
-  if (!slugs.size) return null;
+  // Only the client's categories: an old saved pick that is no longer one shows nothing (D129).
   const names = categories.filter((c) => slugs.has(allergenSlug(c)));
+  if (!names.length) return null;
   return (
     <div className={styles.echo}>
       <p>

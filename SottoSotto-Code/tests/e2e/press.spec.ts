@@ -107,8 +107,23 @@ test('it plays the film: title card, a page lands, zooms, and the square rings S
   await expect(film(page)).toContainText('Sotto Sotto in the news');
   await toFilm(page);
   // The national papers lead (D93): The Daily Telegraph first.
+  test.slow();
   await untilPage(page, 'telegraph-2015');
-  await expect(current(page).locator('[data-ring]')).toBeVisible({ timeout: 12_000 });
+  // The square is drawn while the page is zoomed in. On a busy machine a check can fall just
+  // after that moment, so look again while the Telegraph is still the page on screen (D129).
+  await expect
+    .poll(
+      async () => {
+        await bringFilmIntoView(page);
+        const ring = await current(page)
+          .locator('[data-ring]')
+          .isVisible()
+          .catch(() => false);
+        return ring ? currentId(page) : null;
+      },
+      { timeout: 20_000 },
+    )
+    .toBe('telegraph-2015');
   await expect(callout(page)).toContainText('I come from a land down under');
   await expect(callout(page)).toContainText('The Daily Telegraph');
   // Papers are named, never dated (D92): the Telegraph's page is from March 2015.
