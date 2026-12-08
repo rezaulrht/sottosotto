@@ -24,7 +24,7 @@
           "description": "Marinated king prawns tossed with an infusion of Mediterranean flavours and fresh chilli on Sotto Sotto focaccia bread",
           "price": 12.95,
           "tags": [],
-          "image": "Shrimp Toasts on Warm Wood.png",
+          "image": "client-2026-12-07/Creamy Shrimp Toast Bites with Thyme.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -59,8 +59,8 @@
             "v",
             "n"
           ],
-          "image": "Dramatic Truffle-Stuffed Mushrooms.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/Gourmet Stuffed Mushrooms with Balsamic Glaze.png",
+          "photoMatch": "clear",
           "allergens": [
             {
               "name": "Garlic/Onion",
@@ -81,9 +81,9 @@
           "id": "calamaretti-fritti-ai-sette-sapori",
           "name": "Calamaretti fritti ai sette sapori",
           "description": "Seven herb crisp and tender squid with a delicate garlic aioli",
-          "price": 12.0,
+          "price": 12,
           "tags": [],
-          "image": "Cheesy Calamari Rings on Wooden Board.png",
+          "image": "client-2026-12-07/Golden Calamari Rings on Rustic Board.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -123,7 +123,7 @@
           "description": "Breaded cod pieces with tomato sauce, oregano, basil, onions and garlic",
           "price": 12.75,
           "tags": [],
-          "image": "Golden Crusted Fish with Tomato Ragout.png",
+          "image": "client-2026-12-07/Crispy Fried Bites with Thyme.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -159,7 +159,7 @@
           "description": "A selection of imported venison bresaola, wild boar salame, speck, cheese and grilled marinated vegetables",
           "price": 13.75,
           "tags": [],
-          "image": "Moody Charcuterie Board with Grilled Bites.png",
+          "image": "client-2026-12-07/Rustic Charcuterie Board by Warm Candlelight.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -186,7 +186,7 @@
             "v",
             "n"
           ],
-          "image": "Steaming Pumpkin Crostini with Thyme.png",
+          "image": "client-2026-12-07/Gourmet Squash Crostini with Thyme.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -221,7 +221,7 @@
           "description": "Linguine tossed with prawns, sun-dried tomatoes, anchovies, black olives, capers, garlic and EVO oil",
           "price": 18.25,
           "tags": [],
-          "image": "Steaming Shrimp Linguine in Rustic Parchment.png",
+          "image": "client-2026-12-07/Steaming Shrimp Pasta in Tomato Sauce.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -272,7 +272,7 @@
             "v",
             "n"
           ],
-          "image": "Dramatic Creamy Mushroom Penne.png",
+          "image": "client-2026-12-07/Creamy Mushroom Pasta Bowl.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -312,8 +312,8 @@
           "description": "Fettucce pasta with sage, chilli, roasted butternut squash, diced salt-cured pork belly and truffle cream",
           "price": 18.25,
           "tags": [],
-          "image": "Steaming Fettuccine with Thyme and Seared Garnishes.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/Golden Fettuccine Pasta Nest.png",
+          "photoMatch": "clear",
           "allergens": [
             {
               "name": "Celery",
@@ -348,7 +348,7 @@
           "description": "Fettucce pasta with beef ragout on a bed of Pecorino cheese fondue",
           "price": 18.75,
           "tags": [],
-          "image": "Cinematic Pasta Ragù with Creamy Sauce.png",
+          "image": "client-2026-12-07/Moody Tagliatelle Ragu on Charcoal Plate.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -384,8 +384,8 @@
           "description": "Penne pasta, diced salt-cured pork belly, onions, fresh tomato sauce, cream and vodka",
           "price": 17.75,
           "tags": [],
-          "image": "Creamy Penne with Pancetta and Parsley.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/Creamy Tomato Penne with Fresh Herbs.png",
+          "photoMatch": "clear",
           "allergens": [
             {
               "name": "Celery",
@@ -420,7 +420,7 @@
           "description": "Italian arborio rice risotto with courgettes, smoked and fresh salmon, lemon zest and a touch of Pinot Grigio",
           "price": 17.95,
           "tags": [],
-          "image": "Creamy Salmon Risotto with Lemon Zest.png",
+          "image": "client-2026-12-07/Steaming Salmon Risotto on Dark Plate.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -469,10 +469,10 @@
           "id": "pollo-e-salsiccia",
           "name": "Pollo e salsiccia",
           "description": "Strips of chicken breast and Italian sausage in sautéed white wine, rosemary, garlic and aged balsamic vinegar",
-          "price": 22.0,
+          "price": 22,
           "tags": [],
-          "image": "Rosemary-Glazed Meat and Mushrooms.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/chicken.png",
+          "photoMatch": "clear",
           "allergens": [
             {
               "name": "Celery",
@@ -505,9 +505,9 @@
           "id": "bistecca-di-manzo-con-crema-di-funghi",
           "name": "Bistecca di manzo con crema di funghi",
           "description": "10oz grilled sirloin of beef with red wine sauce and mushroom cream",
-          "price": 32.0,
+          "price": 32,
           "tags": [],
-          "image": "Crosshatched Steak with Creamy Sauce.png",
+          "image": "client-2026-12-07/Steak with Creamy Sauce and Scallions.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -537,7 +537,7 @@
           "tags": [
             "n"
           ],
-          "image": "Pistachio-Crusted Steak with Root Vegetables.png",
+          "image": "client-2026-12-07/Pistachio-Crusted Steak with Roasted Vegetables.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -573,8 +573,8 @@
           "description": "Fresh grilled swordfish, roasted vegetables, and salmoriglio sauce",
           "price": 24.5,
           "tags": [],
-          "image": "Grilled Herb Fish with Lemon and Vegetables.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/Grilled Fish with Pesto and Lemon.png",
+          "photoMatch": "clear",
           "allergens": [
             {
               "name": "Celery",
@@ -603,8 +603,8 @@
           "tags": [
             "n"
           ],
-          "image": "Glossy Sauced Seabass with Roasted Vegetables.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/Crispy Fish Over Glazed Vegetables.png",
+          "photoMatch": "clear",
           "allergens": [
             {
               "name": "Celery",
@@ -639,8 +639,8 @@
           "description": "Grilled fresh salmon with whole grain mustard and shallots in a creamy sauce",
           "price": 24.25,
           "tags": [],
-          "image": "Cinematic Seared Salmon with Herb Sauce.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/Creamy Mustard Salmon with Baby Potatoes.png",
+          "photoMatch": "clear",
           "allergens": [
             {
               "name": "Celery",
@@ -675,7 +675,7 @@
           "description": "Chargrilled polenta with roasted butternut squash and pecorino cheese",
           "price": 17.25,
           "tags": [],
-          "image": "Charred Polenta Wedges with Roasted Vegetables.png",
+          "image": "client-2026-12-07/Grilled Polenta with Creamy Herb Sauce.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -712,7 +712,7 @@
           "id": "spinaci-al-parmigiano",
           "name": "Spinaci al Parmigiano",
           "description": "Sautéed spinach, garlic and EV olive oil sprinkled with parmesan",
-          "price": 6.0,
+          "price": 6,
           "tags": [],
           "image": null,
           "photoMatch": "none",

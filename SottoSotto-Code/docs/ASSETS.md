@@ -19,41 +19,43 @@ Last updated 2026-11-14 (Update 1: client menus, allergy forms and location info
 
 ### Dish → photo map
 
-Match: **Clear** = confident by file name. **Likely** = plausible, to be checked by eye (Q4). 18 clear, 9 likely, 4 none.
+Match: **Clear** = checked by eye. **Likely** = plausible, to be confirmed (Q4). 27 clear, 4 none.
+
+**2026-12-07 (D132):** Asif's new set of 32 dish photos (dark leather and wood, one style) is in `sotto sotto assets/client-2026-12-07/` and replaces the first set for all 27 dishes. The walnut-crusted fish is the Branzino; the golden breaded pieces in tomato sauce ("Crispy Fried Bites") are the Baccalà (the old set had the crusted fish on both). Unused from the new set: a second penne ("Moody Penne Pasta with Fresh Parsley"), shrimp pasta with olives, a grilled steak with rosemary, and the ragù on polenta and herb-caper fish (two of the Menu-opening specials, re-shot).
 
 | Section | Dish | Photo file | MB | Match |
 |---|---|---|---|---|
-| Starters | Bruschetta ai gamberoni | Shrimp Toasts on Warm Wood.png | 1.64 | Clear |
-| Starters | Portobello alla griglia con caprino | Dramatic Truffle-Stuffed Mushrooms.png | 1.98 | Likely |
-| Starters | Calamaretti fritti ai sette sapori | Cheesy Calamari Rings on Wooden Board.png | 2.25 | Clear |
-| Starters | Baccalà impanato con salsa Pizzaiola | Golden Crusted Fish with Tomato Ragout.png | 1.81 | Clear |
-| Starters | Cicchetti della casa | Moody Charcuterie Board with Grilled Bites.png | 1.99 | Clear |
-| Starters | Bruschetta con zucca, caprino e noci | Steaming Pumpkin Crostini with Thyme.png | 2.04 | Clear |
-| Pasta & risotto | Linguine con gamberi | Steaming Shrimp Linguine in Rustic Parchment.png | 1.73 | Clear |
-| Pasta & risotto | Penne con funghi, noci e Gorgonzola | Dramatic Creamy Mushroom Penne.png | 2.00 | Clear |
-| Pasta & risotto | Fettucce alla crema di zucca | Steaming Fettuccine with Thyme and Seared Garnishes.png | 1.99 | Likely |
-| Pasta & risotto | Fettucce al ragù di manzo con fonduta di Pecorino | Cinematic Pasta Ragù with Creamy Sauce.png | 1.73 | Clear |
-| Pasta & risotto | Penne alla vodka | Creamy Penne with Pancetta and Parsley.png | 2.06 | Likely |
-| Pasta & risotto | Risotto con zucchine e salmone | Creamy Salmon Risotto with Lemon Zest.png | 1.67 | Clear |
-| Specialities | Pollo e salsiccia | Rosemary-Glazed Meat and Mushrooms.png | 1.62 | Likely |
-| Specialities | Bistecca di manzo con crema di funghi | Crosshatched Steak with Creamy Sauce.png | 1.91 | Clear |
-| Specialities | Filetto di manzo in crosta di pistacchi | Pistachio-Crusted Steak with Root Vegetables.png | 1.70 | Clear |
-| Specialities | Pesce spada al salmoriglio | Grilled Herb Fish with Lemon and Vegetables.png | 1.83 | Likely |
-| Specialities | Branzino in crosta di noci | Glossy Sauced Seabass with Roasted Vegetables.png | 1.82 | Likely |
-| Specialities | Salmone alla mostarda | Cinematic Seared Salmon with Herb Sauce.png | 1.58 | Likely |
-| Specialities | Polenta grigliata con zucca e Pecorino | Charred Polenta Wedges with Roasted Vegetables.png | 1.80 | Clear |
+| Starters | Bruschetta ai gamberoni | client-2026-12-07/Creamy Shrimp Toast Bites with Thyme.png | — | Clear |
+| Starters | Portobello alla griglia con caprino | client-2026-12-07/Gourmet Stuffed Mushrooms with Balsamic Glaze.png | — | Clear |
+| Starters | Calamaretti fritti ai sette sapori | client-2026-12-07/Golden Calamari Rings on Rustic Board.png | — | Clear |
+| Starters | Baccalà impanato con salsa Pizzaiola | client-2026-12-07/Crispy Fried Bites with Thyme.png | — | Clear |
+| Starters | Cicchetti della casa | client-2026-12-07/Rustic Charcuterie Board by Warm Candlelight.png | — | Clear |
+| Starters | Bruschetta con zucca, caprino e noci | client-2026-12-07/Gourmet Squash Crostini with Thyme.png | — | Clear |
+| Pasta & risotto | Linguine con gamberi | client-2026-12-07/Steaming Shrimp Pasta in Tomato Sauce.png | — | Clear |
+| Pasta & risotto | Penne con funghi, noci e Gorgonzola | client-2026-12-07/Creamy Mushroom Pasta Bowl.png | — | Clear |
+| Pasta & risotto | Fettucce alla crema di zucca | client-2026-12-07/Golden Fettuccine Pasta Nest.png | — | Clear |
+| Pasta & risotto | Fettucce al ragù di manzo con fonduta di Pecorino | client-2026-12-07/Moody Tagliatelle Ragu on Charcoal Plate.png | — | Clear |
+| Pasta & risotto | Penne alla vodka | client-2026-12-07/Creamy Tomato Penne with Fresh Herbs.png | — | Clear |
+| Pasta & risotto | Risotto con zucchine e salmone | client-2026-12-07/Steaming Salmon Risotto on Dark Plate.png | — | Clear |
+| Specialities | Pollo e salsiccia | client-2026-12-07/chicken.png | — | Clear |
+| Specialities | Bistecca di manzo con crema di funghi | client-2026-12-07/Steak with Creamy Sauce and Scallions.png | — | Clear |
+| Specialities | Filetto di manzo in crosta di pistacchi | client-2026-12-07/Pistachio-Crusted Steak with Roasted Vegetables.png | — | Clear |
+| Specialities | Pesce spada al salmoriglio | client-2026-12-07/Grilled Fish with Pesto and Lemon.png | — | Clear |
+| Specialities | Branzino in crosta di noci | client-2026-12-07/Crispy Fish Over Glazed Vegetables.png | — | Clear |
+| Specialities | Salmone alla mostarda | client-2026-12-07/Creamy Mustard Salmon with Baby Potatoes.png | — | Clear |
+| Specialities | Polenta grigliata con zucca e Pecorino | client-2026-12-07/Grilled Polenta with Creamy Herb Sauce.png | — | Clear |
 | Sides | Patate arrosto al rosmarino | — | — | None |
 | Sides | Spinaci al Parmigiano | — | — | None |
 | Sides | Insalata mista | — | — | None |
 | Sides | Verdure miste | — | — | None |
-| Desserts | Mousse al cioccolato e Amaretto Disaronno | Moody Chocolate Mousse on Charcoal Plate.png | 1.90 | Clear |
-| Desserts | Semifreddo alla nocciola | Dramatic Chocolate Drizzle Dessert.png | 2.03 | Likely |
-| Desserts | Tiramisu | Cocoa-Dusted Tiramisu on a Glowing Plate.png | 2.20 | Clear |
-| Desserts | Pannacotta alla vaniglia | Vanilla Panna Cotta with Berries.png | 1.99 | Clear |
-| Desserts | Tartufi di cioccolato | Pistachio and Cocoa Truffle Plate.png | 2.06 | Clear |
-| Desserts | Biscotti | Powdered Sugar Biscotti Starflower.png | 1.86 | Clear |
-| Desserts | Gelato / Sorbetto | Realistic Ice Cream Sundae in Frosted Glass.png | 2.46 | Likely |
-| Cheese | Formaggi con marmellata di cipolle | Rustic Cheese Board with Caramelized Onions.png | 2.07 | Clear |
+| Desserts | Mousse al cioccolato e Amaretto Disaronno | client-2026-12-07/Moody Chocolate Mousse Dessert Shot.png | — | Clear |
+| Desserts | Semifreddo alla nocciola | client-2026-12-07/Chocolate-Drizzled Semifreddo on Dark Plate.png | — | Clear |
+| Desserts | Tiramisu | client-2026-12-07/Cocoa-Dusted Tiramisu in Dark Glass.png | — | Clear |
+| Desserts | Pannacotta alla vaniglia | client-2026-12-07/Moody Blueberry Panna Cotta Close-Up.png | — | Clear |
+| Desserts | Tartufi di cioccolato | client-2026-12-07/Moody Gourmet Truffle Presentation.png | — | Clear |
+| Desserts | Biscotti | client-2026-12-07/Powdered Sugar Biscotti Star.png | — | Clear |
+| Desserts | Gelato / Sorbetto | client-2026-12-07/Vanilla Ice Cream in Glass Cup.png | — | Clear |
+| Cheese | Formaggi con marmellata di cipolle | client-2026-12-07/Artisan Cheese Board with Toast and Relish.png | — | Clear |
 
 ### Spare photos (no dish assigned; possible alternates)
 

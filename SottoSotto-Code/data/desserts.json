@@ -20,7 +20,7 @@
           "tags": [
             "n"
           ],
-          "image": "Moody Chocolate Mousse on Charcoal Plate.png",
+          "image": "client-2026-12-07/Moody Chocolate Mousse Dessert Shot.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -46,8 +46,8 @@
           "tags": [
             "n"
           ],
-          "image": "Dramatic Chocolate Drizzle Dessert.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/Chocolate-Drizzled Semifreddo on Dark Plate.png",
+          "photoMatch": "clear",
           "allergens": [
             {
               "name": "Eggs",
@@ -70,7 +70,7 @@
           "description": "\"Pick me up\" — the classic",
           "price": 9.75,
           "tags": [],
-          "image": "Cocoa-Dusted Tiramisu on a Glowing Plate.png",
+          "image": "client-2026-12-07/Cocoa-Dusted Tiramisu in Dark Glass.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -94,7 +94,7 @@
           "description": "Vanilla pannacotta with locally sourced wild berries",
           "price": 9.25,
           "tags": [],
-          "image": "Vanilla Panna Cotta with Berries.png",
+          "image": "client-2026-12-07/Moody Blueberry Panna Cotta Close-Up.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -112,7 +112,7 @@
           "tags": [
             "n"
           ],
-          "image": "Pistachio and Cocoa Truffle Plate.png",
+          "image": "client-2026-12-07/Moody Gourmet Truffle Presentation.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -134,7 +134,7 @@
           "tags": [
             "n"
           ],
-          "image": "Powdered Sugar Biscotti Starflower.png",
+          "image": "client-2026-12-07/Powdered Sugar Biscotti Star.png",
           "photoMatch": "clear",
           "allergens": [
             {
@@ -162,8 +162,8 @@
           "description": "Chef's homemade ice cream or sorbet",
           "price": 7.5,
           "tags": [],
-          "image": "Realistic Ice Cream Sundae in Frosted Glass.png",
-          "photoMatch": "likely",
+          "image": "client-2026-12-07/Vanilla Ice Cream in Glass Cup.png",
+          "photoMatch": "clear",
           "allergens": null,
           "allergenVariants": [
             {
@@ -194,9 +194,9 @@
           "id": "formaggi-con-marmellata-di-cipolle",
           "name": "Formaggi con marmellata di cipolle",
           "description": "Italian cheeses served with red onion marmalade",
-          "price": 12.0,
+          "price": 12,
           "tags": [],
-          "image": "Rustic Cheese Board with Caramelized Onions.png",
+          "image": "client-2026-12-07/Artisan Cheese Board with Toast and Relish.png",
           "photoMatch": "clear",
           "allergens": null,
           "allergenSource": null,

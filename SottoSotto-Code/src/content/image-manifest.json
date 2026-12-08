@@ -1,10 +1,10 @@
 {
   "baccala-impanato-con-salsa-pizzaiola": {
-    "source": "Golden Crusted Fish with Tomato Ragout.png",
-    "sourceHash": "03cb67dc16cc5c4b2d5987bce73b57fdd1c509b939f3e2b318b0bdb83473636e",
+    "source": "client-2026-12-07/Crispy Fried Bites with Thyme.png",
+    "sourceHash": "0e58f9413dfba6acf76fdbbe1b33571750e277a12e6d60abf973a511d8c7608e",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JagCdMoMYAEmacGwjs5+50ROpR7xMAP70IB6iy4pIefEvWktehktNQXHAFl0S8dMyW5vcPNTBBrVoV/C3L8Kn8zRCKTx5T8MQayFpCwsFv9adId15rnrxNmWFd8qP5QmRaoQb7d2VL/w3R0ZV9wPg55OAAA==",
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JagCsACHIx2f/phe1GAAAAP70Ko4KNFk8/Z7qh5k7cJIfc/sT9TQ61MAmbhSAuNB2FIC3dHcgT1wlSE29etBvU2lz/p21PHihAZj7fSN6gMsT04plKykt42FxfCSBR1p6RL6gAAA=",
     "sources": {
       "avif": [
         {
@@ -45,11 +45,11 @@
     }
   },
   "biscotti": {
-    "source": "Powdered Sugar Biscotti Starflower.png",
-    "sourceHash": "f7102d7809cc3481ad0d09f4e89568668a762bc4a18ea60243507ba8680af5be",
+    "source": "client-2026-12-07/Powdered Sugar Biscotti Star.png",
+    "sourceHash": "1588d1d03226d616f68ae40d4f93408682a7db1c5c5b513817815cb1d807ab16",
     "width": 1535,
-    "height": 1024,
-    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYgC06CHffDTIbiaBbG07PAAA/vQbek1yzcLcAHu3InE0EPfqczt9dKwq2kFqmYzo31ecPOIUpHsSV2JRsnhTHI9QWAhJ70kkJi2d7mxTz0oo4I2kRW/jSELF10oBV0L8dEAA",
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JYgCsACHfrXNXl0eJ6bT0AAD+8pZlspM8mae6uWNye8+SJ6uTMZnNTK6md+ZaOzapBOr+8/BZLAup42qQhgZt97D9RQzXOeVO34VJpGAAAA==",
     "sources": {
       "avif": [
         {
@@ -90,11 +90,11 @@
     }
   },
   "bistecca-di-manzo-con-crema-di-funghi": {
-    "source": "Crosshatched Steak with Creamy Sauce.png",
-    "sourceHash": "277e3ae15b635b4d736045791713cc3bdc635d4fc070c8642032793923b6b9ae",
+    "source": "client-2026-12-07/Steak with Creamy Sauce and Scallions.png",
+    "sourceHash": "b8e3ddea264c2790ece0a33ff057fb6d43279b09248ba6bf0a1e8d9bc74dac15",
     "width": 1535,
-    "height": 1024,
-    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdAYvW33aw5yHbmDyqd7IHXIAA/vQrXU3w1av00gcHlWqyVu1Xr4KtyTOhPhnAq2Ol0n3qSk92yz7TyjJJlh8IYxDJNMJhzN/LEUCExJYiZvmp14EMYUnDUEgSPUSVc6xQLi6GeEMUm1tQyY5vzTAJN2Y9Umlj94m+7y9g/RFgAAA=",
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZgCdMoADSxkx/t9OI2nguAAA/vKhDIQhoLnCxKEdQTHKHtb5k4j9RK1KnMzM5fBMUKbktc3c/Hlj7w3QcRWM/H+eHnPLMSmLearDSZMPJmgjbRClwoXZ9SGePFwhPSIwQAAA",
     "sources": {
       "avif": [
         {
@@ -135,11 +135,11 @@
     }
   },
   "branzino-in-crosta-di-noci": {
-    "source": "Glossy Sauced Seabass with Roasted Vegetables.png",
-    "sourceHash": "ba384e88798545acec42af329d94ba19c60079118b0b47dc1a8de03c847c4688",
+    "source": "client-2026-12-07/Crispy Fish Over Glazed Vegetables.png",
+    "sourceHash": "223b2175f2f84d13f3cc17554cfecc7382730f084dd19d65a3f7733c3a6f0405",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JagCdMoR3JoADqvqlULcrjwZkCagA/vQgE3X3VD5E5J12zho/XZyA/IIN0xETkoQFHPPu+M0F8n8qKF+e/T17mjeqBkNCmQRiVHPFETja17n1xn9nylMtJhnFSK7h/gKgiiAWiB5S3+x7y5L/w18H7hqSoqxoAAA=",
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoYABAAPu1iqk4ppaQiMAgBMB2JZgCdMoADTrhCuQ/3JbZlz6NuAAD+8prqBtUZBPdnn7RevqfZXwLiuHvlT55WcZPlQWv4psgtorv0liaSOIwaD3fy9woC/qlZuMDF7cEqgpKlMqxBFi+cRr4AAA==",
     "sources": {
       "avif": [
         {
@@ -180,11 +180,11 @@
     }
   },
   "bruschetta-ai-gamberoni": {
-    "source": "Shrimp Toasts on Warm Wood.png",
-    "sourceHash": "d6ee0b19d1f7935e4e2afb087adb08908608b6cf808a23840518594d4e125344",
+    "source": "client-2026-12-07/Creamy Shrimp Toast Bites with Thyme.png",
+    "sourceHash": "43cd6788648680f778353f0204fef438b00980c8f74a67fabfc2a02b804b2f34",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdMoMYAEmg+a0NU3/sytuqXAAA/vQfZWBPb9s0xchRqhYkBM6Ck1w65Qd8XwBu1H+EQuAEWhaUibtfRlvT9FYidaENnl3XhTF2Y9X6144XEiNQRUvgl8XveWYNivwuPnCWfjnbkH0r/L7eH9GuMs4+H9LdP+GyKbfHfwAAAA==",
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoYABAAPu1kqk4ppaQiMAgBMB2JagCdMoC8ogk0bKvHVIkYffuAoAD+8qRQL1Wb8cGdwHaxRy6HzaBYTcHLMO1kS6t8W9oUU1hWM+gReqokUDTt3NLD4EtOeIHNCeoKXstpaY0YpDdjuJFGH8PwKSU3EfiZNmdjZHtUAR4aQAA=",
     "sources": {
       "avif": [
         {
@@ -225,11 +225,11 @@
     }
   },
   "bruschetta-con-zucca-caprino-e-noci": {
-    "source": "Steaming Pumpkin Crostini with Thyme.png",
-    "sourceHash": "9d60d13bd452c0a870092c8c6096c952dd85e7b66ef90f993e1d6c86d456c1ae",
+    "source": "client-2026-12-07/Gourmet Squash Crostini with Thyme.png",
+    "sourceHash": "1562c42f02271cdca54d1fbb210022cbadc29c69c506d7ed034c861c8e0ddd59",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoRwACmnO3MHxM1c/YTnJ9AA/vQjiv3GSKZo6IbLOqxftqCHlp0MIJXhE2yZi/d48aZ1lXfA99gV87a//eZAWZgWuX5F5AyEaw6xXOJ2ONZmi/Ekh0jSkhsyV+9c4XE1KHB/PJAXetOQghxK7yf3qNDd5ak4AA==",
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JbACdMoLUABNIMxWKJEevtcJAAP7y1uBulWvCIxBOmCRBJSAEBh8OztpoadpcRpsu9eZoWfg6j34fQIEyUEoIhkoNFtqj48gEghxPM7Jd5xT8+DnpHav3JJIc7Q+dppn0hAAA",
     "sources": {
       "avif": [
         {
@@ -270,11 +270,11 @@
     }
   },
   "calamaretti-fritti-ai-sette-sapori": {
-    "source": "Cheesy Calamari Rings on Wooden Board.png",
-    "sourceHash": "c96bbb6adc5b3e9222d4e8b150bcb119d09b97c3df388d34c543a4dc180d5df1",
-    "width": 1536,
-    "height": 1024,
-    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoRwACnIMbFWnVPaR/K29R+X2AD+9CBA34fWRITjkbzhu04gMboLkDQkMjgGuyxeh7pV1DBKVsZ8O5XQELfIK6lF8jMDGqz1PcawxgePzqYTl/Z9KrehcldSUSrekT8FaguJCg8LkgtDl6vWeE+bO4VUo5y4w/cooAAAAA==",
+    "source": "client-2026-12-07/Golden Calamari Rings on Rustic Board.png",
+    "sourceHash": "891ec575084c0631089473317a2db80d5cb8db78e89a19911c2ef0645d158b95",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdL1AB0a3xbM1XNooavQAA/vKX6GWH4vnMiuhsLn/to3p2tzCJNxpSSzN4pewCMz+D0ayalrWgY/bgI3WV7oL7K5ngCCP7Hqq8yt6LH6FwtsBJLt1EbnMR4oHtgWDeMeAAAAA=",
     "sources": {
       "avif": [
         {
@@ -290,8 +290,8 @@
           "src": "/img/dishes/calamaretti-fritti-ai-sette-sapori-1200.avif"
         },
         {
-          "width": 1536,
-          "src": "/img/dishes/calamaretti-fritti-ai-sette-sapori-1536.avif"
+          "width": 1535,
+          "src": "/img/dishes/calamaretti-fritti-ai-sette-sapori-1535.avif"
         }
       ],
       "webp": [
@@ -308,18 +308,18 @@
           "src": "/img/dishes/calamaretti-fritti-ai-sette-sapori-1200.webp"
         },
         {
-          "width": 1536,
-          "src": "/img/dishes/calamaretti-fritti-ai-sette-sapori-1536.webp"
+          "width": 1535,
+          "src": "/img/dishes/calamaretti-fritti-ai-sette-sapori-1535.webp"
         }
       ]
     }
   },
   "cicchetti-della-casa": {
-    "source": "Moody Charcuterie Board with Grilled Bites.png",
-    "sourceHash": "45a0d078ce6a1c7654388f9cd1872e2b946314085014547430df29a7e01547a9",
+    "source": "client-2026-12-07/Rustic Charcuterie Board by Warm Candlelight.png",
+    "sourceHash": "14f5b3ecc3843f03622159d2c4b76d186e35e72d3809c706d54d09b16d6fea6f",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoADTq+6TOGaACKM5H/PeAD+9B2S6mHvHEOwBO6HJA8cO2pxPUE2lw4pV8DihlJ2U9SVBy9sHu2dQCJ5Q7u1ctFU9ivEw87uXovUi0Z+obXeazEDR7gTsLjWmP3ak8SxWsKaSt5W1EnPUGIkC2s5j4xTnnAAAA==",
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoMlj0b5vtdDQxKC0R8DDuAA/vQdkKM5+l+K3rqdboKZuxVrUrR1rSuGmgcKtpP+ywVvRTRuabL/RAo2pg9DmApjl3mThuk9DAuz92E8R6dvtpTGju2uKrBfj+7ozxmNDQAAAA==",
     "sources": {
       "avif": [
         {
@@ -360,11 +360,11 @@
     }
   },
   "fettucce-al-ragu-di-manzo": {
-    "source": "Cinematic Pasta Ragù with Creamy Sauce.png",
-    "sourceHash": "c899be0b9a8cc88e53f343538dff3a2882b1ede2446726d33e288bd8a4de4b2d",
+    "source": "client-2026-12-07/Moody Tagliatelle Ragu on Charcoal Plate.png",
+    "sourceHash": "f2b88d4c27c507d99c04c4edb3523a049b9b97a0ffdfca3c78308bd6a4b426c1",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoMYAEmjtS0ojJ1VyDQipQsAAP70HdtG1cnmYs6QCtYrFNtMickfiqCBq3D3gvszEl/D73kHR2CFKjWxISq90K+JfDAsIwf/oASN9m5BEYZogVVL/cdtUK18PsRzjYsGLkls8fwd4P9wAA==",
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JagCdMoADTqyYB3x601AAAP7yn62yCSTt4lZlWH/Rp8a+tpJw/VgaGIokqBvZCXFVuTVcmXpAzGMoSV0WxHSPSyIc+083s/0eIgWFr+AAAA==",
     "sources": {
       "avif": [
         {
@@ -405,11 +405,11 @@
     }
   },
   "fettucce-alla-crema-di-zucca": {
-    "source": "Steaming Fettuccine with Thyme and Seared Garnishes.png",
-    "sourceHash": "ce7028bccf91a53e8a0d8b1d39d7afc48ad760d3a6ca054c5b9ad3e7604e1e15",
+    "source": "client-2026-12-07/Golden Fettuccine Pasta Nest.png",
+    "sourceHash": "acd5e1a948ad374011832cec0e01bcca4b68ae303487772ef005878663725cdb",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoR3IsBbAG8oAYtsOF2grczo2SPv0pAA/vQqji88vqd6wAEap0z7hpAq9xxfGe0cvx0tN+0M4or9BWwKpwmqHq0VAvigaNnsKWFsKGwq/b42stRGPs6l1clsS4C42MdhLsRkBG+/LA+4ce36141qLQNmfVHpie8HtsGpKAAA",
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoADTZF7igNm4RwAAAD+9Ci2kmmClq/+pudBFS3d7OFU8nga/th3T5vwkC2UTO4wWSpko29XFYNbQEkAVN53s2K7TU1BpJCame82mBhlSMAAAA==",
     "sources": {
       "avif": [
         {
@@ -450,11 +450,11 @@
     }
   },
   "filetto-di-manzo-in-crosta-di-pistacchi": {
-    "source": "Pistachio-Crusted Steak with Root Vegetables.png",
-    "sourceHash": "529fc0c83314b2cd77a0d6500d14445a6c45affda6eb21d5c55ad7f5056deffe",
+    "source": "client-2026-12-07/Pistachio-Crusted Steak with Roasted Vegetables.png",
+    "sourceHash": "06c9633f4cad34e5c1746399cc3081cf73f87f6d48d5bccc665be37a6d456c31",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYAElj78E3Ram0/4ZQAP70IB6mMhFp7Yn2V5F3/HJVjDKqlzpixj4u+6V/BfZEjqlZ6GaMcu25rvZNWe9kEgqYkK8FE7KNXdWjiDtoQeIo3PKyPOIrvmWyvrfarTpCghZNxT0GS1hpUKgByUAAAA==",
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdACHezT7ntdPPxAD+8qRC75lOciju9hGAzYbbeEFdFArGdu9UREEeEPlsTb/V0sxS+gv2aX2y9LUMEX5d/J8CY2R1LuW26EvpAPkA5AAA",
     "sources": {
       "avif": [
         {
@@ -495,11 +495,11 @@
     }
   },
   "formaggi-con-marmellata-di-cipolle": {
-    "source": "Rustic Cheese Board with Caramelized Onions.png",
-    "sourceHash": "88176623223c6007d619b6fac6cbc4ef23d2df72f8d3cae6ef23e9e2565430c8",
+    "source": "client-2026-12-07/Artisan Cheese Board with Toast and Relish.png",
+    "sourceHash": "c933436c29b70a32f5b4f6d84ab50e74e825ff81e4798dc273b4cab677e56da1",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdMoAlnxf65gr4E3iu2ChM2/AA/vQgQcc9SJ9qX7sOKiEn2I9CFNgKCpJaFKj8Uv4Pg/0tLU3z5MLtkLz1hulNdOtHsI22OJ846x6k1dVGMKDx745dONztf22YDh1+W24EUFrPkQE3B0ziVV8oQcIJxvs27/XL2z7ZvuEgXY49UYxAAAAA",
+    "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JagCdMoGv/i2HW+1cwqcR7w4RFhAA/vKX57wtNIaSEDupvHCLMPrqrLqFI4cbDMiG+x/RcS4rDM/R4XOcLT3Qb5TNm3kzAYtx5OCUUOg7NBSobNBcCa2X3FKrwDeVL//h9jOuJP/opG/IVcSHcFfDblVYo7k7Q2APGABk0sZryEAA",
     "sources": {
       "avif": [
         {
@@ -540,11 +540,11 @@
     }
   },
   "gelato-sorbetto": {
-    "source": "Realistic Ice Cream Sundae in Frosted Glass.png",
-    "sourceHash": "368b988517505b1eae94a8c5f20c4aa7da50e94421b1f6b9b2c90efb1a695186",
+    "source": "client-2026-12-07/Vanilla Ice Cream in Glass Cup.png",
+    "sourceHash": "e9010d3db64eb24f20d710ee19de13ed0c766dadf1ec767049f29a683c86c479",
     "width": 1535,
-    "height": 1024,
-    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACdMoADTM5NO2rwZfYNPj5ZhC0AAP70JR7Hm4dDic15Luv8t60prtH7wzEVki1j0F7QjhrKsF/ElVEQ1fP7eoe9INWLwh451aUdMDavoHtEHe3oZue3+LlnDjMxdo0uX1Xxhaq31d70AG/wU51Z6Lgtf4bGMdhgAA==",
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdMoADTpsyPdv9Q+w1oAAA/vKbweVKhSN1lgms2aTG1L0LCgwyi8AiUL+E56tnqa3jZRgbrB61J7eKloEnteHGpgwERirZnhaChemQ1dO1n/m43+aeFleppJwAAAA=",
     "sources": {
       "avif": [
         {
@@ -585,11 +585,11 @@
     }
   },
   "linguine-con-gamberi": {
-    "source": "Steaming Shrimp Linguine in Rustic Parchment.png",
-    "sourceHash": "25fca33676bf9dc68dd4a56bafa1f65f77a39832e0423c3a3b832e82e053e17f",
+    "source": "client-2026-12-07/Steaming Shrimp Pasta in Tomato Sauce.png",
+    "sourceHash": "4bb84b386d538a16933279cb24757435c39ab4dae5c80665add6cd49b5c85520",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdHYAAwMNIXKCjj6ctwGXNgAD+9CAfTRnwArsB7o3CcXF930UeHbOnkbRx6/Gjlv9wLNu+Rcp1jJMZpPHdo1Ni6bJ2cGx7rbVmWCVUP55Hv3EpjN/Fofnb+49uzC3YkqFR8/ugtJ4Lqd1y8EJdj/5uZ1oNXXvIQhKoBU9yatUQ1dcAAA==",
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACsACHhWwBtOJdpNoYLoAD+8rWMHUFPvTOmQxwVzBXB98BP8EqRw6CiA//B1SXPT1r656I8VxVN4uz9ml9uc31AluBIdOwUPeSc0tadOn4vCOVkXtHRJy+fN5CqlwQolXYAXe2fSwAA",
     "sources": {
       "avif": [
         {
@@ -630,11 +630,11 @@
     }
   },
   "mousse-al-cioccolato-e-amaretto-disaronno": {
-    "source": "Moody Chocolate Mousse on Charcoal Plate.png",
-    "sourceHash": "0301d86e806f889e78ac1c520ea57fd3a343478441a7451013d7e53e4b26fdfc",
+    "source": "client-2026-12-07/Moody Chocolate Mousse Dessert Shot.png",
+    "sourceHash": "c2866dddacbaad9474c29ec7be1c8cbe6d038510851e59c77224051bec6105c5",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdMoADTrNsCmyuMSq+PWWTwAD+9BwykcU9Ldpjuo/kliL/Xmo4jGdeb3I7H6OwNM3D0TH7rH8w4YnRrG1HLUbm4eEv9sRqvYX6pk0b0+QXrLjAh9RhdMw/NlpvKxzP/Oc49sIvxJgW0rigAA==",
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoAC/Jsjmiurz97mUN4AAP7yuZcPIc5w/hz14x8qDY3YnHggTwVKb8j2pHvuKYNoe1z2dMwW9h+dKyzmNidZUSyh72ai0mFTwqGMXeYebiFx/1oA",
     "sources": {
       "avif": [
         {
@@ -675,11 +675,11 @@
     }
   },
   "pannacotta-alla-vaniglia": {
-    "source": "Vanilla Panna Cotta with Berries.png",
-    "sourceHash": "f2e45eca3f8124c3a7796290d9e7d8f93b2c14c810c44484eff4db7df1224529",
+    "source": "client-2026-12-07/Moody Blueberry Panna Cotta Close-Up.png",
+    "sourceHash": "eea1318413b72b923dad9484fb6ff5c0a08c4e9a3511c362f84ae49432c061b9",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaACdAYvW3vkNOOTgSpDqYU4GAAD+9CAU8OMvZXRdyIxWduM/Q5MpQ68w3L0oex6PvOHcDv4UDD+zbufPbJzaKr4ha7oJiRDBetcfWH1Anutq5Uvv/iPynfFugtewTY3mwMaCGKSuQQiPWWZG6Ubc3zNbCYI7Ku0Yn5LfPk1dUQLeQAA=",
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYABAAPu1kqk4ppaQiMAgBMB2JZACdACHez/dqAO25PoN1AAD+8puQcB7bfQaHqzdNGDCJ54CYYL6XFJ6++zqRHMjQ1IAgTnoFjOoxlA95tQJZo+BuLXC9WUQp8/FokjcwHxPHLRxQGoJAAAA=",
     "sources": {
       "avif": [
         {
@@ -720,11 +720,11 @@
     }
   },
   "penne-alla-vodka": {
-    "source": "Creamy Penne with Pancetta and Parsley.png",
-    "sourceHash": "24e5ed42a07c146bac6bc893f88cb5c389e9cad849b5febe3d7508ed70d61a21",
-    "width": 1536,
-    "height": 1024,
-    "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoLUAt9gN0SwNjU6HnLKaOGLAAD+82JKrkh5al3Vj1SjkK0tV+7DXe/s2/ATkWW0bQbW1YJl/94e9DE0xJNkbEXyjZKRMcF1NKjxwOWUHa30Wi1XJTOAEWBnfYiiZe8R4Qq2Ee623/stXBzBbEkaAAAA",
+    "source": "client-2026-12-07/Creamy Tomato Penne with Fresh Herbs.png",
+    "sourceHash": "819b7bcdb0330909fe9843e6df628f64afbbd28dc8f08c3addd0ea2f7e0db4b9",
+    "width": 1535,
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoYABAAPu1kqU2ppaOiMAgBMB2JYgC7ACHfnppm70/n60AA/vKX5w8nlPr/dMSt3moZorLUxV3A5sz6tXuyyH+dZfNW65CtCxl6rGnHXC5mkoNIAAA=",
     "sources": {
       "avif": [
         {
@@ -740,8 +740,8 @@
           "src": "/img/dishes/penne-alla-vodka-1200.avif"
         },
         {
-          "width": 1536,
-          "src": "/img/dishes/penne-alla-vodka-1536.avif"
+          "width": 1535,
+          "src": "/img/dishes/penne-alla-vodka-1535.avif"
         }
       ],
       "webp": [
@@ -758,18 +758,18 @@
           "src": "/img/dishes/penne-alla-vodka-1200.webp"
         },
         {
-          "width": 1536,
-          "src": "/img/dishes/penne-alla-vodka-1536.webp"
+          "width": 1535,
+          "src": "/img/dishes/penne-alla-vodka-1535.webp"
         }
       ]
     }
   },
   "penne-con-funghi-noci-e-gorgonzola": {
-    "source": "Dramatic Creamy Mushroom Penne.png",
-    "sourceHash": "055a46de8c353f97cd6b9c1c6bba3e39287017df4cea09d076516cd7e549ef7e",
+    "source": "client-2026-12-07/Creamy Mushroom Pasta Bowl.png",
+    "sourceHash": "78597b0fce81ee1cfb691c26eabb35e6d62e0df2112221915b6f6d369fc96314",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoMxgEmmZK5lpzFuHQv1ZAAA/vQqcqgCqHjkb6Dq1Xc2JTzAkI+dLY+oyflDNmhu8ceY4rFoB7joIhjMzoyKyZ/NA+VlvuTxC2Shb1PzZOn/KuWN9Ibj5xOv7JokVOHzVcCbX+d2mAUme3uAAAA=",
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACsACHwpXiuv6EDnXdHNMAA/vK1jB1BT/PbdRECX8b0SO4ppnxzta0n0YdmRNduL/zj/QTUfox7nEJyD4BHgvQIr7/gVtjBfg8X0d03PHxrmYkQrEoaTKR5IBCZYAA=",
     "sources": {
       "avif": [
         {
@@ -810,11 +810,11 @@
     }
   },
   "pesce-spada-al-salmoriglio": {
-    "source": "Grilled Herb Fish with Lemon and Vegetables.png",
-    "sourceHash": "2d1fb6417c54d3dc1979399f585f306588a2fe54ebecdf782e73224f27c4925d",
+    "source": "client-2026-12-07/Grilled Fish with Pesto and Lemon.png",
+    "sourceHash": "c5ac60f44c1db1f60cc4d0a21e04e0cd2dc47749c8bff453ddc0dc1b9d38aa5a",
     "width": 1535,
-    "height": 1024,
-    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoMgg0fVvvDBfX7Jis17E6sSIAAA/vQmAP2ZtpYfT+p+/nLl15aifDFDKAKixPCdvvBbT7IlxG+h8X5mlrBMnvOSQiMzRK0/dplpA8QStYoLSgCFX4A8KWadoeszBpwVNdV+uwCIR1RP6XBftnqsYQe3SPbRiQL+4AA=",
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoADTq+XPVrO8Yo+oAAA/vKZK6Q1jjr7CrQZLyUF/n8Z/Bb8Rz1OuJXmerJvplKneSBNkIcOChB6Q21Dce9UY33JQ44mmW+fseb//NBt2V+Kv03AjbCPdkuLkAA=",
     "sources": {
       "avif": [
         {
@@ -855,11 +855,11 @@
     }
   },
   "polenta-grigliata-con-zucca-e-pecorino": {
-    "source": "Charred Polenta Wedges with Roasted Vegetables.png",
-    "sourceHash": "5ea0ba8f1fb2758eb1624dc32a791774f4248a033fd1418aecf9926635ebacc9",
+    "source": "client-2026-12-07/Grilled Polenta with Creamy Herb Sauce.png",
+    "sourceHash": "97eb63593f5a0e7aa60a62c3e5143e2c491dfc87fd1cd7c1507658a116ee1c5e",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMjbEmbC/2FbYynfS7OUAAA/vQgE3fLFfoBpwIYtQ7Ez61Ncfsj62Tr1OuoqQtnjoJieyg7uiiUC6CqN4cDAcVuLXmZ3a5XhiLXuRuVb0Rozxxrig4wN0tv914q2amfTqT92qFm/NZfwqES1w+z+T0LjoyoOUepgehNt/8Hro+QAA==",
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JagCdL1yB0cLimTDW6MWu0hH8AAD+8rWMHUFPvTEDtlBmzvZDcAI0r8AlZrATknRNIE73rCdRmsQw73Hbcf1KmxsBBoJg6AfZnPF074VpnMymZsIncA3RmV7nvmHL0HKLbYZD6PB++D3l6/Hx6+n9h9e4IR5ArAAAAA==",
     "sources": {
       "avif": [
         {
@@ -900,11 +900,11 @@
     }
   },
   "pollo-e-salsiccia": {
-    "source": "Rosemary-Glazed Meat and Mushrooms.png",
-    "sourceHash": "7ba9230c048cc07eeca6f45d9b4804fbefbc312994ee6e0b79bdce455aa1545d",
+    "source": "client-2026-12-07/chicken.png",
+    "sourceHash": "a580aff741f4cf0b238d54133a9b789b060c692a72ff51078981d34fb48ed77a",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoMYA0cNvlMbQm6B1/q0wCgA/vQgFYdyju3mV3yAu1t5J2HJe8nupeh20tG48H+NebpdY/Avvu8XF5/FLiTCLsBlneR1yNJ6RYULFUu9QSLrmedgnjgjgybCfHRXqUt8r9vhlzJNubfv0HNRSX0TR9EWJMJDJqMEtukykqY/d6HMSetxkkEyC3f/B2YNEAAA",
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdMoADTinpB+4ZnbHaXz5mAAD+8p354HHInFLiUaCLMG5W7kWMrPtjzf1MwvdpU1nDEtB5FCivnWRTAhpOx4zEaVKrNUXoZG4YTHxqBPHjJMyxg4MJMRjHRotxHOqDcAAA",
     "sources": {
       "avif": [
         {
@@ -945,11 +945,11 @@
     }
   },
   "portobello-alla-griglia-con-caprino": {
-    "source": "Dramatic Truffle-Stuffed Mushrooms.png",
-    "sourceHash": "d5b658e8ce004e8492f8d8ddea0475ca8ea8b17b9a834a99f37e9ed34fe0b725",
-    "width": 1535,
+    "source": "client-2026-12-07/Gourmet Stuffed Mushrooms with Balsamic Glaze.png",
+    "sourceHash": "92a7c5320faba89c25f1ae2a4ba70672142d3c48e6386e9a3728b0392fa99aaa",
+    "width": 1534,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYABAAPu1kqU2ppaOiMAgBMB2JagCdMoMYAEmf92Xj14J6oQAA/vQigzyOLhS1hVgViC708sXmw5EeTcaCbHXd1d81edbKap7fcEf0m4NUuOH7RCLhFllWaiO0uPzTEJVh1zruU9OFwTqzmRD6IAipv9iBHC52vKcJfaAQPbDUcVlnGPtx12vddpXTemcsqNb9FuAA",
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZgCdMoADTtaHmQbW2mfatjtEAAD+9Ci673GkqWYvo/RuByCjHYXsbJZ1f715OW/QqOxIi4zThUe2JNBTDbOsnMayPdesMJgoznmmAKa8si5CHqiZtVET6FxRlLjebAAAAA==",
     "sources": {
       "avif": [
         {
@@ -965,8 +965,8 @@
           "src": "/img/dishes/portobello-alla-griglia-con-caprino-1200.avif"
         },
         {
-          "width": 1535,
-          "src": "/img/dishes/portobello-alla-griglia-con-caprino-1535.avif"
+          "width": 1534,
+          "src": "/img/dishes/portobello-alla-griglia-con-caprino-1534.avif"
         }
       ],
       "webp": [
@@ -983,8 +983,8 @@
           "src": "/img/dishes/portobello-alla-griglia-con-caprino-1200.webp"
         },
         {
-          "width": 1535,
-          "src": "/img/dishes/portobello-alla-griglia-con-caprino-1535.webp"
+          "width": 1534,
+          "src": "/img/dishes/portobello-alla-griglia-con-caprino-1534.webp"
         }
       ]
     }
@@ -1686,11 +1686,11 @@
     }
   },
   "risotto-con-zucchine-e-salmone": {
-    "source": "Creamy Salmon Risotto with Lemon Zest.png",
-    "sourceHash": "dcd8f7ca0d091d848c052a13b63a550b276f84a7d49c9a16cdbc18ce55db4144",
+    "source": "client-2026-12-07/Steaming Salmon Risotto on Dark Plate.png",
+    "sourceHash": "c560b9f737416c7560da06a5f1b7ed38a992f1395bbd49128ee503c9e06358d5",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCw7CHgYmb9ZWVw8qKquewAAP70H0eGDrsr5MQmZp57h6wxS1kSK1mwOgSAl2U6Ufdz8HTlgp3Sk0JWPGgyj2vKFyWJdkbq3dJuqt7jbfTTOhIMGm6DmtQo6U9rJzFyJVj3T023cs86/a9Dlz1q1PgWvnKWDBxAAA==",
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JQBOmUABp1Zz7qJHovifPObcAAP7ymSqHb1O4CN4u8R//JtU46Xk3vGuGc6mqKXO5uJ+iVIV13jQRuzUXtkTZdO8cOwseCtpq/iUHTVpxMPRu2nAAAA==",
     "sources": {
       "avif": [
         {
@@ -1731,11 +1731,11 @@
     }
   },
   "salmone-alla-mostarda": {
-    "source": "Cinematic Seared Salmon with Herb Sauce.png",
-    "sourceHash": "5863f997c894e4d117caf3405421cebbccaa153224a02e1d18e5c8415676275b",
+    "source": "client-2026-12-07/Creamy Mustard Salmon with Baby Potatoes.png",
+    "sourceHash": "bc1bbba99a1d13f0cd8d8384e62f56dc904770cfa0470dd5ca5be4c7b10490ab",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACdMoMYAEmjtfVwQi4bW7/c4wgAAP70H2VgUqFhooXT53e2uAsSNr4L8deTGKGSulFNlOgj+ZuQrUn0K/X2P792Sy1o5fqn8qLxkuldty3MJ0mHGjvjTTPMj83Sdw0G02pWAP8y4PJWA2uKPYyllkD4/wd4XHkAAA==",
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdMoC8/gk0HDH/OSzb9cfJLQAA/vKkU0uTjiy/7KpX5pnAbK2jNSOtGliNpZXoLQq0ZrCBK4aq4CkhXy8d+hQwgHZjqE6mwY7TyO4RBhNN1a8gNpv0b38RKL3jAAA=",
     "sources": {
       "avif": [
         {
@@ -1776,11 +1776,11 @@
     }
   },
   "semifreddo-alla-nocciola": {
-    "source": "Dramatic Chocolate Drizzle Dessert.png",
-    "sourceHash": "408ef43c7c5216ccbb27a846e88bc710798c94927bb367dd6be0804387538fc5",
+    "source": "client-2026-12-07/Chocolate-Drizzled Semifreddo on Dark Plate.png",
+    "sourceHash": "4ceef0c0227f340b311013fab1470668a56a44863c8a5a02cc76d125e8163811",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JbACdMoMggEmh5zGRwAsmjhnn9SMAAP70H2VfxbUvpohuU9VgVIErUuEfMkP23Be1uWR74f7Xt6TcYrt3u/7wAU8LgoLMyX0xOif9F5egdm1YiqT4XFJkv2uwTSTJxm5IUwgo/07w75T6Fk2Ddhs2gsQE+yZuxZ8bVzwwAAA=",
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoYABAAPu1iqk4ppaQiMAgBMB2JZAC7LwAB0aDHl4uZ/WpkaTngAAD+8qwF34nZF7LPLJ/jGHHm3RXyj49FmYh+FOUpSBMl9370OwmEoNJBKVswaNAuQ26deG1XKIGrdhR4b1D697RyRzAnQ4YUH9KootIAwYJ+G2/Qs8gAAAA=",
     "sources": {
       "avif": [
         {
@@ -1821,11 +1821,11 @@
     }
   },
   "tartufi-di-cioccolato": {
-    "source": "Pistachio and Cocoa Truffle Plate.png",
-    "sourceHash": "9d29537bb2e6561d21e178b8da38549129f3a17e2cf4d8af62e460c567ca9027",
+    "source": "client-2026-12-07/Moody Gourmet Truffle Presentation.png",
+    "sourceHash": "f2a6b485c6c8f42daca689e6b88e4d2014764a5dc834d0c49fa357cc0680e469",
     "width": 1535,
-    "height": 1024,
-    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdIMgDAq82FiPD2D3QLPm0AP70ICUSoMTiQnK3wPembyB5IN0KjQfkBha2oJ1aI4o0I1mux09NR80xoNtnu9o92CeE5XqVLJB+u+ntfDO4uY9VJ4n85OQOH+2l77CLGf+AAAA=",
+    "height": 1025,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JYgCsACHfrEgQdq3LJEAA/vKWZICIUVEMk0xABEaCtpmp25j/3OZLIcPNXHRg6VqGM7yKisXkJanYjWHsGEoVkLgPswGGfgvcEAAA",
     "sources": {
       "avif": [
         {
@@ -1866,11 +1866,11 @@
     }
   },
   "tiramisu": {
-    "source": "Cocoa-Dusted Tiramisu on a Glowing Plate.png",
-    "sourceHash": "f7c508233411a7a68bc05f70c9acfcfcb31d22b637f618f3345c56c08cb0f3c3",
+    "source": "client-2026-12-07/Cocoa-Dusted Tiramisu in Dark Glass.png",
+    "sourceHash": "3b4bc956940150bf205af818a6d315a3c4d61e7f4209cbd94ce0d0d007a8ab55",
     "width": 1535,
     "height": 1025,
-    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoMYAEl3BDilRAkQ7UeFNYAA/vQgHqY16CU2kDtlTFxC+3j+uDgU3lShFnHUIVtCvTxUR6YCuCQjvSlzTLJB5G8vsWYTklTRV2w6DDyJMadPD+RYF93+1X1FkEpZXYposg/SedCbUvMwx/B3uRgAAA==",
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACdMoADQxqPwXPbX6OM5hzQAP7yuSVzrQH+QPBGc5Ub/huZO8YcSr9+svq3C3iZlx845PYgaSM6l6XmR+zvNSYpJk6pbaUPEYNlbRkPt8o0EZ5q8Iwu0X6AAA==",
     "sources": {
       "avif": [
         {
